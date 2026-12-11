@@ -323,7 +323,7 @@
     .mobile-top-bar,
     .mobile-bottom-menu-btn,
     .mobile-half-backdrop,
-    .mobile-center-flower {
+    .mobile-hero-rose-stage {
       display: none;
     }
 
@@ -491,40 +491,46 @@
     }
 
     /* =========================================================
-       TELEFON: HAQIQIY GUL BARGI SHAPIDAGI CHAP OYNA +
-       O'RTADA KATTA PUSHTI GUL VA NAFIS "AURELIA" YOZUVI
+       TELEFON UCHUN PREMIUM PUSHTI DIZAYN:
+       1) Ochilganda markazda katta tabiiy pushti gul + "Aurelia"
+       2) 3 ta chiziqcha bosilib bo'lim tanlanguncha gul turadi,
+          tanlangach o'sha bo'lim ichidagi ma'lumotlar chiqadi
+       3) Tabiiy gul yaproqlari + bosganda mayin tushib to'kilish
        ========================================================= */
-    @keyframes flowerSlowSpin {
-      0% { transform: rotate(0deg) scale(0.96); }
-      50% { transform: rotate(6deg) scale(1.02); }
-      100% { transform: rotate(0deg) scale(0.96); }
-    }
-
-    @keyframes petalSwayGentle {
+    @keyframes roseBloomPulse {
       0%, 100% {
-        transform: perspective(650px) rotateZ(-1deg) rotateY(2deg);
+        transform: scale(0.98) rotate(-1.5deg);
       }
       50% {
-        transform: perspective(650px) rotateZ(1.2deg) rotateY(-2deg) translateY(-1px);
+        transform: scale(1.03) rotate(1.8deg);
       }
     }
 
-    @keyframes petalShedFall {
+    @keyframes naturalPetalBreeze {
+      0%, 100% {
+        transform: perspective(700px) rotateZ(-1.4deg) rotateY(3deg);
+      }
+      50% {
+        transform: perspective(700px) rotateZ(1.6deg) rotateY(-3deg) translateY(-1.5px);
+      }
+    }
+
+    @keyframes naturalPetalFall {
       0% {
         opacity: 1;
-        transform: perspective(650px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translate3d(0, 0, 0) scale(1);
+        transform: perspective(700px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translate3d(0, 0, 0) scale(1);
       }
-      35% {
-        opacity: 0.95;
-        transform: perspective(650px) rotateX(28deg) rotateY(-22deg) rotateZ(10deg) translate3d(10px, 28px, 16px) scale(0.96);
+      30% {
+        opacity: 0.94;
+        transform: perspective(700px) rotateX(24deg) rotateY(-24deg) rotateZ(12deg) translate3d(12px, 32px, 20px) scale(0.96);
       }
-      75% {
-        opacity: 0.5;
-        transform: perspective(650px) rotateX(65deg) rotateY(25deg) rotateZ(24deg) translate3d(-8px, 85px, -10px) scale(0.86);
+      68% {
+        opacity: 0.52;
+        transform: perspective(700px) rotateX(58deg) rotateY(28deg) rotateZ(26deg) translate3d(-10px, 88px, -8px) scale(0.86);
       }
       100% {
         opacity: 0;
-        transform: perspective(650px) rotateX(84deg) rotateY(-35deg) rotateZ(36deg) translate3d(16px, 145px, -24px) scale(0.74);
+        transform: perspective(700px) rotateX(78deg) rotateY(-36deg) rotateZ(38deg) translate3d(18px, 152px, -24px) scale(0.72);
       }
     }
 
@@ -536,6 +542,103 @@
       #bookPageMain .module-tabs,
       #bookPageMain .quick-nav {
         display: none !important;
+      }
+
+      /* Telefon foni va premium pushti uslub */
+      body.mobile-rose-active {
+        background:
+          radial-gradient(circle at 82% 16%, rgba(255, 138, 186, 0.22), transparent 44%),
+          radial-gradient(circle at 20% 85%, rgba(219, 39, 119, 0.2), transparent 48%),
+          linear-gradient(180deg, #1f0c16 0%, #14080e 100%);
+      }
+      html[data-theme="light"] body.mobile-rose-active {
+        background:
+          radial-gradient(circle at 82% 16%, rgba(244, 114, 182, 0.24), transparent 45%),
+          radial-gradient(circle at 20% 85%, rgba(251, 207, 232, 0.55), transparent 50%),
+          linear-gradient(180deg, #fff5f9 0%, #fce7f3 100%);
+      }
+
+      body.mobile-rose-active .card {
+        background: rgba(44, 15, 30, 0.72);
+        border: 1px solid rgba(255, 158, 198, 0.28);
+        border-radius: 20px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      }
+      html[data-theme="light"] body.mobile-rose-active .card {
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(219, 39, 119, 0.2);
+        box-shadow: 0 10px 24px rgba(190, 24, 93, 0.08);
+      }
+      body.mobile-rose-active .hero h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        color: #ffadd0;
+      }
+      html[data-theme="light"] body.mobile-rose-active .hero h1 {
+        color: #9d174d;
+      }
+      body.mobile-rose-active .btn {
+        background: linear-gradient(135deg, #ff69a8, #be185d);
+        box-shadow: 0 6px 16px rgba(219, 39, 119, 0.35);
+      }
+      body.mobile-rose-active .badge {
+        background: rgba(255, 126, 179, 0.2);
+        color: #ffb8d6;
+      }
+      html[data-theme="light"] body.mobile-rose-active .badge {
+        background: rgba(219, 39, 119, 0.14);
+        color: #9d174d;
+      }
+
+      /* Ochilgach bo'lim tanlanmaguncha asosiy kontent o'rnida katta pushti gul va "Aurelia" turadi */
+      body.mobile-rose-active.is-rose-showcase-mode .workspace-shell > main > *:not(.mobile-hero-rose-stage) {
+        display: none !important;
+      }
+      .mobile-hero-rose-stage {
+        display: none;
+      }
+      body.mobile-rose-active.is-rose-showcase-mode .mobile-hero-rose-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 140px);
+        padding: 16px 8px 24px;
+        text-align: center;
+      }
+      .rose-centerpiece-wrap {
+        position: relative;
+        width: 256px;
+        height: 256px;
+        display: grid;
+        place-items: center;
+        animation: roseBloomPulse 5.5s ease-in-out infinite;
+      }
+      .rose-centerpiece-svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 18px 34px rgba(219, 39, 119, 0.45));
+      }
+      .rose-centerpiece-word {
+        position: relative;
+        z-index: 3;
+        font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 2.05rem;
+        letter-spacing: 0.04em;
+        color: #fff9fc;
+        text-shadow: 0 3px 14px rgba(131, 11, 63, 0.85), 0 0 22px rgba(255, 182, 213, 0.45);
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      .rose-centerpiece-hint {
+        margin-top: 12px;
+        font-size: 0.82rem;
+        color: #f7bfd6;
+        opacity: 0.9;
+      }
+      html[data-theme="light"] .rose-centerpiece-hint {
+        color: #9d174d;
       }
 
       .mobile-top-bar {
@@ -551,22 +654,22 @@
         gap: 8px;
         padding: 7px 10px;
         border-radius: 16px;
-        background: rgba(28, 12, 20, 0.72);
+        background: rgba(34, 12, 24, 0.78);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
-        border: 1px solid rgba(255, 143, 184, 0.42);
+        border: 1px solid rgba(255, 143, 184, 0.45);
         box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       }
       html[data-theme="light"] .mobile-top-bar {
-        background: rgba(255, 245, 249, 0.82);
+        background: rgba(255, 244, 249, 0.86);
         border-color: rgba(219, 39, 119, 0.34);
       }
       .mobile-top-title {
         font-family: Georgia, "Times New Roman", serif;
         font-style: italic;
-        font-size: 0.84rem;
+        font-size: 0.88rem;
         font-weight: 700;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         color: #ff9ec4;
         white-space: nowrap;
       }
@@ -607,27 +710,28 @@
         flex-shrink: 0;
       }
       .top-ctrl-btn.is-exit {
-        background: linear-gradient(135deg, rgba(219, 39, 119, 0.88), rgba(157, 23, 77, 0.95));
+        background: linear-gradient(135deg, rgba(219, 39, 119, 0.9), rgba(157, 23, 77, 0.95));
         border-color: rgba(251, 207, 232, 0.5);
         color: #fff;
       }
 
+      /* 3 ta chiziqcha tugmasi */
       .mobile-bottom-menu-btn.is-visible-logged-in {
         position: fixed;
         right: 14px;
         left: auto;
         bottom: 16px;
         z-index: 65;
-        width: 50px;
-        height: 50px;
+        width: 52px;
+        height: 52px;
         border-radius: 999px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: radial-gradient(circle at 30% 25%, #ff85b3, #db2777 72%, #9d174d);
-        border: 1.5px solid rgba(255, 220, 235, 0.75);
+        background: radial-gradient(circle at 30% 25%, #ff94c2, #db2777 72%, #9d174d);
+        border: 1.5px solid rgba(255, 224, 238, 0.85);
         color: #fff;
-        box-shadow: 0 12px 28px rgba(219, 39, 119, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+        box-shadow: 0 12px 28px rgba(219, 39, 119, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.5);
         cursor: pointer;
       }
       .mobile-bottom-menu-btn svg {
@@ -640,7 +744,7 @@
         position: fixed;
         inset: 0;
         z-index: 52;
-        background: rgba(14, 5, 10, 0.58);
+        background: rgba(16, 5, 11, 0.56);
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);
         opacity: 0;
@@ -652,67 +756,25 @@
         pointer-events: auto;
       }
 
-      /* Asosiy o'rta oynada katta pushti gul + markazida "Aurelia" */
-      .mobile-center-flower {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: fixed;
-        top: 50%;
-        left: 62%;
-        transform: translate(-50%, -50%) scale(0.84);
-        width: 210px;
-        height: 210px;
-        z-index: 62;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .mobile-center-flower.is-open {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-      }
-      .mobile-flower-svg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        filter: drop-shadow(0 14px 28px rgba(219, 39, 119, 0.48));
-        animation: flowerSlowSpin 12s ease-in-out infinite;
-      }
-      .mobile-flower-brand-text {
-        position: relative;
-        z-index: 2;
-        font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
-        font-style: italic;
-        font-weight: 700;
-        font-size: 1.55rem;
-        letter-spacing: 0.04em;
-        color: #fff8fb;
-        text-shadow: 0 2px 10px rgba(131, 11, 63, 0.75);
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 75%);
-      }
-
-      /* Chap yon oyna — haqiqiy gul bargi (yaproq) shaklida */
+      /* Chap yon oyna — haqiqiy tabiiy gul bargi (yaproq) silueti va tomiri */
       .side-rail {
-        top: 8px;
+        top: 10px;
         left: 4px;
-        bottom: 8px;
+        bottom: 10px;
         width: 56vw;
-        min-width: 204px;
-        max-width: 268px;
+        min-width: 206px;
+        max-width: 266px;
         z-index: 60;
-        padding: 22px 12px 22px 14px;
+        padding: 24px 12px 24px 16px;
         border: 0;
         border-radius: 0;
-        clip-path: path("M 8 24 C 45 -6, 155 -8, 224 42 C 266 75, 268 175, 226 355 C 188 510, 120 620, 18 718 C -4 640, -6 420, 8 24 Z");
+        clip-path: path("M 10 18 C 52 -12, 168 -10, 232 48 C 264 82, 260 210, 216 385 C 176 538, 108 648, 14 734 C -6 635, -4 395, 10 18 Z");
         background:
-          linear-gradient(90deg, rgba(255, 228, 240, 0.26) 0%, rgba(255, 228, 240, 0.04) 8%, transparent 14%),
-          linear-gradient(165deg, #ff7eb3 0%, #ec4899 52%, #be185d 100%);
-        box-shadow: 16px 0 36px rgba(190, 24, 93, 0.45);
-        transform: translateX(-112%);
+          linear-gradient(90deg, rgba(255, 240, 247, 0.42) 0px, rgba(255, 240, 247, 0.14) 3px, transparent 9px),
+          radial-gradient(circle at 28% 18%, rgba(255, 224, 238, 0.48), transparent 52%),
+          linear-gradient(165deg, #ff85b8 0%, #ec4899 54%, #be185d 100%);
+        box-shadow: 18px 0 38px rgba(190, 24, 93, 0.48);
+        transform: translateX(-114%);
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .side-rail.is-open-mobile {
@@ -723,23 +785,23 @@
       }
       .rail-brand {
         padding-bottom: 6px;
-        border-bottom: 1px solid rgba(255, 240, 247, 0.34);
+        border-bottom: 1px solid rgba(255, 242, 248, 0.36);
       }
       .rail-title {
         font-family: Georgia, "Times New Roman", serif;
         font-style: italic;
         color: #fff;
-        font-size: 0.96rem;
-        text-shadow: 0 1px 4px rgba(110, 8, 52, 0.45);
+        font-size: 0.98rem;
+        text-shadow: 0 1px 4px rgba(110, 8, 52, 0.48);
       }
       .rail-sub {
-        color: rgba(255, 242, 248, 0.88);
+        color: rgba(255, 244, 249, 0.9);
       }
       .role-pill {
         font-size: 0.68rem;
         padding: 4px 8px;
-        background: rgba(255, 255, 255, 0.2);
-        border-color: rgba(255, 255, 255, 0.42);
+        background: rgba(255, 255, 255, 0.22);
+        border-color: rgba(255, 255, 255, 0.45);
         color: #fff;
       }
 
@@ -750,30 +812,31 @@
         padding: 6px 2px;
       }
 
-      /* Har bir bo'lim — gul yaprog'i ko'rinishida */
+      /* Har bir bo'lim — tabiiy egilgan gul yaprog'i ko'rinishida */
       .side-rail .rail-link {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 6px;
-        padding: 8px 12px;
+        padding: 8px 13px;
         min-height: 36px;
-        border-radius: 4px 24px 6px 24px;
+        border-radius: 3px 26px 8px 26px;
         background:
-          radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.42), transparent 55%),
-          linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(136, 19, 55, 0.34));
-        border: 1px solid rgba(255, 232, 242, 0.68);
+          radial-gradient(circle at 20% 22%, rgba(255, 255, 255, 0.45), transparent 56%),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(136, 19, 55, 0.34));
+        border: 1px solid rgba(255, 235, 244, 0.72);
         color: #fff;
         font-size: 0.78rem;
         font-weight: 700;
         text-shadow: 0 1px 3px rgba(105, 9, 50, 0.55);
-        box-shadow: 0 6px 14px rgba(110, 8, 52, 0.28), inset 0 1px 4px rgba(255, 255, 255, 0.45);
-        animation: petalSwayGentle 4.2s ease-in-out infinite;
+        box-shadow: 0 6px 14px rgba(110, 8, 52, 0.28), inset 0 1px 4px rgba(255, 255, 255, 0.48);
+        animation: naturalPetalBreeze 4.4s ease-in-out infinite;
       }
       .side-rail .rail-link:nth-child(even) {
-        margin-left: 7px;
-        border-radius: 22px 6px 22px 6px;
+        margin-left: 8px;
+        border-radius: 26px 4px 26px 8px;
+        animation-delay: 0.25s;
       }
       .side-rail .rail-link-icon {
         width: 21px;
@@ -785,8 +848,8 @@
       }
       .side-rail .rail-link.active {
         background:
-          radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.55), transparent 60%),
-          linear-gradient(135deg, #fff0f6, #fbcfe8);
+          radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.58), transparent 60%),
+          linear-gradient(135deg, #fff2f7, #fbcfe8);
         color: #9d174d;
         text-shadow: none;
         border-color: #fff;
@@ -797,7 +860,7 @@
         border-color: #be185d;
       }
       .side-rail .rail-link.is-petal-shedding {
-        animation: petalShedFall 0.62s cubic-bezier(0.32, 0, 0.67, 1) forwards !important;
+        animation: naturalPetalFall 0.64s cubic-bezier(0.32, 0, 0.67, 1) forwards !important;
         pointer-events: none;
       }
 
@@ -902,50 +965,6 @@
   {% endif %}
 
   <div class="mobile-half-backdrop" id="mobileHalfBackdrop"></div>
-
-  <!-- TELEFON O'RTA OYNASIDA KATTA PUSHTI GUL + MARKAZIDA "Aurelia" -->
-  <div class="mobile-center-flower" id="mobileCenterFlower" aria-hidden="true">
-    <svg class="mobile-flower-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="rosePetalGrad1" cx="35%" cy="25%" r="75%">
-          <stop offset="0%" stop-color="#ffd6e7"/>
-          <stop offset="55%" stop-color="#ff69a8"/>
-          <stop offset="100%" stop-color="#be185d"/>
-        </radialGradient>
-        <radialGradient id="rosePetalGrad2" cx="30%" cy="25%" r="75%">
-          <stop offset="0%" stop-color="#ffe4ef"/>
-          <stop offset="60%" stop-color="#f43f8e"/>
-          <stop offset="100%" stop-color="#9d174d"/>
-        </radialGradient>
-        <radialGradient id="roseCenterGold" cx="40%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#ff9ec4"/>
-          <stop offset="70%" stop-color="#db2777"/>
-          <stop offset="100%" stop-color="#831843"/>
-        </radialGradient>
-      </defs>
-      <!-- Tashqi katta pushti gul barglari -->
-      <g transform="translate(110,110)">
-        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5"/>
-        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5" transform="rotate(60)"/>
-        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5" transform="rotate(120)"/>
-        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5" transform="rotate(180)"/>
-        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5" transform="rotate(240)"/>
-        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5" transform="rotate(300)"/>
-
-        <!-- Ichki qavat barglar -->
-        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(30)"/>
-        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(90)"/>
-        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(150)"/>
-        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(210)"/>
-        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(270)"/>
-        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(330)"/>
-
-        <!-- Gul o'rtasi -->
-        <circle cx="0" cy="0" r="38" fill="url(#roseCenterGold)" stroke="rgba(255,235,245,0.85)" stroke-width="2"/>
-      </g>
-    </svg>
-    <span class="mobile-flower-brand-text">Aurelia</span>
-  </div>
 
   <aside class="side-rail" id="sideRailPanel" aria-label="Bo'limlar paneli">
     <div class="rail-top-group">
@@ -1156,7 +1175,7 @@
       const mobileOpenBtn = document.getElementById("mobileMenuOpenBtn");
       const sideRail = document.getElementById("sideRailPanel");
       const halfBackdrop = document.getElementById("mobileHalfBackdrop");
-      const centerFlower = document.getElementById("mobileCenterFlower");
+      const mainContainerEl = document.getElementById("bookPageMain");
 
       const I18N = {
         uz: {
@@ -1179,7 +1198,8 @@
           m_theme_light: "Kunduz",
           m_theme_dark: "Tungi",
           exit_label: "Chiqish",
-          creator_label: "Yaratuvchi"
+          creator_label: "Yaratuvchi",
+          rose_hint: "Bo‘lim tanlash uchun ☰ tugmasini bosing"
         },
         en: {
           sub: "Restaurant suite",
@@ -1201,7 +1221,8 @@
           m_theme_light: "Light",
           m_theme_dark: "Dark",
           exit_label: "Logout",
-          creator_label: "Creator"
+          creator_label: "Creator",
+          rose_hint: "Tap ☰ to choose a section"
         },
         ru: {
           sub: "Система ресторана",
@@ -1223,13 +1244,24 @@
           m_theme_light: "День",
           m_theme_dark: "Ночь",
           exit_label: "Выход",
-          creator_label: "Создатель"
+          creator_label: "Создатель",
+          rose_hint: "Нажмите ☰, чтобы выбрать раздел"
         }
       };
 
-      /* To'liq iboralar va so'zlar lug'ati (UZ -> EN / RU) */
       const EXACT_PHRASES = {
         en: {
+          "(bron + band)": "(booked + occupied)",
+          "(o‘rindiq)": "(seats)",
+          "(qolib ketmasligi uchun)": "(to prevent missed bills)",
+          "(ixtiyoriy)": "(optional)",
+          "(majburiy)": "(required)",
+          "(bepul)": "(free)",
+          "(ochiq)": "(open)",
+          "(yopiq)": "(closed)",
+          "(faol)": "(active)",
+          "(bo‘sh)": "(available)",
+          "(band)": "(occupied)",
           "Boshqaruv markazi": "Management Center",
           "Tezkor Hisob-Kitob": "Quick Ledger",
           "Boshqaruv va bitta tugmali hisoblagich": "Management and one-click counter",
@@ -1250,6 +1282,9 @@
           "To‘lovsiz osilib qolgan buyurtmalar yo‘q — hammasi nazoratda.": "No unpaid pending orders — everything is under control.",
           "Kassa smenasi yopiq": "Cash register shift closed",
           "Kassa smenasi ochiq": "Cash register shift open",
+          "Jami zal sig‘imi:": "Total hall capacity:",
+          "stol bo‘sh": "tables free",
+          "Jami buyurtmalar:": "Total orders:",
           "Xavfsiz kirish": "Secure login",
           "Navbatchi rol va kirish kodi": "Shift role and access code",
           "Smena boshlash va faoliyat darajangizga mos ishchi oynani ochish uchun rolni belgilang hamda shaxsiy PIN-kodni kiriting.": "Select your role and enter your personal PIN code to start the shift and open your workspace.",
@@ -1259,7 +1294,6 @@
           "Kirish kodi (PIN)": "Access code (PIN)",
           "Smena oynasini ochish": "Open shift window",
           "4 xonali PIN-kod": "4-digit PIN code",
-          "(ixtiyoriy)": "(optional)",
           "Boshqaruvchi": "Manager",
           "Ofitsiant": "Waiter",
           "Kassir": "Cashier",
@@ -1272,6 +1306,17 @@
           "Hozircha ma'lumot yo‘q": "No records yet"
         },
         ru: {
+          "(bron + band)": "(бронь + занято)",
+          "(o‘rindiq)": "(мест)",
+          "(qolib ketmasligi uchun)": "(чтобы не забыть)",
+          "(ixtiyoriy)": "(необязательно)",
+          "(majburiy)": "(обязательно)",
+          "(bepul)": "(бесплатно)",
+          "(ochiq)": "(открыто)",
+          "(yopiq)": "(закрыто)",
+          "(faol)": "(активно)",
+          "(bo‘sh)": "(свободно)",
+          "(band)": "(занято)",
           "Boshqaruv markazi": "Центр управления",
           "Tezkor Hisob-Kitob": "Быстрый учёт",
           "Boshqaruv va bitta tugmali hisoblagich": "Управление и счётчик в один клик",
@@ -1292,6 +1337,9 @@
           "To‘lovsiz osilib qolgan buyurtmalar yo‘q — hammasi nazoratda.": "Неоплаченных зависших заказов нет — всё под контролем.",
           "Kassa smenasi yopiq": "Кассовая смена закрыта",
           "Kassa smenasi ochiq": "Кассовая смена открыта",
+          "Jami zal sig‘imi:": "Общая вместимость зала:",
+          "stol bo‘sh": "столов свободно",
+          "Jami buyurtmalar:": "Всего заказов:",
           "Xavfsiz kirish": "Безопасный вход",
           "Navbatchi rol va kirish kodi": "Роль смены и код доступа",
           "Smena boshlash va faoliyat darajangizga mos ishchi oynani ochish uchun rolni belgilang hamda shaxsiy PIN-kodni kiriting.": "Выберите роль и введите личный PIN-код, чтобы начать смену и открыть рабочее окно.",
@@ -1301,7 +1349,6 @@
           "Kirish kodi (PIN)": "Код доступа (PIN)",
           "Smena oynasini ochish": "Открыть окно смены",
           "4 xonali PIN-kod": "4-значный PIN-код",
-          "(ixtiyoriy)": "(необязательно)",
           "Boshqaruvchi": "Управляющий",
           "Ofitsiant": "Официант",
           "Kassir": "Кассир",
@@ -1331,7 +1378,8 @@
           "zakaz": "order",
           "ovqat": "dish",
           "jami": "total",
-          "holat": "status"
+          "holat": "status",
+          "sana": "date"
         },
         ru: {
           "kishi": "чел.",
@@ -1348,9 +1396,31 @@
           "zakaz": "заказ",
           "ovqat": "блюд",
           "jami": "итого",
-          "holat": "статус"
+          "holat": "статус",
+          "sana": "дата"
         }
       };
+
+      function translateParentheticalParts(text, targetLang) {
+        const phraseDict = EXACT_PHRASES[targetLang] || {};
+        const tokenDict = TOKEN_MAP[targetLang] || {};
+        return text.replace(/\(([^()]*)\)/g, (fullMatch, inner) => {
+          const cleanInner = inner.trim();
+          const lowerInner = cleanInner.toLowerCase();
+          if (phraseDict[fullMatch]) return phraseDict[fullMatch];
+          if (phraseDict[cleanInner]) return `(${phraseDict[cleanInner]})`;
+          if (tokenDict[lowerInner]) return `(${tokenDict[lowerInner]})`;
+          let updated = cleanInner;
+          Object.entries(phraseDict).forEach(([k, v]) => {
+            if (updated.includes(k)) updated = updated.split(k).join(v);
+          });
+          Object.entries(tokenDict).forEach(([k, v]) => {
+            const re = new RegExp(`(^|[\\s/+])(${k})([\\s/+.,-]|$)`, "gi");
+            updated = updated.replace(re, (_, a, _b, c) => `${a}${v}${c}`);
+          });
+          return `(${updated})`;
+        });
+      }
 
       function translateTextString(rawText, targetLang) {
         if (!rawText || !rawText.trim()) return rawText;
@@ -1364,6 +1434,7 @@
           if (phraseDict[core]) {
             core = phraseDict[core];
           } else {
+            core = translateParentheticalParts(core, targetLang);
             Object.entries(phraseDict).forEach(([uzPhrase, trPhrase]) => {
               if (core.includes(uzPhrase)) {
                 core = core.split(uzPhrase).join(trPhrase);
@@ -1385,8 +1456,7 @@
       let isTranslatingDom = false;
 
       function translatePageContent(targetLang) {
-        const mainEl = document.getElementById("bookPageMain");
-        if (!mainEl || isTranslatingDom) return;
+        if (!mainContainerEl || isTranslatingDom) return;
         isTranslatingDom = true;
         try {
           if (originalDocTitle === null) {
@@ -1394,7 +1464,7 @@
           }
           document.title = translateTextString(originalDocTitle, targetLang);
 
-          const walker = document.createTreeWalker(mainEl, NodeFilter.SHOW_TEXT, null, false);
+          const walker = document.createTreeWalker(mainContainerEl, NodeFilter.SHOW_TEXT, null, false);
           let node;
           while ((node = walker.nextNode())) {
             const parentTag = node.parentElement && node.parentElement.tagName;
@@ -1409,7 +1479,7 @@
             }
           }
 
-          mainEl.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((field) => {
+          mainContainerEl.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((field) => {
             if (!attrOriginals.has(field)) {
               attrOriginals.set(field, field.getAttribute("placeholder") || "");
             }
@@ -1421,6 +1491,84 @@
           });
         } finally {
           isTranslatingDom = false;
+        }
+      }
+
+      /* Telefonda markazdagi katta pushti gul + "Aurelia" sahnasini yaratish */
+      function ensureMobileRoseStage() {
+        if (!mainContainerEl) return;
+        let stage = document.getElementById("mobileHeroRoseStage");
+        if (!stage) {
+          stage = document.createElement("section");
+          stage.className = "mobile-hero-rose-stage";
+          stage.id = "mobileHeroRoseStage";
+          stage.innerHTML = `
+            <div class="rose-centerpiece-wrap">
+              <svg class="rose-centerpiece-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="petOuterGrad" cx="35%" cy="22%" r="78%">
+                    <stop offset="0%" stop-color="#ffe0ed"/>
+                    <stop offset="52%" stop-color="#ff69a8"/>
+                    <stop offset="100%" stop-color="#be185d"/>
+                  </radialGradient>
+                  <radialGradient id="petMidGrad" cx="35%" cy="25%" r="75%">
+                    <stop offset="0%" stop-color="#ffedf4"/>
+                    <stop offset="58%" stop-color="#f43f8e"/>
+                    <stop offset="100%" stop-color="#9d174d"/>
+                  </radialGradient>
+                  <radialGradient id="petCoreGrad" cx="38%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ffb3d1"/>
+                    <stop offset="68%" stop-color="#db2777"/>
+                    <stop offset="100%" stop-color="#831843"/>
+                  </radialGradient>
+                </defs>
+                <g transform="translate(130,130)">
+                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6"/>
+                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(51.4)"/>
+                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(102.8)"/>
+                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(154.2)"/>
+                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(205.6)"/>
+                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(257)"/>
+                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(308.4)"/>
+
+                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(25)"/>
+                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(85)"/>
+                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(145)"/>
+                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(205)"/>
+                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(265)"/>
+                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(325)"/>
+
+                  <circle cx="0" cy="0" r="46" fill="url(#petCoreGrad)" stroke="rgba(255,238,246,0.9)" stroke-width="2"/>
+                </g>
+              </svg>
+              <span class="rose-centerpiece-word">Aurelia</span>
+            </div>
+            <p class="rose-centerpiece-hint" id="roseCenterHintText"></p>
+          `;
+          mainContainerEl.prepend(stage);
+        }
+        const dict = I18N[currentLang] || I18N.uz;
+        const hintEl = document.getElementById("roseCenterHintText");
+        if (hintEl) hintEl.textContent = dict.rose_hint;
+      }
+
+      const SHOWCASE_STORAGE_KEY = "aurelia_mobile_section_chosen";
+
+      function syncMobileRoseMode() {
+        const isMobile = window.innerWidth <= 820;
+        const hasSession = Boolean(mobileOpenBtn);
+        if (!isMobile || !hasSession) {
+          document.body.classList.remove("mobile-rose-active", "is-rose-showcase-mode");
+          return;
+        }
+        document.body.classList.add("mobile-rose-active");
+        ensureMobileRoseStage();
+
+        const chosen = sessionStorage.getItem(SHOWCASE_STORAGE_KEY) === "1";
+        if (chosen) {
+          document.body.classList.remove("is-rose-showcase-mode");
+        } else {
+          document.body.classList.add("is-rose-showcase-mode");
         }
       }
 
@@ -1454,6 +1602,7 @@
         applyTheme(htmlEl.getAttribute("data-theme") || "dark");
         applySoundState();
         translatePageContent(currentLang);
+        syncMobileRoseMode();
       }
 
       if (langSectionToggleBtn && langDrawerPanel) {
@@ -1482,11 +1631,9 @@
           });
           sideRail.classList.add("is-open-mobile");
           halfBackdrop.classList.add("is-open");
-          if (centerFlower) centerFlower.classList.add("is-open");
         } else {
           sideRail.classList.remove("is-open-mobile");
           halfBackdrop.classList.remove("is-open");
-          if (centerFlower) centerFlower.classList.remove("is-open");
         }
       }
 
@@ -1500,6 +1647,7 @@
           setHalfDrawer(false);
         });
 
+        /* Telefonda bo'lim bosilganda yaproq mayin tushib to'kiladi, so'ng bo'lim ma'lumotlari ochiladi */
         sideRail.querySelectorAll("a.rail-link").forEach((link) => {
           link.addEventListener("click", (e) => {
             if (window.innerWidth > 820) return;
@@ -1509,6 +1657,7 @@
 
             e.preventDefault();
             link.dataset.petalNavigating = "1";
+            sessionStorage.setItem(SHOWCASE_STORAGE_KEY, "1");
             link.classList.add("is-petal-shedding");
             if (progressBar) {
               progressBar.classList.remove("done");
@@ -1517,10 +1666,19 @@
             setTimeout(() => {
               setHalfDrawer(false);
               window.location.href = href;
-            }, 520);
+            }, 540);
           });
         });
       }
+
+      const mobileExitLink = document.getElementById("mobileExitLink");
+      if (mobileExitLink) {
+        mobileExitLink.addEventListener("click", () => {
+          sessionStorage.removeItem(SHOWCASE_STORAGE_KEY);
+        });
+      }
+
+      window.addEventListener("resize", syncMobileRoseMode);
 
       function ensureAudioContext() {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1641,10 +1799,10 @@
 
       applyLanguage(currentLang);
 
-      const mainContainerEl = document.getElementById("bookPageMain");
       if (mainContainerEl && window.MutationObserver) {
         const observer = new MutationObserver(() => {
           translatePageContent(currentLang);
+          ensureMobileRoseStage();
         });
         observer.observe(mainContainerEl, { childList: true, subtree: true, characterData: true });
       }
@@ -1715,6 +1873,7 @@
           el.classList.remove("is-petal-shedding");
           delete el.dataset.petalNavigating;
         });
+        syncMobileRoseMode();
       });
 
       const overlay = document.getElementById("welcomeFireworksOverlay");
