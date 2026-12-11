@@ -1,11 +1,21 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+<html lang="uz">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Aurelia CRM — restoranlar uchun zamonaviy boshqaruv, menyu, zal va bron kalendari, ofitsiant, oshxona KDS hamda kassa va smena tizimi." />
-  <meta name="keywords" content="Aurelia CRM, restoran crm, oshxona kds, stol bron qilish, kassa smena, restoran boshqaruvi" />
-  <title>{% block title %}Aurelia CRM — Restoran Boshqaruv Tizimi{% endblock %}</title>
+  <meta name="description" content="Aurelia CRM — restoran boshqaruv tizimi." />
+  <title>{% block title %}Aurelia CRM{% endblock %}</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("aurelia_theme");
+        var theme = savedTheme === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <style>
     :root {
       --bg: #14100e;
@@ -19,7 +29,7 @@
       --warn: #f59e0b;
       --danger: #ef4444;
       --border: rgba(251, 246, 240, 0.12);
-      --topbar-bg: rgba(20, 16, 14, 0.88);
+      --topbar-bg: rgba(20, 16, 14, 0.92);
       --radius: 16px;
     }
     html[data-theme="light"] {
@@ -34,46 +44,17 @@
       --warn: #c77700;
       --danger: #dc2626;
       --border: rgba(28, 22, 19, 0.12);
-      --topbar-bg: rgba(246, 241, 234, 0.9);
-    }
-
-    @view-transition {
-      navigation: auto;
-    }
-    ::view-transition-old(root) {
-      animation: vtFadeOut 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    ::view-transition-new(root) {
-      animation: vtStageIn 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    @keyframes vtFadeOut {
-      from { opacity: 1; transform: scale(1); filter: blur(0px); }
-      to { opacity: 0; transform: scale(0.985); filter: blur(3px); }
-    }
-    @keyframes vtStageIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.975);
-        filter: blur(5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0px);
-      }
+      --topbar-bg: rgba(246, 241, 234, 0.94);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, rgba(224, 109, 43, 0.15), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(242, 184, 75, 0.11), transparent 40%),
-                  var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background 0.25s ease, color 0.25s ease;
     }
     a { color: inherit; text-decoration: none; }
 
@@ -84,34 +65,29 @@
       height: 3px;
       width: 0%;
       z-index: 60;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2), #fff3c4);
-      box-shadow: 0 0 12px rgba(242, 184, 75, 0.7);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
       opacity: 0;
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      transition: width 0.25s ease, opacity 0.2s ease;
       pointer-events: none;
     }
     .nav-progress.active {
       opacity: 1;
-      width: 78%;
+      width: 75%;
     }
     .nav-progress.done {
       width: 100%;
       opacity: 0;
-      transition: width 0.2s ease, opacity 0.35s ease 0.1s;
     }
 
-    /* Mushakbozlik va Xush kelibsiz full-screen sahna */
     .fireworks-overlay {
       position: fixed;
       inset: 0;
       z-index: 90;
       display: grid;
       place-items: center;
-      background: rgba(12, 9, 8, 0.68);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(12, 9, 8, 0.72);
       opacity: 1;
-      transition: opacity 0.55s ease;
+      transition: opacity 0.4s ease;
     }
     .fireworks-overlay.is-hiding {
       opacity: 0;
@@ -128,63 +104,52 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      padding: 34px 40px;
-      border-radius: 26px;
-      background: linear-gradient(145deg, rgba(34, 26, 22, 0.94), rgba(20, 16, 14, 0.96));
+      padding: 30px 36px;
+      border-radius: 22px;
+      background: #1e1815;
       border: 1px solid rgba(242, 184, 75, 0.45);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 40px rgba(224, 109, 43, 0.28);
-      max-width: min(90vw, 560px);
-      animation: welcomePop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    @keyframes welcomePop {
-      0% { opacity: 0; transform: scale(0.84) translateY(20px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      max-width: min(90vw, 520px);
     }
     .welcome-role-tag {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(242, 184, 75, 0.16);
+      background: rgba(242, 184, 75, 0.15);
       color: var(--accent-2);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .welcome-main-title {
       margin: 0;
-      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-size: clamp(1.75rem, 4.5vw, 2.5rem);
       font-weight: 800;
-      background: linear-gradient(90deg, #fbf6f0, #f2b84b, #ff8842);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--accent-2);
     }
     .welcome-sub-text {
-      margin: 10px 0 20px;
+      margin: 8px 0 18px;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
     }
 
-    /* Yuqori panel va bo'limlar tartibi */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       background: var(--topbar-bg);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      padding: 11px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .brand {
@@ -192,29 +157,26 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.12rem;
-      letter-spacing: 0.3px;
+      font-size: 1.08rem;
     }
     .brand-logo-svg {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(224, 109, 43, 0.32);
     }
     .brand-sub {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.6px;
       text-transform: uppercase;
     }
     .role-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: rgba(242, 184, 75, 0.14);
       border: 1px solid rgba(242, 184, 75, 0.3);
@@ -225,34 +187,31 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
       align-items: center;
     }
     .nav a, .icon-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       background: var(--surface-2);
       border: 1px solid var(--border);
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
     .nav a:hover, .nav a.active, .icon-chip:hover {
       color: var(--text);
       background: rgba(224, 109, 43, 0.18);
       border-color: rgba(242, 184, 75, 0.45);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(224, 109, 43, 0.16);
     }
     .nav a.switch-role-link {
       color: #fff;
@@ -261,60 +220,21 @@
       font-weight: 600;
     }
 
-    /* Stol variantlari tanlanganda faol ko'rinish */
     .active-table-variant {
       border-color: var(--accent-2) !important;
       background: rgba(224, 109, 43, 0.2) !important;
       box-shadow: 0 0 0 2px rgba(242, 184, 75, 0.25);
     }
 
-    .stage-wrapper {
-      perspective: 1600px;
-    }
     .container {
-      position: relative;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 24px 20px 36px;
-      transform-style: preserve-3d;
-      animation: cinemaSceneEnter 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+      padding: 22px 18px 34px;
+      animation: pageGlideIn 0.28s ease-out both;
     }
-    .container::after {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: -120%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(
-        105deg,
-        transparent 0%,
-        rgba(242, 184, 75, 0.06) 45%,
-        rgba(255, 255, 255, 0.11) 50%,
-        rgba(224, 109, 43, 0.05) 55%,
-        transparent 100%
-      );
-      transform: skewX(-18deg);
-      animation: lightSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
-      pointer-events: none;
-      z-index: 15;
-    }
-    @keyframes cinemaSceneEnter {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 26px, -90px) rotateX(6deg) scale(0.975);
-      }
-      65% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
-      }
-    }
-    @keyframes lightSweep {
-      0% { left: -65%; opacity: 0.9; }
-      100% { left: 135%; opacity: 0; }
+    @keyframes pageGlideIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .hero {
@@ -322,12 +242,12 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
     .hero h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      margin: 0 0 4px;
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
     }
     .hero p {
       margin: 0;
@@ -336,19 +256,14 @@
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
+      gap: 16px;
       align-items: start;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .card:hover {
-      border-color: rgba(242, 184, 75, 0.28);
+      padding: 16px;
     }
     .badge {
       display: inline-block;
@@ -373,18 +288,10 @@
       border-radius: 10px;
       border: 0;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       background: linear-gradient(135deg, var(--accent), #c85519);
       color: #fff;
-      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 8px 20px rgba(224, 109, 43, 0.3);
-    }
-    .btn:active, .icon-chip:active {
-      transform: scale(0.96);
     }
     .btn.secondary {
       background: var(--surface-2);
@@ -394,17 +301,17 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     th, td {
-      padding: 11px 10px;
+      padding: 10px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
     th { color: var(--muted); font-weight: 600; }
-    .messages { display: grid; gap: 10px; margin-bottom: 18px; }
+    .messages { display: grid; gap: 10px; margin-bottom: 16px; }
     .msg {
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-radius: 12px;
       background: var(--surface-2);
       border-left: 4px solid var(--accent-2);
@@ -414,8 +321,8 @@
 
     .creator-footer {
       max-width: 1280px;
-      margin: 12px auto 32px;
-      padding: 14px 20px;
+      margin: 10px auto 28px;
+      padding: 13px 18px;
       border-radius: var(--radius);
       background: var(--surface);
       border: 1px solid var(--border);
@@ -423,44 +330,38 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 0.85rem;
+      gap: 10px;
+      font-size: 0.84rem;
       color: var(--muted);
     }
     .creator-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
     .creator-link {
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       font-weight: 600;
-      font-size: 0.8rem;
-      transition: border-color 0.16s ease, color 0.16s ease;
-    }
-    .creator-link:hover {
-      border-color: rgba(242, 184, 75, 0.5);
-      color: var(--accent-2);
+      font-size: 0.78rem;
     }
 
     @media (max-width: 720px) {
-      .topbar { padding: 10px 14px; }
-      .container { padding: 18px 14px 32px; }
+      .topbar { padding: 10px 12px; }
+      .container { padding: 16px 12px 28px; }
       .nav {
         width: 100%;
         overflow-x: auto;
         flex-wrap: nowrap;
         padding-bottom: 4px;
-        -webkit-overflow-scrolling: touch;
       }
       .nav a, .icon-chip {
         white-space: nowrap;
-        padding: 8px 12px;
-        font-size: 0.82rem;
+        padding: 7px 11px;
+        font-size: 0.8rem;
       }
       .card { padding: 14px; }
       table {
@@ -481,8 +382,8 @@
       <div class="welcome-hero-card">
         <div class="welcome-role-tag">{{ welcome_banner.role_label }}</div>
         <h2 class="welcome-main-title">Xush kelibsiz, {{ welcome_banner.staff_name }}!</h2>
-        <p class="welcome-sub-text">Smena oynasi tayyor. Ishda muvaffaqiyat va baraka tilaymiz.</p>
-        <button type="button" class="btn" id="closeWelcomeBtn">Smenani boshlash</button>
+        <p class="welcome-sub-text">Smena oynasi tayyor.</p>
+        <button type="button" class="btn" id="closeWelcomeBtn">Kirish</button>
       </div>
     </div>
   {% endif %}
@@ -520,93 +421,66 @@
     <div class="topbar-right">
       <nav class="nav" aria-label="Asosiy menyu">
         {% if "dashboard" in allowed_nav %}
-          <a href="/" class="{% if active_nav == 'dashboard' %}active{% endif %}">
-            <span>Boshqaruv</span>
-          </a>
+          <a href="/" class="{% if active_nav == 'dashboard' %}active{% endif %}">Boshqaruv</a>
         {% endif %}
-
         {% if "menu" in allowed_nav %}
-          <a href="/menu/" class="{% if active_nav == 'menu' %}active{% endif %}">
-            <span>Menyu</span>
-          </a>
+          <a href="/menu/" class="{% if active_nav == 'menu' %}active{% endif %}">Menyu</a>
         {% endif %}
-
         {% if "hall" in allowed_nav %}
-          <a href="/hall/" class="{% if active_nav == 'hall' %}active{% endif %}">
-            <span>Zal &amp; Bron</span>
-          </a>
+          <a href="/hall/" class="{% if active_nav == 'hall' %}active{% endif %}">Zal &amp; Bron</a>
         {% endif %}
-
         {% if "waiter" in allowed_nav %}
-          <a href="/orders/waiter/" class="{% if active_nav == 'waiter' %}active{% endif %}">
-            <span>Ofitsiant</span>
-          </a>
+          <a href="/orders/waiter/" class="{% if active_nav == 'waiter' %}active{% endif %}">Ofitsiant</a>
         {% endif %}
-
         {% if "kitchen" in allowed_nav %}
-          <a href="/orders/kitchen/" class="{% if active_nav == 'kitchen' %}active{% endif %}">
-            <span>Oshxona</span>
-          </a>
+          <a href="/orders/kitchen/" class="{% if active_nav == 'kitchen' %}active{% endif %}">Oshxona</a>
         {% endif %}
-
         {% if "billing" in allowed_nav %}
-          <a href="/billing/" class="{% if active_nav == 'billing' %}active{% endif %}">
-            <span>Kassa</span>
-          </a>
+          <a href="/billing/" class="{% if active_nav == 'billing' %}active{% endif %}">Kassa</a>
         {% endif %}
-
         {% if "team" in allowed_nav %}
-          <a href="/team/" class="{% if active_nav == 'team' %}active{% endif %}">
-            <span>Jamoa &amp; Kalendar</span>
-          </a>
+          <a href="/team/" class="{% if active_nav == 'team' %}active{% endif %}">Jamoa</a>
         {% endif %}
-
         {% if current_role_key == "manager" %}
-          <a href="/admin/">
-            <span>Admin</span>
-          </a>
+          <a href="/admin/">Admin</a>
         {% endif %}
 
-        <button type="button" class="icon-chip" id="themeToggleBtn" title="Tungi / Kunduzgi rejim">
+        <button type="button" class="icon-chip" id="themeToggleBtn">
           <span id="themeToggleLabel">Kunduzgi</span>
         </button>
 
-        <button type="button" class="icon-chip" id="soundToggleBtn" title="Tugma ovozi">
+        <button type="button" class="icon-chip" id="soundToggleBtn">
           <span id="soundToggleLabel">Ovoz: Yoqik</span>
         </button>
 
         {% if current_role_key %}
-          <a href="/role-logout/" class="switch-role-link">
-            <span>Rolni almashtirish</span>
-          </a>
+          <a href="/role-logout/" class="switch-role-link">Chiqish</a>
         {% endif %}
       </nav>
     </div>
   </header>
 
-  <div class="stage-wrapper">
-    <main class="container" id="bookPageMain">
-      {% if messages %}
-        <div class="messages">
-          {% for message in messages %}
-            <div class="msg {{ message.tags }}">{{ message }}</div>
-          {% endfor %}
-        </div>
-      {% endif %}
-      {% block content %}{% endblock %}
-    </main>
-  </div>
+  <main class="container" id="bookPageMain">
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <div class="msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
 
   <footer class="creator-footer">
     <div>
-      <strong>Yaratuvchi:</strong> Aurelia Studio · Restoran CRM tizimi
+      <strong>Yaratuvchi:</strong> Aurelia Studio
     </div>
     <div class="creator-links">
       <a class="creator-link" href="https://instagram.com/your_instagram" target="_blank" rel="noopener noreferrer">
-        Instagram: @your_instagram
+        @your_instagram
       </a>
       <a class="creator-link" href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer">
-        Telegram: @your_telegram
+        @your_telegram
       </a>
     </div>
   </footer>
@@ -632,32 +506,29 @@
         return audioCtx;
       }
 
-      // Yoqimli ikki notali marimba/chime ovozi (tugma/sensor bosilganda)
-      function triggerSoftChime() {
+      // Qisqa, yumshoq va quloqni charchatmaydigan tugma ovozi
+      function triggerSoftClick() {
         if (!soundEnabled || !audioCtx || audioCtx.state !== "running") return;
         try {
           const now = audioCtx.currentTime;
-          const notes = [523.25, 783.99]; // C5 -> G5
-          notes.forEach((freq, idx) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            const startAt = now + idx * 0.042;
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, startAt);
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
 
-            gain.gain.setValueAtTime(0.0001, startAt);
-            gain.gain.exponentialRampToValueAtTime(0.075, startAt + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.14);
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(740, now + 0.032);
 
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(startAt);
-            osc.stop(startAt + 0.15);
-          });
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.042);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.045);
         } catch (e) {}
       }
 
-      // Xush kelibsiz mushakbozligi uchun ko'tarinki akkord
       function triggerWelcomeFanfare() {
         if (!soundEnabled) return;
         const ctx = ensureAudioContext();
@@ -667,22 +538,22 @@
           if (!soundEnabled || !ctx || ctx.state !== "running") return;
           try {
             const now = ctx.currentTime;
-            const chord = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+            const chord = [523.25, 659.25, 783.99, 1046.5];
             chord.forEach((freq, idx) => {
               const osc = ctx.createOscillator();
               const gain = ctx.createGain();
-              const t0 = now + idx * 0.085;
+              const t0 = now + idx * 0.08;
               osc.type = "triangle";
               osc.frequency.setValueAtTime(freq, t0);
 
               gain.gain.setValueAtTime(0.0001, t0);
-              gain.gain.exponentialRampToValueAtTime(0.08, t0 + 0.03);
-              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+              gain.gain.exponentialRampToValueAtTime(0.075, t0 + 0.025);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.36);
 
               osc.connect(gain);
               gain.connect(ctx.destination);
               osc.start(t0);
-              osc.stop(t0 + 0.45);
+              osc.stop(t0 + 0.38);
             });
           } catch (e) {}
         };
@@ -700,29 +571,33 @@
         if (!ctx) return;
 
         if (ctx.state === "suspended") {
-          ctx.resume().then(triggerSoftChime).catch(() => {});
+          ctx.resume().then(triggerSoftClick).catch(() => {});
         } else {
-          triggerSoftChime();
+          triggerSoftClick();
         }
       }
 
       function applyTheme(mode) {
         const next = mode === "light" ? "light" : "dark";
         htmlEl.setAttribute("data-theme", next);
-        localStorage.setItem("aurelia_theme", next);
+        try {
+          localStorage.setItem("aurelia_theme", next);
+        } catch (e) {}
         if (themeLabel) {
           themeLabel.textContent = next === "dark" ? "Kunduzgi" : "Tungi";
         }
       }
 
       function applySoundState() {
-        localStorage.setItem("aurelia_sound", soundEnabled ? "on" : "off");
+        try {
+          localStorage.setItem("aurelia_sound", soundEnabled ? "on" : "off");
+        } catch (e) {}
         if (soundLabel) {
           soundLabel.textContent = soundEnabled ? "Ovoz: Yoqik" : "Ovoz: O‘chiq";
         }
       }
 
-      applyTheme(localStorage.getItem("aurelia_theme") || "dark");
+      applyTheme(htmlEl.getAttribute("data-theme") || "dark");
       applySoundState();
 
       window.addEventListener("pointerdown", () => {
@@ -749,7 +624,6 @@
         });
       }
 
-      // Stol variantlari bosilganda tanlangan variantni aniq belgilash
       document.addEventListener("click", (event) => {
         const variantCard = event.target.closest(".table-option-card, .waiter-table-card");
         if (variantCard) {
@@ -760,18 +634,9 @@
             });
           }
           variantCard.classList.add("active-table-variant");
-
-          const targetInputId = variantCard.getAttribute("data-target-input");
-          const variantValue = variantCard.getAttribute("data-table-id") || variantCard.getAttribute("data-value");
-          if (targetInputId && variantValue) {
-            const hiddenInput = document.getElementById(targetInputId);
-            if (hiddenInput) {
-              hiddenInput.value = variantValue;
-            }
-          }
         }
 
-        const interactive = event.target.closest("button, a, input, select, .table-option-card, .waiter-table-card, .chip-btn");
+        const interactive = event.target.closest("button, a.nav-link, .nav a, .icon-chip, .table-option-card, .waiter-table-card, .variant-preset-chip");
         if (interactive) {
           playTapSound();
         }
@@ -798,7 +663,6 @@
         }
       });
 
-      // Mushakbozlik ekrani + yoqimli fanfare ovoz
       const overlay = document.getElementById("welcomeFireworksOverlay");
       const closeWelcomeBtn = document.getElementById("closeWelcomeBtn");
       const canvas = document.getElementById("fireworksCanvas");
@@ -820,16 +684,16 @@
         const colors = ["#f2b84b", "#e06d2b", "#38b778", "#60a5fa", "#f472b6", "#fef08a"];
 
         function spawnBurst(x, y) {
-          for (let i = 0; i < 42; i++) {
-            const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.25;
-            const speed = 2.2 + Math.random() * 5.2;
+          for (let i = 0; i < 32; i++) {
+            const angle = (Math.PI * 2 * i) / 32;
+            const speed = 2.0 + Math.random() * 4.5;
             particles.push({
               x,
               y,
               vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed - 1.2,
+              vy: Math.sin(angle) * speed - 1.0,
               alpha: 1,
-              radius: 2.2 + Math.random() * 2.4,
+              radius: 2.2 + Math.random() * 2.0,
               color: colors[Math.floor(Math.random() * colors.length)],
             });
           }
@@ -841,8 +705,8 @@
             const p = particles[i];
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.085;
-            p.alpha -= 0.016;
+            p.vy += 0.08;
+            p.alpha -= 0.022;
             if (p.alpha <= 0) {
               particles.splice(i, 1);
               continue;
@@ -855,14 +719,14 @@
             ctx.fill();
             ctx.restore();
           }
-          animId = requestAnimationFrame(tickFireworks);
+          if (particles.length > 0 || !overlay.classList.contains("is-hiding")) {
+            animId = requestAnimationFrame(tickFireworks);
+          }
         }
 
         spawnBurst(canvas.width * 0.25, canvas.height * 0.32);
         spawnBurst(canvas.width * 0.75, canvas.height * 0.28);
-        setTimeout(() => spawnBurst(canvas.width * 0.5, canvas.height * 0.24), 260);
-        setTimeout(() => spawnBurst(canvas.width * 0.35, canvas.height * 0.52), 520);
-        setTimeout(() => spawnBurst(canvas.width * 0.65, canvas.height * 0.48), 760);
+        setTimeout(() => spawnBurst(canvas.width * 0.5, canvas.height * 0.25), 240);
         tickFireworks();
 
         function hideWelcome() {
@@ -870,13 +734,13 @@
           setTimeout(() => {
             if (animId) cancelAnimationFrame(animId);
             overlay.remove();
-          }, 550);
+          }, 420);
         }
 
         if (closeWelcomeBtn) {
           closeWelcomeBtn.addEventListener("click", hideWelcome);
         }
-        setTimeout(hideWelcome, 3200);
+        setTimeout(hideWelcome, 2600);
       }
     })();
   </script>

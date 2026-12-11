@@ -25,9 +25,9 @@ SESSION_WELCOME_BANNER_KEY = "crm_welcome_banner"
 
 def _default_categories():
     return [
-        {"id": "hall", "title": "Zal va Bron menejeri", "count": 2, "salary": "4 500 000 so‘m", "shift_time": "09:00 – 21:00"},
+        {"id": "hall", "title": "Zal menejeri", "count": 2, "salary": "4 500 000 so‘m", "shift_time": "09:00 – 21:00"},
         {"id": "waiter", "title": "Ofitsiant", "count": 6, "salary": "3 200 000 so‘m + %", "shift_time": "10:00 – 23:00"},
-        {"id": "kitchen", "title": "Oshpaz (KDS)", "count": 4, "salary": "5 500 000 so‘m", "shift_time": "08:30 – 22:30"},
+        {"id": "kitchen", "title": "Oshpaz", "count": 4, "salary": "5 500 000 so‘m", "shift_time": "08:30 – 22:30"},
         {"id": "cashier", "title": "Kassir", "count": 2, "salary": "4 200 000 so‘m", "shift_time": "09:00 – 23:00"},
     ]
 
@@ -36,19 +36,19 @@ def _default_vacancies():
     return [
         {
             "id": 1,
-            "role_title": "Ofitsiant (Kechki smena)",
+            "role_title": "Ofitsiant",
             "openings": 2,
             "salary_offer": "3 500 000 so‘m + bonus",
             "status": "Ochiq",
-            "note": "Tajriba yoki tez o‘rganish qobiliyati muhim",
+            "note": "Kechki smena uchun",
         },
         {
             "id": 2,
-            "role_title": "Issiq taomlar oshpazi",
+            "role_title": "Oshpaz",
             "openings": 1,
             "salary_offer": "6 000 000 so‘m",
             "status": "Ochiq",
-            "note": "KDS tizimida tezkor ishlash",
+            "note": "Issiq taomlar bo‘limi",
         },
     ]
 
@@ -57,7 +57,7 @@ def _default_attendance(target_date_str):
     return [
         {
             "staff_name": "Jasur Karimov",
-            "role_label": "Zal va Bron menejeri",
+            "role_label": "Zal menejeri",
             "date": target_date_str,
             "status": "Keldi",
             "reason": "Smena vaqtida ochildi",
@@ -67,14 +67,14 @@ def _default_attendance(target_date_str):
             "role_label": "Ofitsiant",
             "date": target_date_str,
             "status": "Keldi",
-            "reason": "1-zalga biriktirilgan",
+            "reason": "Asosiy zal",
         },
         {
             "staff_name": "Sardorbek",
-            "role_label": "Oshpaz (KDS)",
+            "role_label": "Oshpaz",
             "date": target_date_str,
             "status": "Kelmadi",
-            "reason": "Shifokor ko‘rigida (ma’lumotnoma taqdim etilgan)",
+            "reason": "Shifokor ko‘rigida",
         },
     ]
 
@@ -107,6 +107,10 @@ def _role_options():
     return [{"key": k, "label": v["label"]} for k, v in ROLES.items()]
 
 
+def _pop_welcome_banner(request):
+    return request.session.pop(SESSION_WELCOME_BANNER_KEY, None)
+
+
 def role_login(request):
     if request.method == "POST":
         role_key = request.POST.get("role", "").strip()
@@ -115,7 +119,7 @@ def role_login(request):
 
         role_cfg = ROLES.get(role_key)
         if not role_cfg:
-            messages.error(request, "Iltimos, smena rolini tanlang.")
+            messages.error(request, "Smena rolini tanlang.")
             return render(
                 request,
                 "dashboard/role_login.html",
@@ -123,7 +127,7 @@ def role_login(request):
             )
 
         if pin != role_cfg["pin"]:
-            messages.error(request, f"«{role_cfg['label']}» uchun kirish kodi noto‘g‘ri.")
+            messages.error(request, f"«{role_cfg['label']}» uchun PIN-kod noto‘g‘ri.")
             return render(
                 request,
                 "dashboard/role_login.html",
@@ -139,7 +143,6 @@ def role_login(request):
         return redirect(role_cfg["home_url"])
 
     list(messages.get_messages(request))
-
     return render(
         request,
         "dashboard/role_login.html",
@@ -152,10 +155,6 @@ def role_logout(request):
     request.session.pop(SESSION_WELCOME_BANNER_KEY, None)
     list(messages.get_messages(request))
     return redirect("dashboard:role_login")
-
-
-def _pop_welcome_banner(request):
-    return request.session.pop(SESSION_WELCOME_BANNER_KEY, None)
 
 
 @role_required("team")
@@ -183,13 +182,12 @@ def team_operations(request):
 
         if action == "update_category":
             if not is_manager:
-                messages.error(request, "Ishchilar soni va maoshini faqat Boshqaruvchi o‘zgartira oladi.")
+                messages.error(request, "Faqat Boshqaruvchi o‘zgartira oladi.")
                 return redirect(f"/team/?date={selected_date_str}")
 
             cat_id = request.POST.get("cat_id", "").strip()
             count_raw = request.POST.get("count", "0").strip()
             salary_val = request.POST.get("salary", "").strip()
-            shift_val = request.POST.get("shift_time", "").strip()
             try:
                 cnt = max(0, int(count_raw))
                 for item in categories:
@@ -197,18 +195,16 @@ def team_operations(request):
                         item["count"] = cnt
                         if salary_val:
                             item["salary"] = salary_val
-                        if shift_val:
-                            item["shift_time"] = shift_val
                         break
                 request.session[SESSION_STAFF_CATEGORIES_KEY] = categories
-                messages.success(request, "Ishchi toifasi ma’lumotlari yangilandi.")
+                messages.success(request, "Ma’lumot saqlandi.")
             except ValueError:
-                messages.error(request, "Ishchilar sonini to‘g‘ri kiriting.")
+                messages.error(request, "Sonni to‘g‘ri kiriting.")
             return redirect(f"/team/?date={selected_date_str}")
 
         elif action == "add_vacancy":
             if not is_manager:
-                messages.error(request, "Yangi vakansiya e’lonini faqat Boshqaruvchi joylashtira oladi.")
+                messages.error(request, "Faqat Boshqaruvchi vakansiya qo‘sha oladi.")
                 return redirect(f"/team/?date={selected_date_str}")
 
             role_title = request.POST.get("role_title", "").strip()
@@ -227,20 +223,20 @@ def team_operations(request):
                             "openings": openings,
                             "salary_offer": salary_offer,
                             "status": "Ochiq",
-                            "note": note or "Suhbat asosida qabul qilinadi",
+                            "note": note or "Suhbat asosida",
                         }
                     )
                     request.session[SESSION_VACANCIES_KEY] = vacancies
-                    messages.success(request, f"«{role_title}» bo‘yicha vakansiya e’loni qo‘shildi.")
+                    messages.success(request, "Vakansiya qo‘shildi.")
                 except ValueError:
-                    messages.error(request, "Bo‘sh o‘rinlar sonini to‘g‘ri kiriting.")
+                    messages.error(request, "O‘rinlar sonini kiriting.")
             else:
-                messages.error(request, "Lavozim nomi va taklif etilayotgan maoshni kiriting.")
+                messages.error(request, "Lavozim va maoshni kiriting.")
             return redirect(f"/team/?date={selected_date_str}")
 
         elif action == "toggle_vacancy":
             if not is_manager:
-                messages.error(request, "Vakansiya holatini faqat Boshqaruvchi o‘zgartira oladi.")
+                messages.error(request, "Faqat Boshqaruvchi o‘zgartira oladi.")
                 return redirect(f"/team/?date={selected_date_str}")
 
             vac_id_raw = request.POST.get("vac_id", "").strip()
@@ -251,7 +247,7 @@ def team_operations(request):
                         v["status"] = "Yopilgan" if v["status"] == "Ochiq" else "Ochiq"
                         break
                 request.session[SESSION_VACANCIES_KEY] = vacancies
-                messages.success(request, "Vakansiya holati yangilandi.")
+                messages.success(request, "Holat yangilandi.")
             except ValueError:
                 messages.error(request, "Vakansiya topilmadi.")
             return redirect(f"/team/?date={selected_date_str}")
@@ -266,12 +262,8 @@ def team_operations(request):
                 staff_name = request.session.get(SESSION_STAFF_NAME_KEY) or ROLES[current_role]["label"]
             if not role_label:
                 role_label = ROLES[current_role]["label"]
-
             if status_val not in {"Keldi", "Kelmadi", "Kechikdi", "Sababli"}:
                 status_val = "Keldi"
-
-            if not reason_val:
-                reason_val = "Izoh kiritilmagan"
 
             store = request.session.get(SESSION_ATTENDANCE_KEY, {})
             day_logs = store.get(selected_date_str, attendance_list)
@@ -282,12 +274,12 @@ def team_operations(request):
                     "role_label": role_label,
                     "date": selected_date_str,
                     "status": status_val,
-                    "reason": reason_val,
+                    "reason": reason_val or "Izoh yo‘q",
                 },
             )
             store[selected_date_str] = day_logs
             request.session[SESSION_ATTENDANCE_KEY] = store
-            messages.success(request, f"{staff_name} ({status_val}) bo‘yicha kirdi-chiqdi qayd etildi.")
+            messages.success(request, "Davomat qayd etildi.")
             return redirect(f"/team/?date={selected_date_str}")
 
     week_start = selected_date - timedelta(days=selected_date.weekday())
@@ -313,7 +305,6 @@ def team_operations(request):
     total_staff_count = sum(c.get("count", 0) for c in categories)
     open_vacancies_count = sum(1 for v in vacancies if v.get("status") == "Ochiq")
     open_positions_total = sum(v.get("openings", 0) for v in vacancies if v.get("status") == "Ochiq")
-
     came_today = sum(1 for x in attendance_list if x.get("status") == "Keldi")
     absent_today = sum(1 for x in attendance_list if x.get("status") in {"Kelmadi", "Sababli"})
 

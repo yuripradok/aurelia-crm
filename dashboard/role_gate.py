@@ -1,5 +1,4 @@
 from functools import wraps
-from django.contrib import messages
 from django.shortcuts import redirect
 from django.urls import reverse
 
@@ -11,7 +10,7 @@ ROLES = {
         "allowed_nav": {"dashboard", "menu", "hall", "waiter", "kitchen", "billing", "team"},
     },
     "hall": {
-        "label": "Zal va Bron menejeri",
+        "label": "Zal menejeri",
         "pin": "2222",
         "home_url": "hall:overview",
         "allowed_nav": {"hall", "menu", "team"},
@@ -23,7 +22,7 @@ ROLES = {
         "allowed_nav": {"waiter", "menu", "team"},
     },
     "kitchen": {
-        "label": "Oshpaz (KDS)",
+        "label": "Oshpaz",
         "pin": "4444",
         "home_url": "orders:kitchen",
         "allowed_nav": {"kitchen", "menu", "team"},
