@@ -165,6 +165,7 @@
       font-size: 0.98rem;
     }
 
+    /* Yuqori panel va bo'limlar tartibi */
     .topbar {
       position: sticky;
       top: 0;
@@ -260,6 +261,13 @@
       font-weight: 600;
     }
 
+    /* Stol variantlari tanlanganda faol ko'rinish */
+    .active-table-variant {
+      border-color: var(--accent-2) !important;
+      background: rgba(224, 109, 43, 0.2) !important;
+      box-shadow: 0 0 0 2px rgba(242, 184, 75, 0.25);
+    }
+
     .stage-wrapper {
       perspective: 1600px;
     }
@@ -329,6 +337,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 18px;
+      align-items: start;
     }
     .card {
       background: var(--surface);
@@ -623,26 +632,66 @@
         return audioCtx;
       }
 
-      function triggerTone() {
+      // Yoqimli ikki notali marimba/chime ovozi (tugma/sensor bosilganda)
+      function triggerSoftChime() {
         if (!soundEnabled || !audioCtx || audioCtx.state !== "running") return;
         try {
           const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          const notes = [523.25, 783.99]; // C5 -> G5
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const startAt = now + idx * 0.042;
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, startAt);
 
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(540, now);
-          osc.frequency.exponentialRampToValueAtTime(820, now + 0.055);
+            gain.gain.setValueAtTime(0.0001, startAt);
+            gain.gain.exponentialRampToValueAtTime(0.075, startAt + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.14);
 
-          gain.gain.setValueAtTime(0.11, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-
-          osc.start(now);
-          osc.stop(now + 0.075);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startAt);
+            osc.stop(startAt + 0.15);
+          });
         } catch (e) {}
+      }
+
+      // Xush kelibsiz mushakbozligi uchun ko'tarinki akkord
+      function triggerWelcomeFanfare() {
+        if (!soundEnabled) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const playChord = () => {
+          if (!soundEnabled || !ctx || ctx.state !== "running") return;
+          try {
+            const now = ctx.currentTime;
+            const chord = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+            chord.forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              const t0 = now + idx * 0.085;
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, t0);
+
+              gain.gain.setValueAtTime(0.0001, t0);
+              gain.gain.exponentialRampToValueAtTime(0.08, t0 + 0.03);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(t0);
+              osc.stop(t0 + 0.45);
+            });
+          } catch (e) {}
+        };
+
+        if (ctx.state === "suspended") {
+          ctx.resume().then(playChord).catch(() => {});
+        } else {
+          playChord();
+        }
       }
 
       function playTapSound() {
@@ -651,11 +700,9 @@
         if (!ctx) return;
 
         if (ctx.state === "suspended") {
-          ctx.resume().then(() => {
-            triggerTone();
-          }).catch(() => {});
+          ctx.resume().then(triggerSoftChime).catch(() => {});
         } else {
-          triggerTone();
+          triggerSoftChime();
         }
       }
 
@@ -702,7 +749,28 @@
         });
       }
 
+      // Stol variantlari bosilganda tanlangan variantni aniq belgilash
       document.addEventListener("click", (event) => {
+        const variantCard = event.target.closest(".table-option-card, .waiter-table-card");
+        if (variantCard) {
+          const group = variantCard.parentElement;
+          if (group) {
+            group.querySelectorAll(".table-option-card, .waiter-table-card").forEach((el) => {
+              el.classList.remove("active-table-variant");
+            });
+          }
+          variantCard.classList.add("active-table-variant");
+
+          const targetInputId = variantCard.getAttribute("data-target-input");
+          const variantValue = variantCard.getAttribute("data-table-id") || variantCard.getAttribute("data-value");
+          if (targetInputId && variantValue) {
+            const hiddenInput = document.getElementById(targetInputId);
+            if (hiddenInput) {
+              hiddenInput.value = variantValue;
+            }
+          }
+        }
+
         const interactive = event.target.closest("button, a, input, select, .table-option-card, .waiter-table-card, .chip-btn");
         if (interactive) {
           playTapSound();
@@ -730,12 +798,14 @@
         }
       });
 
-      // Mushakbozlik ekrani
+      // Mushakbozlik ekrani + yoqimli fanfare ovoz
       const overlay = document.getElementById("welcomeFireworksOverlay");
       const closeWelcomeBtn = document.getElementById("closeWelcomeBtn");
       const canvas = document.getElementById("fireworksCanvas");
 
       if (overlay && canvas) {
+        triggerWelcomeFanfare();
+
         const ctx = canvas.getContext("2d");
         let particles = [];
         let animId = null;

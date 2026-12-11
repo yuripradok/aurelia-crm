@@ -4,6 +4,10 @@
 
 {% block content %}
   <style>
+    .waiter-section {
+      display: grid;
+      gap: 22px;
+    }
     .order-open-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -33,10 +37,13 @@
     /* Variantli stol tanlash paneli */
     .waiter-table-panel {
       margin-top: 4px;
-      padding: 12px;
+      padding: 14px;
       border-radius: 14px;
       background: rgba(20, 16, 14, 0.45);
       border: 1px solid var(--border);
+    }
+    html[data-theme="light"] .waiter-table-panel {
+      background: rgba(239, 231, 220, 0.55);
     }
     .waiter-table-top {
       display: flex;
@@ -124,187 +131,242 @@
       font-size: 0.75rem;
       font-weight: 600;
     }
-    .waiter-selected-bar {
+
+    /* Stol bosilganda chiqadigan variant/ssenariy bloki */
+    .waiter-variant-drawer {
       margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px dashed rgba(242, 184, 75, 0.4);
-      font-size: 0.84rem;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid rgba(242, 184, 75, 0.35);
+      display: grid;
+      gap: 10px;
+    }
+    .waiter-selected-bar {
+      font-size: 0.85rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
+    .variant-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .variant-preset-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+    .variant-preset-chip:hover, .variant-preset-chip.active {
+      border-color: var(--accent-2);
+      background: rgba(224, 109, 43, 0.2);
+      color: var(--accent-2);
+    }
+    .orders-grid-ordered {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .order-card-ordered {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
   </style>
 
-  <div class="hero">
-    <div>
-      <span class="badge">Ofitsiant</span>
-      <h1 style="margin-top:8px;">Stollar va buyurtma olish</h1>
-      <p>Yangi buyurtma oching, menyudan taom qo‘shing va tayyor taomlarni stolga torting.</p>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:24px;">
-    <h3 style="margin-top:0;">Yangi buyurtma ochish</h3>
-    <form method="post" id="createOrderForm" style="display:grid; gap:14px;">
-      {% csrf_token %}
-      <input type="hidden" name="action" value="create_order" />
-
+  <div class="waiter-section">
+    <div class="hero" style="margin-bottom:0;">
       <div>
-        <label class="field-label">Stol tanlang (variantni bosib belgilang)</label>
-        <input type="hidden" name="table" id="selectedWaiterTableInput" value="{% if tables %}{{ tables.0.pk }}{% endif %}" required />
-
-        {% if tables %}
-          <div class="waiter-table-panel">
-            <div class="waiter-table-top">
-              <span>Jami <strong>{{ tables|length }}</strong> ta stol — o‘zingizga yoqqanini belgilang</span>
-              <div class="waiter-zone-filters" id="waiterZoneFilters">
-                <button type="button" class="zone-filter-btn active" data-zone="__all__">Barcha hududlar</button>
-              </div>
-            </div>
-
-            <div class="waiter-table-grid" id="waiterTableGrid">
-              {% for t in tables %}
-                <button
-                  type="button"
-                  class="waiter-table-card"
-                  data-pk="{{ t.pk }}"
-                  data-number="{{ t.number }}"
-                  data-zone="{{ t.zone.name }}"
-                  data-seats="{{ t.seats }}"
-                  data-status-label="{{ t.get_status_display }}"
-                >
-                  <div class="waiter-table-card-head">
-                    <span class="waiter-table-num">Stol №{{ t.number }}</span>
-                    <span class="waiter-seats-pill">{{ t.seats }} kishi</span>
-                  </div>
-                  <div class="waiter-zone-text">{{ t.zone.name }}</div>
-                  {% if t.status == "free" %}
-                    <div class="waiter-status-text" style="color:var(--ok);">{{ t.get_status_display }}</div>
-                  {% elif t.status == "occupied" %}
-                    <div class="waiter-status-text" style="color:var(--danger);">{{ t.get_status_display }}</div>
-                  {% else %}
-                    <div class="waiter-status-text" style="color:var(--warn);">{{ t.get_status_display }}</div>
-                  {% endif %}
-                </button>
-              {% endfor %}
-            </div>
-
-            <div class="waiter-selected-bar">
-              <span>Belgilangan stol: <strong id="waiterSelectedSummary" style="color:var(--accent-2);">Hali tanlanmagan</strong></span>
-              <span id="waiterSelectedMeta" style="font-size:0.78rem; color:var(--muted);"></span>
-            </div>
-          </div>
-        {% else %}
-          <p style="color:var(--muted); margin:4px 0 0; font-size:0.88rem;">
-            Hali stollar yaratilmagan. Admin paneldan zona va stol qo‘shing.
-          </p>
-        {% endif %}
+        <span class="badge">Ofitsiant</span>
+        <h1 style="margin-top:8px;">Stollar va buyurtma olish</h1>
+        <p>Yangi buyurtma oching, menyudan taom qo‘shing va tayyor taomlarni stolga torting.</p>
       </div>
+    </div>
 
-      <div class="order-open-grid">
-        <div style="grid-column: span 2; min-width:240px;">
-          <label class="field-label">Umumiy izoh</label>
-          <input type="text" name="guest_note" placeholder="Masalan: Oilaviy kechki ovqat" class="field-control" />
-        </div>
+    <!-- 1-tartib: Yangi buyurtma va stol variantlari -->
+    <div class="card">
+      <h3 style="margin-top:0;">Yangi buyurtma ochish</h3>
+      <form method="post" id="createOrderForm" style="display:grid; gap:14px;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="create_order" />
 
         <div>
-          <button class="btn" type="submit" style="width:100%;">+ Buyurtma ochish</button>
-        </div>
-      </div>
-    </form>
-  </div>
+          <label class="field-label">Stol tanlang (variantni bosib belgilang)</label>
+          <input type="hidden" name="table" id="selectedWaiterTableInput" value="{% if tables %}{{ tables.0.pk }}{% endif %}" required />
 
-  {% if open_orders %}
-    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));">
-      {% for order in open_orders %}
-        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-            <div>
-              <div style="font-size:1.1rem; font-weight:700;">{{ order.number }} — Stol №{{ order.table.number }}</div>
-              <div style="font-size:0.82rem; color:var(--muted);">{{ order.table.zone.name }} · {{ order.get_status_display }}</div>
-            </div>
-            <span class="badge warn">{{ order.get_payment_status_display }}</span>
-          </div>
+          {% if tables %}
+            <div class="waiter-table-panel">
+              <div class="waiter-table-top">
+                <span>Jami <strong>{{ tables|length }}</strong> ta stol — o‘zingizga yoqqanini belgilang</span>
+                <div class="waiter-zone-filters" id="waiterZoneFilters">
+                  <button type="button" class="zone-filter-btn active" data-zone="__all__">Barcha hududlar</button>
+                </div>
+              </div>
 
-          {% if order.guest_note %}
-            <div style="font-size:0.85rem; color:var(--muted); padding:8px 10px; border-radius:10px; background:var(--surface-2);">
-              {{ order.guest_note }}
-            </div>
-          {% endif %}
-
-          {% if order.items.all %}
-            <table>
-              <thead>
-                <tr>
-                  <th>Taom</th>
-                  <th>Soni</th>
-                  <th>Holat</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                {% for item in order.items.all %}
-                  <tr>
-                    <td>
-                      <div><strong>{{ item.menu_item.name }}</strong></div>
-                      {% if item.special_instructions %}
-                        <div style="font-size:0.78rem; color:var(--accent-2);">{{ item.special_instructions }}</div>
-                      {% endif %}
-                    </td>
-                    <td>{{ item.quantity }}</td>
-                    <td><span class="badge">{{ item.get_kitchen_status_display }}</span></td>
-                    <td>
-                      {% if item.kitchen_status == "ready" %}
-                        <form method="post" style="margin:0;">
-                          {% csrf_token %}
-                          <input type="hidden" name="action" value="mark_served" />
-                          <input type="hidden" name="item_id" value="{{ item.pk }}" />
-                          <button class="btn" type="submit" style="padding:6px 10px; font-size:0.78rem;">Tortildi</button>
-                        </form>
-                      {% endif %}
-                    </td>
-                  </tr>
+              <div class="waiter-table-grid" id="waiterTableGrid">
+                {% for t in tables %}
+                  <button
+                    type="button"
+                    class="waiter-table-card"
+                    data-pk="{{ t.pk }}"
+                    data-number="{{ t.number }}"
+                    data-zone="{{ t.zone.name }}"
+                    data-seats="{{ t.seats }}"
+                    data-status-label="{{ t.get_status_display }}"
+                  >
+                    <div class="waiter-table-card-head">
+                      <span class="waiter-table-num">Stol №{{ t.number }}</span>
+                      <span class="waiter-seats-pill">{{ t.seats }} kishi</span>
+                    </div>
+                    <div class="waiter-zone-text">{{ t.zone.name }}</div>
+                    {% if t.status == "free" %}
+                      <div class="waiter-status-text" style="color:var(--ok);">{{ t.get_status_display }}</div>
+                    {% elif t.status == "occupied" %}
+                      <div class="waiter-status-text" style="color:var(--danger);">{{ t.get_status_display }}</div>
+                    {% else %}
+                      <div class="waiter-status-text" style="color:var(--warn);">{{ t.get_status_display }}</div>
+                    {% endif %}
+                  </button>
                 {% endfor %}
-              </tbody>
-            </table>
+              </div>
+
+              <div class="waiter-variant-drawer" id="waiterVariantDrawer">
+                <div class="waiter-selected-bar">
+                  <span>Belgilangan stol: <strong id="waiterSelectedSummary" style="color:var(--accent-2);">Hali tanlanmagan</strong></span>
+                  <span id="waiterSelectedMeta" style="font-size:0.78rem; color:var(--muted);"></span>
+                </div>
+                <div>
+                  <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">
+                    Stol uchun tezkor xizmat variantini tanlang (izohga avtomatik tushadi):
+                  </div>
+                  <div class="variant-presets" id="waiterVariantPresets">
+                    <button type="button" class="variant-preset-chip active" data-note="Tezkor servis · 2 kishilik">Tezkor servis</button>
+                    <button type="button" class="variant-preset-chip" data-note="Oilaviy kechki ovqat">Oilaviy kechki ovqat</button>
+                    <button type="button" class="variant-preset-chip" data-note="Ishbilarmon uchrashuv">Ishbilarmon uchrashuv</button>
+                    <button type="button" class="variant-preset-chip" data-note="VIP xizmat va alohida e’tibor">VIP xizmat</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           {% else %}
-            <p style="color:var(--muted); margin:0; font-size:0.88rem;">Hali taom qo‘shilmagan.</p>
+            <p style="color:var(--muted); margin:4px 0 0; font-size:0.88rem;">
+              Hali stollar yaratilmagan. Admin paneldan zona va stol qo‘shing.
+            </p>
           {% endif %}
+        </div>
 
-          <form method="post" style="margin-top:auto; padding-top:12px; border-top:1px solid var(--border); display:grid; gap:8px;">
-            {% csrf_token %}
-            <input type="hidden" name="action" value="add_item" />
-            <input type="hidden" name="order_id" value="{{ order.pk }}" />
-            <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
-              <select name="menu_item" required class="field-control" style="padding:9px;">
-                {% for m in menu_items %}
-                  <option value="{{ m.pk }}">{{ m.name }} ({{ m.price|floatformat:0 }})</option>
-                {% endfor %}
-              </select>
-              <input type="number" name="quantity" min="1" value="1" required class="field-control" style="padding:9px;" />
-            </div>
-            <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
-              <input type="text" name="special_instructions" placeholder="Oshpazga izoh (ixtiyoriy)" class="field-control" style="padding:9px;" />
-              <button class="btn" type="submit">+ Qo‘shish</button>
-            </div>
-          </form>
+        <div class="order-open-grid">
+          <div style="grid-column: span 2; min-width:240px;">
+            <label class="field-label">Umumiy izoh</label>
+            <input type="text" name="guest_note" id="waiterGuestNoteInput" placeholder="Masalan: Oilaviy kechki ovqat" class="field-control" />
+          </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border);">
-            <span style="color:var(--muted); font-size:0.86rem;">Jami (xizmat bilan):</span>
-            <strong style="color:var(--accent-2);">{{ order.total_amount|floatformat:0 }} so‘m</strong>
+          <div>
+            <button class="btn" type="submit" style="width:100%;">+ Buyurtma ochish</button>
           </div>
         </div>
-      {% endfor %}
+      </form>
     </div>
-  {% else %}
-    <div class="card">
-      <p style="color:var(--muted); margin:0;">Hozircha ochiq buyurtmalar yo‘q. Yuqoridagi forma orqali stolga buyurtma oching.</p>
-    </div>
-  {% endif %}
+
+    <!-- 2-tartib: Ochiq buyurtmalar ro'yxati -->
+    {% if open_orders %}
+      <div class="orders-grid-ordered">
+        {% for order in open_orders %}
+          <div class="card order-card-ordered">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div>
+                <div style="font-size:1.1rem; font-weight:700;">{{ order.number }} — Stol №{{ order.table.number }}</div>
+                <div style="font-size:0.82rem; color:var(--muted);">{{ order.table.zone.name }} · {{ order.get_status_display }}</div>
+              </div>
+              <span class="badge warn">{{ order.get_payment_status_display }}</span>
+            </div>
+
+            {% if order.guest_note %}
+              <div style="font-size:0.85rem; color:var(--muted); padding:8px 10px; border-radius:10px; background:var(--surface-2);">
+                {{ order.guest_note }}
+              </div>
+            {% endif %}
+
+            {% if order.items.all %}
+              <table>
+                <thead>
+                  <tr>
+                    <th>Taom</th>
+                    <th>Soni</th>
+                    <th>Holat</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in order.items.all %}
+                    <tr>
+                      <td>
+                        <div><strong>{{ item.menu_item.name }}</strong></div>
+                        {% if item.special_instructions %}
+                          <div style="font-size:0.78rem; color:var(--accent-2);">{{ item.special_instructions }}</div>
+                        {% endif %}
+                      </td>
+                      <td>{{ item.quantity }}</td>
+                      <td><span class="badge">{{ item.get_kitchen_status_display }}</span></td>
+                      <td>
+                        {% if item.kitchen_status == "ready" %}
+                          <form method="post" style="margin:0;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="mark_served" />
+                            <input type="hidden" name="item_id" value="{{ item.pk }}" />
+                            <button class="btn" type="submit" style="padding:6px 10px; font-size:0.78rem;">Tortildi</button>
+                          </form>
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            {% else %}
+              <p style="color:var(--muted); margin:0; font-size:0.88rem;">Hali taom qo‘shilmagan.</p>
+            {% endif %}
+
+            <form method="post" style="margin-top:auto; padding-top:12px; border-top:1px solid var(--border); display:grid; gap:8px;">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="add_item" />
+              <input type="hidden" name="order_id" value="{{ order.pk }}" />
+              <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
+                <select name="menu_item" required class="field-control" style="padding:9px;">
+                  {% for m in menu_items %}
+                    <option value="{{ m.pk }}">{{ m.name }} ({{ m.price|floatformat:0 }})</option>
+                  {% endfor %}
+                </select>
+                <input type="number" name="quantity" min="1" value="1" required class="field-control" style="padding:9px;" />
+              </div>
+              <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
+                <input type="text" name="special_instructions" placeholder="Oshpazga izoh (ixtiyoriy)" class="field-control" style="padding:9px;" />
+                <button class="btn" type="submit">+ Qo‘shish</button>
+              </div>
+            </form>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border);">
+              <span style="color:var(--muted); font-size:0.86rem;">Jami (xizmat bilan):</span>
+              <strong style="color:var(--accent-2);">{{ order.total_amount|floatformat:0 }} so‘m</strong>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card">
+        <p style="color:var(--muted); margin:0;">Hozircha ochiq buyurtmalar yo‘q. Yuqoridagi forma orqali stolga buyurtma oching.</p>
+      </div>
+    {% endif %}
+  </div>
 
   <script>
     (function () {
@@ -312,6 +374,8 @@
       const summaryEl = document.getElementById("waiterSelectedSummary");
       const metaEl = document.getElementById("waiterSelectedMeta");
       const zoneFiltersEl = document.getElementById("waiterZoneFilters");
+      const presetsEl = document.getElementById("waiterVariantPresets");
+      const noteInput = document.getElementById("waiterGuestNoteInput");
       const tableCards = Array.from(document.querySelectorAll(".waiter-table-card"));
 
       if (!tableCards.length) return;
@@ -364,6 +428,19 @@
           markTableCard(card);
         });
       });
+
+      if (presetsEl && noteInput) {
+        presetsEl.addEventListener("click", (event) => {
+          const chip = event.target.closest(".variant-preset-chip");
+          if (!chip) return;
+          presetsEl.querySelectorAll(".variant-preset-chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          const currentCard = tableCards.find((c) => c.classList.contains("selected"));
+          const seatsText = currentCard ? `${currentCard.dataset.seats} kishilik` : "";
+          const baseNote = chip.dataset.note || chip.textContent.trim();
+          noteInput.value = seatsText && !baseNote.includes("kishilik") ? `${baseNote} (${seatsText})` : baseNote;
+        });
+      }
 
       const initialCard =
         tableCards.find((c) => c.dataset.pk === (tableInput && tableInput.value)) || tableCards[0];
