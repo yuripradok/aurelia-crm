@@ -29,7 +29,7 @@
       --warn: #f59e0b;
       --danger: #ef4444;
       --border: rgba(251, 246, 240, 0.12);
-      --topbar-bg: rgba(20, 16, 14, 0.92);
+      --topbar-bg: rgba(20, 16, 14, 0.94);
       --radius: 16px;
     }
     html[data-theme="light"] {
@@ -44,7 +44,7 @@
       --warn: #c77700;
       --danger: #dc2626;
       --border: rgba(28, 22, 19, 0.12);
-      --topbar-bg: rgba(246, 241, 234, 0.94);
+      --topbar-bg: rgba(246, 241, 234, 0.96);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -85,6 +85,7 @@
       z-index: 90;
       display: grid;
       place-items: center;
+      padding: 16px;
       background: rgba(12, 9, 8, 0.72);
       opacity: 1;
       transition: opacity 0.4s ease;
@@ -104,12 +105,13 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      padding: 30px 36px;
-      border-radius: 22px;
-      background: #1e1815;
+      padding: 26px 24px;
+      border-radius: 20px;
+      background: var(--surface);
       border: 1px solid rgba(242, 184, 75, 0.45);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      max-width: min(90vw, 520px);
+      width: 100%;
+      max-width: 460px;
     }
     .welcome-role-tag {
       display: inline-block;
@@ -123,14 +125,15 @@
     }
     .welcome-main-title {
       margin: 0;
-      font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+      font-size: clamp(1.5rem, 6vw, 2.3rem);
       font-weight: 800;
       color: var(--accent-2);
+      word-break: break-word;
     }
     .welcome-sub-text {
       margin: 8px 0 18px;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .topbar {
@@ -139,7 +142,7 @@
       z-index: 20;
       background: var(--topbar-bg);
       border-bottom: 1px solid var(--border);
-      padding: 11px 18px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -151,23 +154,24 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      min-width: 0;
     }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
     }
     .brand-logo-svg {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       flex-shrink: 0;
     }
     .brand-sub {
       display: block;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
@@ -176,19 +180,23 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(242, 184, 75, 0.14);
       border: 1px solid rgba(242, 184, 75, 0.3);
       color: var(--accent-2);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
+      max-width: 100%;
     }
     .topbar-right {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      min-width: 0;
+      flex: 1 1 auto;
+      justify-content: flex-end;
     }
     .nav {
       display: flex;
@@ -199,10 +207,11 @@
     .nav a, .icon-chip {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -229,11 +238,11 @@
     .container {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 22px 18px 34px;
-      animation: pageGlideIn 0.28s ease-out both;
+      padding: 20px 16px 32px;
+      animation: pageGlideIn 0.25s ease-out both;
     }
     @keyframes pageGlideIn {
-      0% { opacity: 0; transform: translateY(8px); }
+      0% { opacity: 0; transform: translateY(6px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
@@ -242,21 +251,23 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
     .hero h1 {
       margin: 0 0 4px;
-      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      font-size: clamp(1.35rem, 5vw, 2rem);
+      line-height: 1.2;
     }
     .hero p {
       margin: 0;
       color: var(--muted);
+      font-size: 0.92rem;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
       align-items: start;
     }
     .card {
@@ -264,12 +275,13 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
+      min-width: 0;
     }
     .badge {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       background: rgba(242, 184, 75, 0.15);
       color: var(--accent-2);
@@ -301,28 +313,29 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     th, td {
-      padding: 10px;
+      padding: 9px 8px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
     th { color: var(--muted); font-weight: 600; }
-    .messages { display: grid; gap: 10px; margin-bottom: 16px; }
+    .messages { display: grid; gap: 8px; margin-bottom: 14px; }
     .msg {
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
       background: var(--surface-2);
       border-left: 4px solid var(--accent-2);
+      font-size: 0.88rem;
     }
     .msg.error { border-left-color: var(--danger); }
     .msg.success { border-left-color: var(--ok); }
 
     .creator-footer {
       max-width: 1280px;
-      margin: 10px auto 28px;
-      padding: 13px 18px;
+      margin: 8px auto 24px;
+      padding: 12px 16px;
       border-radius: var(--radius);
       background: var(--surface);
       border: 1px solid var(--border);
@@ -331,7 +344,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
     .creator-links {
@@ -340,34 +353,65 @@
       gap: 8px;
     }
     .creator-link {
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       font-weight: 600;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
-    @media (max-width: 720px) {
-      .topbar { padding: 10px 12px; }
-      .container { padding: 16px 12px 28px; }
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .topbar-left {
+        justify-content: space-between;
+      }
+      .topbar-right {
+        justify-content: flex-start;
+      }
       .nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
         width: 100%;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 4px;
       }
       .nav a, .icon-chip {
-        white-space: nowrap;
-        padding: 7px 11px;
-        font-size: 0.8rem;
+        width: 100%;
+        padding: 8px 8px;
+        font-size: 0.78rem;
+        border-radius: 10px;
       }
-      .card { padding: 14px; }
+      .container {
+        padding: 14px 12px 24px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 13px;
+        border-radius: 14px;
+      }
       table {
         display: block;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
         white-space: nowrap;
+      }
+      .creator-footer {
+        margin: 8px 12px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
   </style>
@@ -506,7 +550,6 @@
         return audioCtx;
       }
 
-      // Qisqa, yumshoq va quloqni charchatmaydigan tugma ovozi
       function triggerSoftClick() {
         if (!soundEnabled || !audioCtx || audioCtx.state !== "running") return;
         try {
