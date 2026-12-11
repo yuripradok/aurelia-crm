@@ -21,7 +21,7 @@
       --border: rgba(251, 246, 240, 0.11);
       --radius: 16px;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -179,6 +179,7 @@
     .msg.error { border-left-color: var(--danger); }
     .msg.success { border-left-color: var(--ok); }
   </style>
+  {% block extra_head %}{% endblock %}
 </head>
 <body>
   <header class="topbar">
@@ -235,5 +236,7 @@
     {% endif %}
     {% block content %}{% endblock %}
   </main>
+
+  {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -3,6 +3,79 @@
 {% block title %}Kassa va Smena — Restoran CRM{% endblock %}
 
 {% block content %}
+  <style>
+    .billing-grid {
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      margin-bottom: 24px;
+    }
+    .billing-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .billing-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .billing-stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .billing-stat-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .billing-field-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .billing-input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .billing-input:focus {
+      outline: none;
+      border-color: rgba(242, 184, 75, 0.55);
+    }
+    .billing-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .quick-amount-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .quick-amt-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quick-amt-btn:hover {
+      color: var(--text);
+      border-color: rgba(242, 184, 75, 0.45);
+      background: rgba(224, 109, 43, 0.16);
+    }
+  </style>
+
   <div class="hero">
     <div>
       <span class="badge">Kassa, To‘lov va Smena</span>
@@ -11,7 +84,38 @@
     </div>
   </div>
 
-  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); margin-bottom:24px;">
+  <div class="billing-summary-strip">
+    <div class="billing-stat">
+      <div class="billing-stat-label">Smena holati</div>
+      <div class="billing-stat-val">
+        {% if open_shift %}
+          <span class="text-ok">#{{ open_shift.pk }} Ochiq</span>
+        {% else %}
+          <span style="color:var(--muted);">Yopiq</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="billing-stat">
+      <div class="billing-stat-label">Kutilayotgan kassa naqdi</div>
+      <div class="billing-stat-val" style="color:var(--accent-2);">
+        {% if open_shift %}
+          {{ open_shift.expected_cash_in_drawer|floatformat:0 }} so‘m
+        {% else %}
+          0 so‘m
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="billing-stat">
+      <div class="billing-stat-label">To‘lov kutilayotgan buyurtmalar</div>
+      <div class="billing-stat-val" style="color:var(--warn);">
+        {{ unpaid_orders|length }} ta
+      </div>
+    </div>
+  </div>
+
+  <div class="grid billing-grid">
     <div class="card">
       <h3 style="margin-top:0;">Kassa smenasi</h3>
       {% if open_shift %}
@@ -51,8 +155,8 @@
           {% csrf_token %}
           <input type="hidden" name="action" value="close_shift" />
           <div style="flex:1; min-width:180px;">
-            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Smena oxirida sanalgan naqd</label>
-            <input type="number" step="0.01" min="0" name="closing_cash_declared" required placeholder="0" style="width:100%; padding:9px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+            <label class="billing-field-label">Smena oxirida sanalgan naqd</label>
+            <input type="number" step="0.01" min="0" name="closing_cash_declared" required placeholder="0" class="billing-input" />
           </div>
           <button class="btn secondary" type="submit">Smenani yopish</button>
         </form>
@@ -62,12 +166,12 @@
           {% csrf_token %}
           <input type="hidden" name="action" value="open_shift" />
           <div>
-            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Boshlang‘ich naqd pul (so‘m)</label>
-            <input type="number" step="0.01" min="0" name="opening_cash" value="0" required style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+            <label class="billing-field-label">Boshlang‘ich naqd pul (so‘m)</label>
+            <input type="number" step="0.01" min="0" name="opening_cash" value="0" required class="billing-input" />
           </div>
           <div>
-            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Izoh (ixtiyoriy)</label>
-            <input type="text" name="note" placeholder="Kunduzgi smena" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+            <label class="billing-field-label">Izoh (ixtiyoriy)</label>
+            <input type="text" name="note" placeholder="Kunduzgi smena" class="billing-input" />
           </div>
           <button class="btn" type="submit">Smenani ochish</button>
         </form>
@@ -77,44 +181,48 @@
     <div class="card">
       <h3 style="margin-top:0;">To‘lov qabul qilish (Split Bill qo‘llab-quvvatlanadi)</h3>
       {% if unpaid_orders %}
-        <form method="post" style="display:grid; gap:10px;">
+        <form method="post" id="paymentForm" style="display:grid; gap:10px;">
           {% csrf_token %}
           <input type="hidden" name="action" value="take_payment" />
 
           <div>
-            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">To‘lanmagan / qisman to‘langan buyurtma</label>
-            <select name="order_id" required style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
+            <label class="billing-field-label">To‘lanmagan / qisman to‘langan buyurtma</label>
+            <select name="order_id" id="orderSelect" required class="billing-input">
               {% for o in unpaid_orders %}
-                <option value="{{ o.pk }}">
+                <option value="{{ o.pk }}" data-balance="{{ o.balance_due|floatformat:0 }}">
                   {{ o.number }} — Stol №{{ o.table.number }} | Qoldiq: {{ o.balance_due|floatformat:0 }} so‘m
                 </option>
               {% endfor %}
             </select>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="billing-two-col">
             <div>
-              <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">To‘lov turi</label>
-              <select name="method" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
+              <label class="billing-field-label">To‘lov turi</label>
+              <select name="method" class="billing-input">
                 {% for val, label in payment_methods %}
                   <option value="{{ val }}">{{ label }}</option>
                 {% endfor %}
               </select>
             </div>
             <div>
-              <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Summa (so‘m)</label>
-              <input type="number" step="0.01" min="1" name="amount" required placeholder="Masalan: 120000" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+              <label class="billing-field-label">Summa (so‘m)</label>
+              <input type="number" step="0.01" min="1" name="amount" id="paymentAmountInput" required placeholder="Masalan: 120000" class="billing-input" />
+              <div class="quick-amount-row">
+                <button type="button" class="quick-amt-btn" id="fillFullBalanceBtn">To‘liq qoldiq</button>
+                <button type="button" class="quick-amt-btn" id="fillHalfBalanceBtn">Yarmi (50%)</button>
+              </div>
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="billing-two-col">
             <div>
-              <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Chek bo‘lish belgisi</label>
-              <input type="text" name="payer_label" placeholder="1-mehmon / Umumiy" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+              <label class="billing-field-label">Chek bo‘lish belgisi</label>
+              <input type="text" name="payer_label" placeholder="1-mehmon / Umumiy" class="billing-input" />
             </div>
             <div>
-              <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Chek / Ref raqami</label>
-              <input type="text" name="transaction_ref" placeholder="Ixtiyoriy" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+              <label class="billing-field-label">Chek / Ref raqami</label>
+              <input type="text" name="transaction_ref" placeholder="Ixtiyoriy" class="billing-input" />
             </div>
           </div>
 
@@ -131,7 +239,7 @@
     </div>
   </div>
 
-  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+  <div class="grid billing-grid" style="margin-bottom:0;">
     <div class="card">
       <h3 style="margin-top:0;">So‘nggi to‘lovlar</h3>
       {% if recent_payments %}
@@ -196,4 +304,34 @@
       {% endif %}
     </div>
   </div>
+
+  <script>
+    (function () {
+      const orderSelect = document.getElementById("orderSelect");
+      const amountInput = document.getElementById("paymentAmountInput");
+      const fillFullBtn = document.getElementById("fillFullBalanceBtn");
+      const fillHalfBtn = document.getElementById("fillHalfBalanceBtn");
+
+      function getSelectedBalance() {
+        if (!orderSelect || !orderSelect.selectedOptions.length) return 0;
+        const raw = orderSelect.selectedOptions[0].dataset.balance || "0";
+        const cleaned = String(raw).replace(/[^0-9.]/g, "");
+        return parseFloat(cleaned) || 0;
+      }
+
+      if (fillFullBtn && amountInput) {
+        fillFullBtn.addEventListener("click", () => {
+          const bal = getSelectedBalance();
+          if (bal > 0) amountInput.value = String(Math.round(bal));
+        });
+      }
+
+      if (fillHalfBtn && amountInput) {
+        fillHalfBtn.addEventListener("click", () => {
+          const bal = getSelectedBalance();
+          if (bal > 0) amountInput.value = String(Math.round(bal / 2));
+        });
+      }
+    })();
+  </script>
 {% endblock %}

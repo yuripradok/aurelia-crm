@@ -3,36 +3,181 @@
 {% block title %}Menyu — Restoran CRM{% endblock %}
 
 {% block content %}
+  <style>
+    .menu-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .menu-search-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-left: auto;
+    }
+    .menu-search-input {
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      min-width: 210px;
+      font-size: 0.88rem;
+    }
+    .menu-search-input:focus {
+      outline: none;
+      border-color: rgba(242, 184, 75, 0.55);
+    }
+    .menu-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .menu-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(242, 184, 75, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+    .menu-card-media {
+      position: relative;
+      height: 180px;
+      background: linear-gradient(135deg, rgba(224, 109, 43, 0.25), rgba(242, 184, 75, 0.12));
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+    }
+    .menu-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+    .menu-card-media-overlay {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 8px;
+    }
+    .menu-price-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(20, 16, 14, 0.84);
+      border: 1px solid rgba(251, 246, 240, 0.14);
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: 0.84rem;
+      backdrop-filter: blur(8px);
+    }
+    .menu-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .menu-empty-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+  </style>
+
   <div class="hero">
     <div>
       <span class="badge">Ishtaha ochuvchi menyu</span>
       <h1 style="margin-top:8px;">Issiq taomlar, maxsus souslar va tavsiyalar</h1>
       <p>Har bir taom yangi masalliqlar va oshpaz mahorati bilan tayyorlanadi.</p>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <a class="btn {% if not selected_category and not only_specials %}{% else %}secondary{% endif %}" href="/menu/">Barchasi</a>
-      <a class="btn {% if only_specials %}{% else %}secondary{% endif %}" href="/menu/?specials=1">Chef tavsiyasi</a>
-      {% for cat in categories %}
-        <a class="btn {% if selected_category == cat.pk|stringformat:'s' %}{% else %}secondary{% endif %}" href="/menu/?category={{ cat.pk }}">
-          {{ cat.name }}
-        </a>
-      {% endfor %}
+  </div>
+
+  <div class="menu-toolbar">
+    <a class="btn {% if not selected_category and not only_specials %}{% else %}secondary{% endif %}" href="/menu/">
+      Barchasi
+    </a>
+    <a class="btn {% if only_specials %}{% else %}secondary{% endif %}" href="/menu/?specials=1">
+      Chef tavsiyasi
+    </a>
+    {% for cat in categories %}
+      <a class="btn {% if selected_category == cat.pk|stringformat:'s' %}{% else %}secondary{% endif %}" href="/menu/?category={{ cat.pk }}">
+        {{ cat.name }}
+      </a>
+    {% endfor %}
+
+    <div class="menu-search-wrap">
+      <input
+        type="search"
+        id="menuSearchInput"
+        class="menu-search-input"
+        placeholder="Taom yoki tarkib bo‘yicha qidirish..."
+        aria-label="Taom qidirish"
+      />
+      <button type="button" id="clearMenuSearchBtn" class="btn secondary" style="display:none;">
+        Tozalash
+      </button>
+    </div>
+  </div>
+
+  <div class="menu-meta-bar">
+    <div>
+      Faol ko‘rinish:
+      <strong style="color:var(--text);">
+        {% if only_specials %}
+          Chef tavsiyasi
+        {% elif selected_category %}
+          Kategoriya filtri
+        {% else %}
+          Barcha taomlar
+        {% endif %}
+      </strong>
+    </div>
+    <div>
+      Ko‘rsatilmoqda: <strong id="visibleMenuCount" style="color:var(--accent-2);">{{ items|length }}</strong> ta taom
     </div>
   </div>
 
   {% if items %}
-    <div class="grid">
+    <div class="grid" id="menuItemsGrid">
       {% for item in items %}
-        <article class="card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
-          {% if item.display_image %}
-            <img src="{{ item.display_image }}" alt="{{ item.name }}" style="width:100%; height:180px; object-fit:cover; display:block;" />
-          {% else %}
-            <div style="height:130px; background:linear-gradient(135deg, rgba(224,109,43,0.25), rgba(242,184,75,0.12)); display:flex; align-items:flex-end; padding:14px;">
+        <article
+          class="card menu-card"
+          data-search="{{ item.name|lower }} {{ item.category.name|lower }} {{ item.appetizing_description|default:''|lower }} {{ item.ingredients|default:''|lower }}"
+        >
+          <div class="menu-card-media">
+            {% if item.display_image %}
+              <img src="{{ item.display_image }}" alt="{{ item.name }}" />
+            {% endif %}
+            <div class="menu-card-media-overlay">
               <span class="badge">{{ item.category.name }}</span>
+              <span class="menu-price-pill">{{ item.price|floatformat:0 }} so‘m</span>
             </div>
-          {% endif %}
+          </div>
 
-          <div style="padding:18px; display:flex; flex-direction:column; gap:10px; flex:1;">
+          <div class="menu-card-body">
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               {% if item.is_chef_special %}<span class="badge">Chef tavsiyasi</span>{% endif %}
               {% if item.is_popular %}<span class="badge ok">Mashhur</span>{% endif %}
@@ -41,7 +186,6 @@
 
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
               <h3 style="margin:0; font-size:1.1rem;">{{ item.name }}</h3>
-              <strong style="color:var(--accent-2); white-space:nowrap;">{{ item.price|floatformat:0 }} so‘m</strong>
             </div>
 
             {% if item.appetizing_description %}
@@ -64,12 +208,68 @@
         </article>
       {% endfor %}
     </div>
+
+    <div id="noSearchMatchCard" class="card" style="display:none; margin-top:16px;">
+      <h3 style="margin-top:0;">Qidiruv bo‘yicha taom topilmadi</h3>
+      <p style="color:var(--muted); margin:0;">Boshqa so‘z bilan qidirib ko‘ring yoki qidiruv maydonini tozalang.</p>
+    </div>
   {% else %}
     <div class="card">
-      <h3 style="margin-top:0;">Menyu hozircha bo‘sh</h3>
-      <p style="color:var(--muted);">
-        Taomlar qo‘shish uchun <a href="/admin/" style="color:var(--accent-2);">Admin panelga</a> kiring, avval <strong>Menyu kategoriyalari</strong>, keyin <strong>Menyu taomlari</strong> yarating.
+      <h3 style="margin-top:0;">
+        {% if only_specials %}
+          Hozircha «Chef tavsiyasi» taomlari qo‘shilmagan
+        {% else %}
+          Menyu hozircha bo‘sh
+        {% endif %}
+      </h3>
+      <p style="color:var(--muted); margin:0;">
+        Taomlar qo‘shish uchun <strong>Admin panelga</strong> kiring, avval <strong>Menyu kategoriyalari</strong>, keyin <strong>Menyu taomlari</strong> yarating (Chef tavsiyasida chiqishi uchun maxsus tavsiya belgisini yoqing).
       </p>
+      <div class="menu-empty-actions">
+        {% if only_specials or selected_category %}
+          <a class="btn secondary" href="/menu/">Barcha taomlarni ko‘rish</a>
+        {% endif %}
+        <a class="btn" href="/admin/">Admin panelga o‘tish</a>
+      </div>
     </div>
   {% endif %}
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("menuSearchInput");
+      const clearBtn = document.getElementById("clearMenuSearchBtn");
+      const grid = document.getElementById("menuItemsGrid");
+      const countEl = document.getElementById("visibleMenuCount");
+      const noMatchCard = document.getElementById("noSearchMatchCard");
+
+      if (!searchInput || !grid) return;
+
+      const cards = Array.from(grid.querySelectorAll(".menu-card"));
+
+      function applySearchFilter() {
+        const query = searchInput.value.trim().toLowerCase();
+        let shown = 0;
+
+        cards.forEach((card) => {
+          const hay = card.dataset.search || "";
+          const matches = !query || hay.includes(query);
+          card.style.display = matches ? "" : "none";
+          if (matches) shown += 1;
+        });
+
+        if (countEl) countEl.textContent = String(shown);
+        if (clearBtn) clearBtn.style.display = query ? "inline-flex" : "none";
+        if (noMatchCard) noMatchCard.style.display = shown === 0 ? "block" : "none";
+      }
+
+      searchInput.addEventListener("input", applySearchFilter);
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          applySearchFilter();
+          searchInput.focus();
+        });
+      }
+    })();
+  </script>
 {% endblock %}

@@ -3,62 +3,130 @@
 {% block title %}Boshqaruv markazi — Restoran CRM{% endblock %}
 
 {% block content %}
+  <style>
+    .dash-filter-form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .dash-date-input {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 75, 0.35);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+    .kpi-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 8px 0 6px;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .quick-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .dash-panels-grid {
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    }
+    .dash-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .dash-panel-header h3 {
+      margin: 0;
+    }
+  </style>
+
   <div class="hero">
     <div>
       <span class="badge">Tezkor Hisob-Kitob</span>
       <h1 style="margin-top:8px;">Boshqaruv va bitta tugmali hisoblagich</h1>
       <p>Nechta odam kirdi, nechta joy ortib qoldi va nechta ovqat buyurtma qilindi — barchasi bitta tugmada.</p>
     </div>
-    <form method="get" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+
+    <form method="get" id="dashFilterForm" class="dash-filter-form">
       <input type="hidden" name="calc" value="1" />
       <input
         type="date"
         name="date"
+        id="dashDateInput"
         value="{{ selected_date }}"
-        style="padding:9px 12px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);"
+        class="dash-date-input"
       />
       <button class="btn" type="submit">Hisobni yangilash</button>
     </form>
   </div>
 
+  <div class="quick-actions-row">
+    <a class="btn secondary" href="/hall/?date={{ selected_date }}">Zal &amp; Bron kalendari</a>
+    <a class="btn secondary" href="/menu/">Menyu va tavsiyalar</a>
+    <a class="btn secondary" href="/orders/waiter/">Ofitsiant buyurtmalari</a>
+    <a class="btn secondary" href="/orders/kitchen/">Oshxona KDS</a>
+    <a class="btn secondary" href="/billing/">Kassa &amp; Smena</a>
+  </div>
+
   <!-- Bitta tugma natijasi: Odamlar, Joylar, Buyurtma ovqatlar -->
   <div class="grid" style="margin-bottom:24px;">
-    <div class="card">
-      <div style="color:var(--muted); font-size:0.86rem;">Kirgan odamlar (bron + band)</div>
-      <div style="font-size:1.75rem; font-weight:700; margin:6px 0; color:var(--accent-2);">
+    <div class="card kpi-card">
+      <div class="kpi-label">Kirgan odamlar (bron + band)</div>
+      <div class="kpi-value" style="color:var(--accent-2);">
         {{ people_entered }} kishi
       </div>
-      <div style="font-size:0.82rem; color:var(--muted);">
-        Sana: {{ selected_date }}
-      </div>
+      <div class="kpi-sub">Sana: {{ selected_date }}</div>
     </div>
 
-    <div class="card">
-      <div style="color:var(--muted); font-size:0.86rem;">Ortib qolgan joylar (o‘rindiq)</div>
-      <div style="font-size:1.75rem; font-weight:700; margin:6px 0; color:var(--ok);">
+    <div class="card kpi-card">
+      <div class="kpi-label">Ortib qolgan joylar (o‘rindiq)</div>
+      <div class="kpi-value" style="color:var(--ok);">
         {{ remaining_seats }} o‘rin
       </div>
-      <div style="font-size:0.82rem; color:var(--muted);">
+      <div class="kpi-sub">
         Jami zal sig‘imi: {{ total_seats }} o‘rin ({{ free_tables_count }}/{{ total_tables_count }} stol bo‘sh)
       </div>
     </div>
 
-    <div class="card">
-      <div style="color:var(--muted); font-size:0.86rem;">Buyurtma tushgan ovqatlar</div>
-      <div style="font-size:1.75rem; font-weight:700; margin:6px 0;">
+    <div class="card kpi-card">
+      <div class="kpi-label">Buyurtma tushgan ovqatlar</div>
+      <div class="kpi-value">
         {{ total_food_portions }} porsiya
       </div>
-      <div style="font-size:0.82rem; color:var(--muted);">
-        Jami buyurtmalar: {{ orders_count_day }} ta
-      </div>
+      <div class="kpi-sub">Jami buyurtmalar: {{ orders_count_day }} ta</div>
     </div>
 
-    <div class="card">
-      <div style="color:var(--muted); font-size:0.86rem;">Bugungi sof tushum</div>
-      <div style="font-size:1.75rem; font-weight:700; margin:6px 0; color:var(--accent-2);">
+    <div class="card kpi-card">
+      <div class="kpi-label">Bugungi sof tushum</div>
+      <div class="kpi-value" style="color:var(--accent-2);">
         {{ net_revenue|floatformat:0 }} so‘m
       </div>
-      <div style="font-size:0.82rem; color:var(--muted);">
+      <div class="kpi-sub">
         {% if open_shift %}
           Smena #{{ open_shift.pk }} ochiq
         {% else %}
@@ -69,10 +137,10 @@
   </div>
 
   <!-- Qaysi ovqatdan nechta buyurtma tushgani + to'lov nazorati -->
-  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+  <div class="grid dash-panels-grid">
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;">Buyurtma qilingan ovqatlar tafsiloti</h3>
+      <div class="dash-panel-header">
+        <h3>Buyurtma qilingan ovqatlar tafsiloti</h3>
         <span class="badge">{{ total_food_portions }} porsiya</span>
       </div>
       {% if food_breakdown %}
@@ -98,8 +166,8 @@
     </div>
 
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;">To‘lov nazorati (qolib ketmasligi uchun)</h3>
+      <div class="dash-panel-header">
+        <h3>To‘lov nazorati (qolib ketmasligi uchun)</h3>
         <span class="badge warn">{{ unpaid_orders_count }} ta</span>
       </div>
       {% if unpaid_orders %}
@@ -128,4 +196,18 @@
       {% endif %}
     </div>
   </div>
+
+  <script>
+    (function () {
+      const dashDateInput = document.getElementById("dashDateInput");
+      const dashFilterForm = document.getElementById("dashFilterForm");
+      if (dashDateInput && dashFilterForm) {
+        dashDateInput.addEventListener("change", () => {
+          if (dashDateInput.value) {
+            dashFilterForm.submit();
+          }
+        });
+      }
+    })();
+  </script>
 {% endblock %}

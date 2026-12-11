@@ -59,10 +59,11 @@
       <p>Sana, soat va davomiylikni bir bosishda tanlang — tugash vaqti va bo‘sh stollar o‘zi hisoblanadi.</p>
     </div>
 
-    <form method="get" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+    <form method="get" id="dateFilterForm" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
       <input
         type="date"
         name="date"
+        id="filterDateInput"
         value="{{ selected_date }}"
         style="padding:9px 12px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);"
       />
@@ -277,12 +278,27 @@
 
   <script>
     (function () {
+      const filterDateInput = document.getElementById("filterDateInput");
+      const dateFilterForm = document.getElementById("dateFilterForm");
+      const resDateInput = document.getElementById("resDate");
       const timeInput = document.getElementById("resTime");
       const durInput = document.getElementById("durationInput");
       const guestsInput = document.getElementById("guestsInput");
       const calcEndLabel = document.getElementById("calcEndLabel");
       const tableSelect = document.getElementById("tableSelect");
       const fitHint = document.getElementById("fitHint");
+
+      if (filterDateInput && dateFilterForm) {
+        filterDateInput.addEventListener("change", () => {
+          if (filterDateInput.value) {
+            dateFilterForm.submit();
+          }
+        });
+      }
+
+      if (filterDateInput && resDateInput && !resDateInput.value) {
+        resDateInput.value = filterDateInput.value;
+      }
 
       function updateEndTime() {
         const tVal = timeInput.value || "18:00";
