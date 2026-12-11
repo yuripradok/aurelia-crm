@@ -490,13 +490,6 @@
       font-size: 0.92rem;
     }
 
-    /* =========================================================
-       TELEFON UCHUN PREMIUM PUSHTI DIZAYN:
-       1) Ochilganda markazda katta tabiiy pushti gul + "Aurelia"
-       2) 3 ta chiziqcha bosilib bo'lim tanlanguncha gul turadi,
-          tanlangach o'sha bo'lim ichidagi ma'lumotlar chiqadi
-       3) Tabiiy gul yaproqlari + bosganda mayin tushib to'kilish
-       ========================================================= */
     @keyframes roseBloomPulse {
       0%, 100% {
         transform: scale(0.98) rotate(-1.5deg);
@@ -544,7 +537,6 @@
         display: none !important;
       }
 
-      /* Telefon foni va premium pushti uslub */
       body.mobile-rose-active {
         background:
           radial-gradient(circle at 82% 16%, rgba(255, 138, 186, 0.22), transparent 44%),
@@ -589,7 +581,6 @@
         color: #9d174d;
       }
 
-      /* Ochilgach bo'lim tanlanmaguncha asosiy kontent o'rnida katta pushti gul va "Aurelia" turadi */
       body.mobile-rose-active.is-rose-showcase-mode .workspace-shell > main > *:not(.mobile-hero-rose-stage) {
         display: none !important;
       }
@@ -715,7 +706,6 @@
         color: #fff;
       }
 
-      /* 3 ta chiziqcha tugmasi */
       .mobile-bottom-menu-btn.is-visible-logged-in {
         position: fixed;
         right: 14px;
@@ -756,7 +746,6 @@
         pointer-events: auto;
       }
 
-      /* Chap yon oyna — haqiqiy tabiiy gul bargi (yaproq) silueti va tomiri */
       .side-rail {
         top: 10px;
         left: 4px;
@@ -812,7 +801,6 @@
         padding: 6px 2px;
       }
 
-      /* Har bir bo'lim — tabiiy egilgan gul yaprog'i ko'rinishida */
       .side-rail .rail-link {
         position: relative;
         display: flex;
@@ -1253,6 +1241,7 @@
         en: {
           "(bron + band)": "(booked + occupied)",
           "(o‘rindiq)": "(seats)",
+          "(o'rindiq)": "(seats)",
           "(qolib ketmasligi uchun)": "(to prevent missed bills)",
           "(ixtiyoriy)": "(optional)",
           "(majburiy)": "(required)",
@@ -1261,7 +1250,12 @@
           "(yopiq)": "(closed)",
           "(faol)": "(active)",
           "(bo‘sh)": "(available)",
+          "(bo'sh)": "(available)",
           "(band)": "(occupied)",
+          "Xush kelibsiz": "Welcome",
+          "Smena oynasi tayyor.": "Shift workspace is ready.",
+          "Smena oynasi tayyor": "Shift workspace is ready",
+          "Kirish": "Enter",
           "Boshqaruv markazi": "Management Center",
           "Tezkor Hisob-Kitob": "Quick Ledger",
           "Boshqaruv va bitta tugmali hisoblagich": "Management and one-click counter",
@@ -1298,16 +1292,53 @@
           "Ofitsiant": "Waiter",
           "Kassir": "Cashier",
           "Oshpaz": "Chef",
-          "Smena oynasi tayyor.": "Shift workspace is ready.",
-          "Kirish": "Enter",
-          "Xush kelibsiz": "Welcome",
           "Zal & Bron": "Hall & Booking",
           "Ma'lumot topilmadi": "No data found",
-          "Hozircha ma'lumot yo‘q": "No records yet"
+          "Hozircha ma'lumot yo‘q": "No records yet",
+          "Hozircha ma'lumot yo'q": "No records yet",
+          "Ovqat": "Dish",
+          "Miqdor": "Quantity",
+          "Summa": "Amount",
+          "Stol": "Table",
+          "Buyurtma": "Order",
+          "Holat": "Status",
+          "Vaqt": "Time",
+          "Sana": "Date",
+          "To‘langan": "Paid",
+          "To'langan": "Paid",
+          "To‘lanmagan": "Unpaid",
+          "To'lanmagan": "Unpaid",
+          "Kutilmoqda": "Pending",
+          "Tayyorlanmoqda": "Preparing",
+          "Tayyor": "Ready",
+          "Topshirildi": "Served",
+          "Bekor qilindi": "Cancelled",
+          "Saqlash": "Save",
+          "Bekor qilish": "Cancel",
+          "O‘chirish": "Delete",
+          "O'chirish": "Delete",
+          "Tahrirlash": "Edit",
+          "Qo‘shish": "Add",
+          "Qo'shish": "Add",
+          "Yangi": "New",
+          "Barchasi": "All",
+          "Bugun": "Today",
+          "Kecha": "Yesterday",
+          "Sabab": "Reason",
+          "Izoh": "Note",
+          "Telefon": "Phone",
+          "Mehmon": "Guest",
+          "Mehmonlar": "Guests",
+          "Xodim": "Staff",
+          "Xodimlar": "Staff",
+          "Narx": "Price",
+          "Kategoriya": "Category",
+          "Tavsif": "Description"
         },
         ru: {
           "(bron + band)": "(бронь + занято)",
           "(o‘rindiq)": "(мест)",
+          "(o'rindiq)": "(мест)",
           "(qolib ketmasligi uchun)": "(чтобы не забыть)",
           "(ixtiyoriy)": "(необязательно)",
           "(majburiy)": "(обязательно)",
@@ -1316,7 +1347,12 @@
           "(yopiq)": "(закрыто)",
           "(faol)": "(активно)",
           "(bo‘sh)": "(свободно)",
+          "(bo'sh)": "(свободно)",
           "(band)": "(занято)",
+          "Xush kelibsiz": "Добро пожаловать",
+          "Smena oynasi tayyor.": "Окно смены готово.",
+          "Smena oynasi tayyor": "Окно смены готово",
+          "Kirish": "Войти",
           "Boshqaruv markazi": "Центр управления",
           "Tezkor Hisob-Kitob": "Быстрый учёт",
           "Boshqaruv va bitta tugmali hisoblagich": "Управление и счётчик в один клик",
@@ -1353,12 +1389,48 @@
           "Ofitsiant": "Официант",
           "Kassir": "Кассир",
           "Oshpaz": "Повар",
-          "Smena oynasi tayyor.": "Окно смены готово.",
-          "Kirish": "Войти",
-          "Xush kelibsiz": "Добро пожаловать",
           "Zal & Bron": "Зал и бронь",
           "Ma'lumot topilmadi": "Данные не найдены",
-          "Hozircha ma'lumot yo‘q": "Данных пока нет"
+          "Hozircha ma'lumot yo‘q": "Данных пока нет",
+          "Hozircha ma'lumot yo'q": "Данных пока нет",
+          "Ovqat": "Блюдо",
+          "Miqdor": "Количество",
+          "Summa": "Сумма",
+          "Stol": "Стол",
+          "Buyurtma": "Заказ",
+          "Holat": "Статус",
+          "Vaqt": "Время",
+          "Sana": "Дата",
+          "To‘langan": "Оплачено",
+          "To'langan": "Оплачено",
+          "To‘lanmagan": "Не оплачено",
+          "To'lanmagan": "Не оплачено",
+          "Kutilmoqda": "Ожидает",
+          "Tayyorlanmoqda": "Готовится",
+          "Tayyor": "Готово",
+          "Topshirildi": "Подано",
+          "Bekor qilindi": "Отменено",
+          "Saqlash": "Сохранить",
+          "Bekor qilish": "Отмена",
+          "O‘chirish": "Удалить",
+          "O'chirish": "Удалить",
+          "Tahrirlash": "Изменить",
+          "Qo‘shish": "Добавить",
+          "Qo'shish": "Добавить",
+          "Yangi": "Новый",
+          "Barchasi": "Все",
+          "Bugun": "Сегодня",
+          "Kecha": "Вчера",
+          "Sabab": "Причина",
+          "Izoh": "Примечание",
+          "Telefon": "Телефон",
+          "Mehmon": "Гость",
+          "Mehmonlar": "Гости",
+          "Xodim": "Сотрудник",
+          "Xodimlar": "Сотрудники",
+          "Narx": "Цена",
+          "Kategoriya": "Категория",
+          "Tavsif": "Описание"
         }
       };
 
@@ -1366,13 +1438,16 @@
         en: {
           "kishi": "guests",
           "o‘rindiq": "seats",
+          "o'rindiq": "seats",
           "o‘rin": "seats",
           "porsiya": "portions",
           "so‘m": "UZS",
+          "so'm": "UZS",
           "ta": "items",
           "bron": "booked",
           "band": "occupied",
           "bo‘sh": "free",
+          "bo'sh": "free",
           "stol": "table",
           "smena": "shift",
           "zakaz": "order",
@@ -1384,13 +1459,16 @@
         ru: {
           "kishi": "чел.",
           "o‘rindiq": "мест",
+          "o'rindiq": "мест",
           "o‘rin": "мест",
           "porsiya": "порций",
           "so‘m": "сум",
+          "so'm": "сум",
           "ta": "шт.",
           "bron": "бронь",
           "band": "занято",
           "bo‘sh": "свободно",
+          "bo'sh": "свободно",
           "stol": "стол",
           "smena": "смена",
           "zakaz": "заказ",
@@ -1456,7 +1534,8 @@
       let isTranslatingDom = false;
 
       function translatePageContent(targetLang) {
-        if (!mainContainerEl || isTranslatingDom) return;
+        const rootScope = document.body;
+        if (!rootScope || isTranslatingDom) return;
         isTranslatingDom = true;
         try {
           if (originalDocTitle === null) {
@@ -1464,11 +1543,13 @@
           }
           document.title = translateTextString(originalDocTitle, targetLang);
 
-          const walker = document.createTreeWalker(mainContainerEl, NodeFilter.SHOW_TEXT, null, false);
+          const walker = document.createTreeWalker(rootScope, NodeFilter.SHOW_TEXT, null, false);
           let node;
           while ((node = walker.nextNode())) {
-            const parentTag = node.parentElement && node.parentElement.tagName;
+            const parentEl = node.parentElement;
+            const parentTag = parentEl && parentEl.tagName;
             if (!parentTag || parentTag === "SCRIPT" || parentTag === "STYLE") continue;
+            if (parentEl.closest("#sideRailPanel, .mobile-top-bar, .rose-centerpiece-wrap")) continue;
             if (!textNodeOriginals.has(node)) {
               textNodeOriginals.set(node, node.nodeValue);
             }
@@ -1479,7 +1560,7 @@
             }
           }
 
-          mainContainerEl.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((field) => {
+          rootScope.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((field) => {
             if (!attrOriginals.has(field)) {
               attrOriginals.set(field, field.getAttribute("placeholder") || "");
             }
@@ -1494,7 +1575,6 @@
         }
       }
 
-      /* Telefonda markazdagi katta pushti gul + "Aurelia" sahnasini yaratish */
       function ensureMobileRoseStage() {
         if (!mainContainerEl) return;
         let stage = document.getElementById("mobileHeroRoseStage");
@@ -1647,7 +1727,6 @@
           setHalfDrawer(false);
         });
 
-        /* Telefonda bo'lim bosilganda yaproq mayin tushib to'kiladi, so'ng bo'lim ma'lumotlari ochiladi */
         sideRail.querySelectorAll("a.rail-link").forEach((link) => {
           link.addEventListener("click", (e) => {
             if (window.innerWidth > 820) return;
@@ -1799,12 +1878,12 @@
 
       applyLanguage(currentLang);
 
-      if (mainContainerEl && window.MutationObserver) {
+      if (document.body && window.MutationObserver) {
         const observer = new MutationObserver(() => {
           translatePageContent(currentLang);
           ensureMobileRoseStage();
         });
-        observer.observe(mainContainerEl, { childList: true, subtree: true, characterData: true });
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
       }
 
       window.addEventListener("pointerdown", () => {
