@@ -149,27 +149,6 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .lang-switcher {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-    }
-    .lang-btn {
-      padding: 4px 6px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--muted);
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-    .lang-btn.active {
-      background: rgba(242, 184, 75, 0.2);
-      border-color: rgba(242, 184, 75, 0.55);
-      color: var(--accent-2);
-    }
 
     .rail-nav {
       display: flex;
@@ -181,6 +160,7 @@
     .rail-link {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       padding: 7px 10px;
       border-radius: 10px;
@@ -190,6 +170,15 @@
       background: transparent;
       border: 1px solid transparent;
       white-space: nowrap;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+    .rail-link-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
     .rail-link-icon {
       width: 22px;
@@ -218,6 +207,44 @@
     }
     .rail-link.active svg {
       opacity: 1;
+    }
+    .lang-pill-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(242, 184, 75, 0.16);
+      color: var(--accent-2);
+    }
+
+    /* Til bo'limi ichki qutisi (UZ / EN / RU) */
+    .lang-drawer-panel {
+      display: none;
+      margin: 2px 0 4px 28px;
+      padding: 5px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .lang-drawer-panel.is-open {
+      display: grid;
+    }
+    .lang-choice-btn {
+      padding: 5px 4px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-choice-btn.active {
+      background: rgba(242, 184, 75, 0.2);
+      border-color: rgba(242, 184, 75, 0.55);
+      color: var(--accent-2);
     }
 
     .rail-bottom-stack {
@@ -298,8 +325,7 @@
     /* Telefon uchun maxsus elementlar (noutbukda yashirin) */
     .mobile-top-bar,
     .mobile-bottom-menu-btn,
-    .mobile-half-backdrop,
-    .mobile-only-aurelia-center {
+    .mobile-half-backdrop {
       display: none;
     }
 
@@ -469,7 +495,7 @@
     }
 
     /* =========================================================
-       TELEFON UCHUN MAXSUS: SHAFFOF + MAFIA + BO'M-BO'SH "AURELIA"
+       TELEFON UCHUN MAXSUS: SHAFFOF + MAFIA + TO'LIQ BO'LIM OYNALARI
        ========================================================= */
     @media (max-width: 820px) {
       #bookPageMain nav,
@@ -481,44 +507,19 @@
         display: none !important;
       }
 
-      /* Kirgandan keyin asosiy oyna bo'm-bo'sh bo'lib, markazda faqat AURELIA so'zi turadi */
-      body.mobile-logged-in #bookPageMain > *:not(.messages) {
-        display: none !important;
-      }
-      body.mobile-logged-in .mobile-only-aurelia-center {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: calc(100vh - 140px);
-        width: 100%;
-      }
-      .mobile-center-aurelia-word {
-        margin: 0;
-        font-size: 2.35rem;
-        font-weight: 900;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-        color: #f3c65f;
-        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-      }
-      html[data-theme="light"] .mobile-center-aurelia-word {
-        color: #8c5206;
-        text-shadow: none;
-      }
-
-      /* Eng yuqorida gorizontal qatorda: Ovoz, Rejim, Til, Chiqish */
+      /* Eng yuqorida gorizontal qatorda: Ovoz, Rejim, Chiqish */
       .mobile-top-bar {
         position: fixed;
         top: 10px;
-        left: 10px;
-        right: 10px;
+        left: 12px;
+        right: 12px;
         z-index: 45;
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 6px;
-        padding: 6px 8px;
+        gap: 8px;
+        padding: 7px 10px;
         border-radius: 16px;
         background: rgba(15, 11, 10, 0.62);
         backdrop-filter: blur(14px);
@@ -531,7 +532,7 @@
         border-color: rgba(185, 119, 14, 0.38);
       }
       .mobile-top-title {
-        font-size: 0.72rem;
+        font-size: 0.76rem;
         font-weight: 800;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -545,18 +546,18 @@
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
         flex-shrink: 0;
       }
       .top-ctrl-btn {
-        height: 30px;
-        padding: 0 7px;
-        border-radius: 9px;
+        height: 32px;
+        padding: 0 9px;
+        border-radius: 10px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 3px;
-        font-size: 0.68rem;
+        gap: 4px;
+        font-size: 0.72rem;
         font-weight: 700;
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid rgba(212, 175, 55, 0.3);
@@ -569,8 +570,8 @@
         color: #7c4905;
       }
       .top-ctrl-btn svg {
-        width: 13px;
-        height: 13px;
+        width: 14px;
+        height: 14px;
         flex-shrink: 0;
       }
       .top-ctrl-btn.is-exit {
@@ -628,8 +629,8 @@
         left: 0;
         bottom: 0;
         width: 50vw;
-        min-width: 190px;
-        max-width: 260px;
+        min-width: 195px;
+        max-width: 265px;
         z-index: 60;
         border-radius: 0 22px 22px 0;
         padding: 14px 9px 14px;
@@ -675,10 +676,6 @@
         padding-top: 3px;
       }
       .rail-link {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 7px;
         padding: 8px 8px;
         border-radius: 11px;
         background: rgba(255, 255, 255, 0.04);
@@ -712,7 +709,7 @@
 
       .workspace-shell {
         margin-left: 0;
-        padding: 56px 12px 76px;
+        padding: 58px 12px 76px;
       }
       .grid {
         grid-template-columns: 1fr;
@@ -726,7 +723,7 @@
   </style>
   {% block extra_head %}{% endblock %}
 </head>
-<body class="{% if current_role_key %}mobile-logged-in{% endif %}">
+<body>
   <div class="nav-progress" id="navProgressBar" aria-hidden="true"></div>
 
   {% if welcome_banner %}
@@ -741,7 +738,7 @@
     </div>
   {% endif %}
 
-  <!-- TELEFON: ENG YUQORIDA GORIZONTAL QATORDA OVOZ, REJIM, TIL, CHIQISH -->
+  <!-- TELEFON: ENG YUQORIDA GORIZONTAL QATORDA OVOZ, REJIM, CHIQISH -->
   <header class="mobile-top-bar" aria-label="Yuqori boshqaruv">
     <span class="mobile-top-title">AURELIA</span>
     <div class="mobile-top-row">
@@ -757,9 +754,6 @@
           <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
         </svg>
         <span id="mobileThemeText">Rejim</span>
-      </button>
-      <button type="button" class="top-ctrl-btn" id="mobileLangCycleBtn" title="Til">
-        <span id="mobileLangBadge">UZ</span>
       </button>
       {% if current_role_key %}
         <a href="/role-logout/" class="top-ctrl-btn is-exit" id="mobileExitLink" title="Chiqish">
@@ -817,85 +811,111 @@
         </div>
       {% endif %}
 
-      <!-- 3 TIL ALMASHTIRGICH (UZ / EN / RU) -->
-      <div class="lang-switcher" role="group" aria-label="Tilni tanlash">
-        <button type="button" class="lang-btn" data-lang-code="uz">UZ</button>
-        <button type="button" class="lang-btn" data-lang-code="en">EN</button>
-        <button type="button" class="lang-btn" data-lang-code="ru">RU</button>
-      </div>
-
       <nav class="rail-nav">
         {% if "dashboard" in allowed_nav %}
           <a href="/" class="rail-link {% if active_nav == 'dashboard' %}active{% endif %}">
-            <span class="rail-link-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+            <span class="rail-link-left">
+              <span class="rail-link-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+              </span>
+              <span class="nav-label-text" data-i18n="nav_dashboard">Asosiy</span>
             </span>
-            <span class="nav-label-text" data-i18n="nav_dashboard">Asosiy</span>
           </a>
         {% endif %}
 
         {% if "waiter" in allowed_nav %}
           <a href="/orders/waiter/" class="rail-link {% if active_nav == 'waiter' %}active{% endif %}">
-            <span class="rail-link-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><line x1="12" y1="8" x2="12" y2="11"/></svg>
+            <span class="rail-link-left">
+              <span class="rail-link-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><line x1="12" y1="8" x2="12" y2="11"/></svg>
+              </span>
+              <span class="nav-label-text" data-i18n="nav_waiter">Ofitsiant</span>
             </span>
-            <span class="nav-label-text" data-i18n="nav_waiter">Ofitsiant</span>
           </a>
         {% endif %}
 
         {% if "billing" in allowed_nav %}
           <a href="/billing/" class="rail-link {% if active_nav == 'billing' %}active{% endif %}">
-            <span class="rail-link-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span class="rail-link-left">
+              <span class="rail-link-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+              <span class="nav-label-text" data-i18n="nav_billing">Kassa</span>
             </span>
-            <span class="nav-label-text" data-i18n="nav_billing">Kassa</span>
           </a>
         {% endif %}
 
         {% if "kitchen" in allowed_nav %}
           <a href="/orders/kitchen/" class="rail-link {% if active_nav == 'kitchen' %}active{% endif %}">
-            <span class="rail-link-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.8 2.6 4.5 4.2 4.5 7.5a4.5 4.5 0 0 1-9 0C7.5 6.2 10.2 4.6 12 2z"/><path d="M5 19h14"/></svg>
+            <span class="rail-link-left">
+              <span class="rail-link-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.8 2.6 4.5 4.2 4.5 7.5a4.5 4.5 0 0 1-9 0C7.5 6.2 10.2 4.6 12 2z"/><path d="M5 19h14"/></svg>
+              </span>
+              <span class="nav-label-text" data-i18n="nav_kitchen">Oshxona</span>
             </span>
-            <span class="nav-label-text" data-i18n="nav_kitchen">Oshxona</span>
           </a>
         {% endif %}
 
         {% if "hall" in allowed_nav %}
           <a href="/hall/" class="rail-link {% if active_nav == 'hall' %}active{% endif %}">
-            <span class="rail-link-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16"/><path d="M6 10v9"/><path d="M18 10v9"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+            <span class="rail-link-left">
+              <span class="rail-link-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16"/><path d="M6 10v9"/><path d="M18 10v9"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+              </span>
+              <span class="nav-label-text" data-i18n="nav_hall">Zal &amp; Bron</span>
             </span>
-            <span class="nav-label-text" data-i18n="nav_hall">Zal &amp; Bron</span>
           </a>
         {% endif %}
 
         {% if "menu" in allowed_nav %}
           <a href="/menu/" class="rail-link {% if active_nav == 'menu' %}active{% endif %}">
-            <span class="rail-link-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 0-3 3V4z"/><line x1="9" y1="9" x2="14" y2="9"/><line x1="9" y1="13" x2="14" y2="13"/></svg>
+            <span class="rail-link-left">
+              <span class="rail-link-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 0-3 3V4z"/><line x1="9" y1="9" x2="14" y2="9"/><line x1="9" y1="13" x2="14" y2="13"/></svg>
+              </span>
+              <span class="nav-label-text" data-i18n="nav_menu">Menyu</span>
             </span>
-            <span class="nav-label-text" data-i18n="nav_menu">Menyu</span>
           </a>
         {% endif %}
 
         {% if "team" in allowed_nav %}
           <a href="/team/" class="rail-link {% if active_nav == 'team' %}active{% endif %}">
-            <span class="rail-link-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="9" r="3"/></svg>
+            <span class="rail-link-left">
+              <span class="rail-link-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="9" r="3"/></svg>
+              </span>
+              <span class="nav-label-text" data-i18n="nav_team">Jamoa</span>
             </span>
-            <span class="nav-label-text" data-i18n="nav_team">Jamoa</span>
           </a>
         {% endif %}
 
         {% if current_role_key == "manager" %}
           <a href="/admin/" class="rail-link">
-            <span class="rail-link-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="rail-link-left">
+              <span class="rail-link-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </span>
+              <span class="nav-label-text" data-i18n="nav_admin">Admin</span>
             </span>
-            <span class="nav-label-text" data-i18n="nav_admin">Admin</span>
           </a>
         {% endif %}
+
+        <!-- ALOHIDA "TIL" BO'LIMI -->
+        <button type="button" class="rail-link" id="langSectionToggleBtn" aria-expanded="false">
+          <span class="rail-link-left">
+            <span class="rail-link-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <span class="nav-label-text" data-i18n="nav_lang">Til</span>
+          </span>
+          <span class="lang-pill-tag" id="langCurrentPill">UZ</span>
+        </button>
+
+        <div class="lang-drawer-panel" id="langDrawerPanel">
+          <button type="button" class="lang-choice-btn" data-lang-code="uz">O‘zbek</button>
+          <button type="button" class="lang-choice-btn" data-lang-code="en">English</button>
+          <button type="button" class="lang-choice-btn" data-lang-code="ru">Русский</button>
+        </div>
       </nav>
     </div>
 
@@ -935,11 +955,6 @@
   </aside>
 
   <div class="workspace-shell">
-    <!-- TELEFONDA KIRGACH BO'M-BO'SH OYNADA MARKAZDA FAQAT AURELIA SO'ZI -->
-    <div class="mobile-only-aurelia-center" aria-hidden="true">
-      <h1 class="mobile-center-aurelia-word">AURELIA</h1>
-    </div>
-
     <main class="container" id="bookPageMain">
       {% if messages %}
         <div class="messages">
@@ -966,11 +981,13 @@
       const mobileThemeIcon = document.getElementById("mobileThemeIcon");
       const mobileThemeText = document.getElementById("mobileThemeText");
       const mobileSoundText = document.getElementById("mobileSoundText");
-      const mobileLangCycleBtn = document.getElementById("mobileLangCycleBtn");
-      const mobileLangBadge = document.getElementById("mobileLangBadge");
       const mobileExitText = document.getElementById("mobileExitText");
       const railSubLabel = document.getElementById("railSubLabel");
       const progressBar = document.getElementById("navProgressBar");
+
+      const langSectionToggleBtn = document.getElementById("langSectionToggleBtn");
+      const langDrawerPanel = document.getElementById("langDrawerPanel");
+      const langCurrentPill = document.getElementById("langCurrentPill");
 
       const mobileOpenBtn = document.getElementById("mobileMenuOpenBtn");
       const sideRail = document.getElementById("sideRailPanel");
@@ -987,6 +1004,7 @@
           nav_menu: "Menyu",
           nav_team: "Jamoa",
           nav_admin: "Admin",
+          nav_lang: "Til",
           theme_to_light: "Kunduzgi",
           theme_to_dark: "Tungi",
           sound_on: "Ovoz: Yoqik",
@@ -1008,6 +1026,7 @@
           nav_menu: "Menu",
           nav_team: "Team",
           nav_admin: "Admin",
+          nav_lang: "Language",
           theme_to_light: "Light",
           theme_to_dark: "Dark",
           sound_on: "Sound: On",
@@ -1029,6 +1048,7 @@
           nav_menu: "Меню",
           nav_team: "Команда",
           nav_admin: "Админ",
+          nav_lang: "Язык",
           theme_to_light: "День",
           theme_to_dark: "Ночь",
           sound_on: "Звук: Вкл",
@@ -1041,6 +1061,153 @@
           creator_label: "Создатель"
         }
       };
+
+      /* Sahifa ichidagi gaplar, sarlavhalar va ma'lumotlar uchun lug'at */
+      const CONTENT_PHRASES = {
+        en: {
+          "Smena oynasi tayyor.": "Shift workspace is ready.",
+          "Kirish": "Enter",
+          "Xush kelibsiz": "Welcome",
+          "Zal & Bron": "Hall & Booking",
+          "Stol": "Table",
+          "Stollar": "Tables",
+          "Bron": "Booking",
+          "Bronlar": "Bookings",
+          "Buyurtma": "Order",
+          "Buyurtmalar": "Orders",
+          "Taom": "Dish",
+          "Taomlar": "Dishes",
+          "Narx": "Price",
+          "Jami": "Total",
+          "Holat": "Status",
+          "Saqlash": "Save",
+          "Bekor qilish": "Cancel",
+          "O‘chirish": "Delete",
+          "Tahrirlash": "Edit",
+          "Qo‘shish": "Add",
+          "Yangi": "New",
+          "Faol": "Active",
+          "Bo‘sh": "Available",
+          "Band": "Occupied",
+          "To‘landi": "Paid",
+          "To‘lanmagan": "Unpaid",
+          "Tayyor": "Ready",
+          "Tayyorlanmoqda": "Preparing",
+          "Kutilmoqda": "Pending",
+          "Yakunlangan": "Completed",
+          "Izoh": "Note",
+          "Sana": "Date",
+          "Vaqt": "Time",
+          "Miqdor": "Quantity",
+          "Soni": "Count",
+          "Xodim": "Staff",
+          "Xodimlar": "Staff",
+          "Lavozim": "Role",
+          "Kassa hisoboti": "Billing report",
+          "Oshxona navbati": "Kitchen queue",
+          "Menyu boshqaruvi": "Menu management",
+          "Ma'lumot topilmadi": "No data found",
+          "Hozircha ma'lumot yo‘q": "No records yet"
+        },
+        ru: {
+          "Smena oynasi tayyor.": "Окно смены готово.",
+          "Kirish": "Войти",
+          "Xush kelibsiz": "Добро пожаловать",
+          "Zal & Bron": "Зал и бронь",
+          "Stol": "Стол",
+          "Stollar": "Столы",
+          "Bron": "Бронь",
+          "Bronlar": "Бронирования",
+          "Buyurtma": "Заказ",
+          "Buyurtmalar": "Заказы",
+          "Taom": "Блюдо",
+          "Taomlar": "Блюда",
+          "Narx": "Цена",
+          "Jami": "Итого",
+          "Holat": "Статус",
+          "Saqlash": "Сохранить",
+          "Bekor qilish": "Отмена",
+          "O‘chirish": "Удалить",
+          "Tahrirlash": "Изменить",
+          "Qo‘shish": "Добавить",
+          "Yangi": "Новый",
+          "Faol": "Активно",
+          "Bo‘sh": "Свободен",
+          "Band": "Занят",
+          "To‘landi": "Оплачено",
+          "To‘lanmagan": "Не оплачено",
+          "Tayyor": "Готово",
+          "Tayyorlanmoqda": "Готовится",
+          "Kutilmoqda": "Ожидание",
+          "Yakunlangan": "Завершено",
+          "Izoh": "Комментарий",
+          "Sana": "Дата",
+          "Vaqt": "Время",
+          "Miqdor": "Количество",
+          "Soni": "Кол-во",
+          "Xodim": "Сотрудник",
+          "Xodimlar": "Сотрудники",
+          "Lavozim": "Должность",
+          "Kassa hisoboti": "Отчёт кассы",
+          "Oshxona navbati": "Очередь кухни",
+          "Menyu boshqaruvi": "Управление меню",
+          "Ma'lumot topilmadi": "Данные не найдены",
+          "Hozircha ma'lumot yo‘q": "Данных пока нет"
+        }
+      };
+
+      const REVERSE_MAP = { en: {}, ru: {} };
+      ["en", "ru"].forEach((code) => {
+        Object.entries(CONTENT_PHRASES[code]).forEach(([uzVal, trVal]) => {
+          REVERSE_MAP[code][trVal] = uzVal;
+        });
+      });
+
+      function translateTextNodeValue(rawText, targetLang) {
+        if (!rawText || !rawText.trim()) return rawText;
+        let out = rawText;
+        if (targetLang === "uz") {
+          ["en", "ru"].forEach((srcCode) => {
+            Object.entries(REVERSE_MAP[srcCode]).forEach(([trVal, uzVal]) => {
+              if (out.includes(trVal)) out = out.split(trVal).join(uzVal);
+            });
+          });
+          return out;
+        }
+        const dict = CONTENT_PHRASES[targetLang] || {};
+        ["en", "ru"].forEach((otherCode) => {
+          if (otherCode !== targetLang) {
+            Object.entries(REVERSE_MAP[otherCode]).forEach(([trVal, uzVal]) => {
+              if (out.includes(trVal)) out = out.split(trVal).join(uzVal);
+            });
+          }
+        });
+        Object.entries(dict).forEach(([uzVal, trVal]) => {
+          if (out.includes(uzVal)) out = out.split(uzVal).join(trVal);
+        });
+        return out;
+      }
+
+      let isTranslatingDom = false;
+      function translatePageContent(targetLang) {
+        const mainEl = document.getElementById("bookPageMain");
+        if (!mainEl || isTranslatingDom) return;
+        isTranslatingDom = true;
+        try {
+          const walker = document.createTreeWalker(mainEl, NodeFilter.SHOW_TEXT, null, false);
+          let node;
+          while ((node = walker.nextNode())) {
+            const parentTag = node.parentElement && node.parentElement.tagName;
+            if (!parentTag || parentTag === "SCRIPT" || parentTag === "STYLE") continue;
+            const nextVal = translateTextNodeValue(node.nodeValue, targetLang);
+            if (nextVal !== node.nodeValue) {
+              node.nodeValue = nextVal;
+            }
+          }
+        } finally {
+          isTranslatingDom = false;
+        }
+      }
 
       let currentLang = (htmlEl.getAttribute("data-lang") || "uz");
       if (!I18N[currentLang]) currentLang = "uz";
@@ -1057,21 +1224,40 @@
 
         const dict = I18N[currentLang];
         if (railSubLabel) railSubLabel.textContent = dict.sub;
-        if (mobileLangBadge) mobileLangBadge.textContent = currentLang.toUpperCase();
         if (mobileExitText) mobileExitText.textContent = dict.exit_label;
+        if (langCurrentPill) langCurrentPill.textContent = currentLang.toUpperCase();
 
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const key = el.getAttribute("data-i18n");
           if (dict[key]) el.textContent = dict[key];
         });
 
-        document.querySelectorAll(".lang-btn").forEach((btn) => {
+        document.querySelectorAll(".lang-choice-btn").forEach((btn) => {
           btn.classList.toggle("active", btn.getAttribute("data-lang-code") === currentLang);
         });
 
         applyTheme(htmlEl.getAttribute("data-theme") || "dark");
         applySoundState();
+        translatePageContent(currentLang);
       }
+
+      if (langSectionToggleBtn && langDrawerPanel) {
+        langSectionToggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !langDrawerPanel.classList.contains("is-open");
+          langDrawerPanel.classList.toggle("is-open", willOpen);
+          langSectionToggleBtn.setAttribute("aria-expanded", String(willOpen));
+          playTapSound();
+        });
+      }
+
+      document.querySelectorAll(".lang-choice-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          applyLanguage(btn.getAttribute("data-lang-code"));
+          playTapSound();
+        });
+      });
 
       function setHalfDrawer(open) {
         if (!sideRail || !halfBackdrop) return;
@@ -1222,20 +1408,14 @@
 
       applyLanguage(currentLang);
 
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applyLanguage(btn.getAttribute("data-lang-code"));
-          playTapSound();
+      const mainContainerEl = document.getElementById("bookPageMain");
+      if (mainContainerEl && window.MutationObserver) {
+        const observer = new MutationObserver(() => {
+          if (currentLang !== "uz") {
+            translatePageContent(currentLang);
+          }
         });
-      });
-
-      if (mobileLangCycleBtn) {
-        mobileLangCycleBtn.addEventListener("click", () => {
-          const order = ["uz", "en", "ru"];
-          const nextLang = order[(order.indexOf(currentLang) + 1) % order.length];
-          applyLanguage(nextLang);
-          playTapSound();
-        });
+        observer.observe(mainContainerEl, { childList: true, subtree: true, characterData: true });
       }
 
       window.addEventListener("pointerdown", () => {
