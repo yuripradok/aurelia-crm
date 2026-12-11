@@ -2,7 +2,3 @@ Django>=6.0,<7.0
 gunicorn
 whitenoise
 Pillow
-Django>=6.0,<7.0
-gunicorn
-whitenoise
-Pillowh
