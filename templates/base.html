@@ -65,7 +65,7 @@
       left: 0;
       height: 3px;
       width: 0%;
-      z-index: 80;
+      z-index: 95;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       opacity: 0;
       transition: width 0.25s ease, opacity 0.2s ease;
@@ -87,7 +87,7 @@
       left: 14px;
       bottom: 14px;
       width: var(--rail-w);
-      z-index: 30;
+      z-index: 40;
       background: var(--panel-bg);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -163,11 +163,20 @@
       border: 1px solid transparent;
       white-space: nowrap;
     }
+    .rail-link-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .rail-link svg {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
-      opacity: 0.85;
+      opacity: 0.9;
     }
     .rail-link:hover, .rail-link.active {
       color: var(--text);
@@ -217,8 +226,10 @@
       border: 0;
     }
 
-    /* Telefon uchun maxsus burchak tugmasi (noutbukda yashirin) */
-    .mobile-corner-fab {
+    /* Telefon uchun maxsus elementlar (noutbukda yashirin) */
+    .mobile-top-hud,
+    .mobile-telegram-fab,
+    .mobile-drawer-backdrop {
       display: none;
     }
 
@@ -417,114 +428,225 @@
       font-size: 0.92rem;
     }
 
-    /* FAQAT TELEFON (<= 820px): bir chekkada kichik ikonchali ixcham panel */
+    /* =========================================================
+       TELEFON UCHUN MAXSUS: SHAFFOF (GLASS) + MAFIA NOIR USLUBI
+       ========================================================= */
     @media (max-width: 820px) {
-      .mobile-corner-fab {
+      /* Yuqori shaffof Mafia HUD: Ovoz, Tungi/Kunduzgi va Chiqish ikonkalari */
+      .mobile-top-hud {
         position: fixed;
+        top: 10px;
         left: 12px;
-        bottom: 14px;
-        z-index: 55;
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        border: 1px solid rgba(242, 184, 75, 0.45);
-        background: linear-gradient(135deg, var(--accent), #c85519);
-        color: #fff;
+        right: 12px;
+        z-index: 45;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 10px;
+        border-radius: 16px;
+        background: rgba(13, 10, 9, 0.62);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(212, 175, 55, 0.32);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      }
+      html[data-theme="light"] .mobile-top-hud {
+        background: rgba(250, 245, 238, 0.74);
+        border-color: rgba(185, 119, 14, 0.35);
+      }
+      .mobile-hud-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+      .mobile-hud-badge {
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #f3c65f;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      html[data-theme="light"] .mobile-hud-badge {
+        color: #9a5b08;
+      }
+      .mobile-hud-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .hud-icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(212, 175, 55, 0.28);
+        color: #f3c65f;
         cursor: pointer;
-      }
-      .mobile-corner-fab svg {
-        width: 20px;
-        height: 20px;
-      }
-
-      .side-rail {
-        top: auto;
-        left: 12px;
-        right: auto;
-        bottom: 66px;
-        width: 54px;
-        max-height: calc(100vh - 86px);
-        padding: 8px 6px;
-        border-radius: 18px;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 6px;
-        overflow-y: auto;
-        scrollbar-width: none;
-        transform-origin: bottom left;
-        transition: opacity 0.18s ease, transform 0.18s ease;
-      }
-      .side-rail::-webkit-scrollbar {
-        display: none;
-      }
-      .side-rail.is-collapsed-mobile {
-        opacity: 0;
-        transform: scale(0.88) translateY(8px);
-        pointer-events: none;
-      }
-
-      .rail-top-group {
-        width: 100%;
-        align-items: center;
-        gap: 5px;
-      }
-      .rail-brand {
         padding: 0;
+      }
+      html[data-theme="light"] .hud-icon-btn {
+        background: rgba(28, 22, 19, 0.06);
+        color: #7c4905;
+      }
+      .hud-icon-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+      .hud-icon-btn.is-exit {
+        background: linear-gradient(135deg, rgba(185, 28, 28, 0.85), rgba(127, 29, 29, 0.92));
+        border-color: rgba(248, 113, 113, 0.45);
+        color: #fff;
+      }
+
+      /* Pastki chap burchakda Telegram profil tugmasidek 3 chiziqchali ikonka */
+      .mobile-telegram-fab {
+        position: fixed;
+        left: 14px;
+        bottom: 16px;
+        z-index: 65;
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: inline-flex;
+        align-items: center;
         justify-content: center;
+        background: rgba(14, 11, 10, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1.5px solid rgba(212, 175, 55, 0.55);
+        color: #f3c65f;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(212, 175, 55, 0.14);
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease;
       }
-      .rail-logo-svg {
-        width: 32px;
-        height: 32px;
-        border-radius: 10px;
+      .mobile-telegram-fab:active {
+        transform: scale(0.94);
       }
-      .rail-brand .rail-title,
-      .rail-brand .rail-sub,
-      .role-pill,
-      .nav-label-text {
+      .mobile-telegram-fab svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      /* Orqa fon xiralashuvi drawer ochilganda */
+      .mobile-drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 52;
+        background: rgba(5, 4, 4, 0.58);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.24s ease;
+      }
+      .mobile-drawer-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* Chapdan yarimta ochiladigan shaffof Mafia oyna (Half-Drawer) */
+      .side-rail {
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 66vw;
+        max-width: 268px;
+        min-width: 215px;
+        z-index: 60;
+        border-radius: 0 24px 24px 0;
+        padding: 18px 14px 76px;
+        background: linear-gradient(165deg, rgba(18, 14, 13, 0.84), rgba(10, 8, 8, 0.90));
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(212, 175, 55, 0.36);
+        border-left: 0;
+        box-shadow: 18px 0 46px rgba(0, 0, 0, 0.65);
+        transform: translateX(-105%);
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      html[data-theme="light"] .side-rail {
+        background: linear-gradient(165deg, rgba(252, 248, 242, 0.88), rgba(242, 234, 223, 0.93));
+        border-color: rgba(185, 119, 14, 0.38);
+      }
+      .side-rail.is-open-mobile {
+        transform: translateX(0);
+      }
+
+      /* Pastki footer tugmalarini telefonda yashiramiz (chunki yuqori HUD da bor) */
+      .rail-footer-actions {
         display: none;
       }
 
+      .rail-brand {
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      }
+      .rail-title {
+        letter-spacing: 0.04em;
+        color: #f3c65f;
+      }
+      html[data-theme="light"] .rail-title {
+        color: #8c5206;
+      }
+      .role-pill {
+        background: rgba(212, 175, 55, 0.14);
+        border-color: rgba(212, 175, 55, 0.34);
+        color: #f3c65f;
+      }
+      html[data-theme="light"] .role-pill {
+        color: #8c5206;
+      }
+
+      /* Har bir bo'lim o'z logotipchasi bilan alohida karta bo'lib chiqadi */
       .rail-nav {
-        width: 100%;
-        align-items: center;
-        gap: 5px;
-        padding-right: 0;
+        gap: 7px;
+        padding-top: 4px;
       }
       .rail-link {
-        width: 38px;
-        height: 38px;
-        padding: 0;
-        border-radius: 11px;
-        justify-content: center;
+        padding: 10px 11px;
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(212, 175, 55, 0.16);
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--text);
       }
-      .rail-link svg {
-        width: 17px;
-        height: 17px;
+      html[data-theme="light"] .rail-link {
+        background: rgba(28, 22, 19, 0.04);
       }
-
-      .rail-footer-actions {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 5px;
-        width: 100%;
-        padding-top: 6px;
+      .rail-link-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: rgba(212, 175, 55, 0.14);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        color: #f3c65f;
       }
-      .rail-chip, .rail-exit {
-        width: 38px;
-        height: 36px;
-        padding: 0;
-        border-radius: 11px;
+      html[data-theme="light"] .rail-link-icon {
+        color: #8c5206;
+      }
+      .rail-link.active {
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(224, 109, 43, 0.18));
+        border-color: rgba(212, 175, 55, 0.55);
+        color: #f3c65f;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      }
+      html[data-theme="light"] .rail-link.active {
+        color: #7c4905;
       }
 
       .workspace-shell {
         margin-left: 0;
-        padding: 14px 12px 72px;
+        padding: 58px 12px 76px;
       }
       .grid {
         grid-template-columns: 1fr;
@@ -553,14 +675,47 @@
     </div>
   {% endif %}
 
-  <!-- Telefon uchun burchakdagi ixcham ikonka tugma -->
-  <button type="button" class="mobile-corner-fab" id="mobileCornerFab" aria-label="Menyuni ochish" title="Menyu">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+  <!-- TELEFON UCHUN YUQORI SHAFFOF MAFIA PANEL: Ovoz, Tungi/Kunduzgi va Chiqish -->
+  <header class="mobile-top-hud" aria-label="Tezkor boshqaruv">
+    <div class="mobile-hud-brand">
+      <span class="mobile-hud-badge">
+        AURELIA{% if current_role_label %} · {{ current_role_label }}{% endif %}
+      </span>
+    </div>
+    <div class="mobile-hud-actions">
+      <button type="button" class="hud-icon-btn" id="mobileSoundBtn" aria-label="Ovoz" title="Ovoz">
+        <svg id="mobileSoundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+      </button>
+      <button type="button" class="hud-icon-btn" id="mobileThemeBtn" aria-label="Tungi / Kunduzgi" title="Rejim">
+        <svg id="mobileThemeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      {% if current_role_key %}
+        <a href="/role-logout/" class="hud-icon-btn is-exit" aria-label="Chiqish" title="Chiqish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </a>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- TELEFON UCHUN PASTKI CHAP BURCHAKDA 3 CHIZIQCHALI TELEGRAM-USLUB TUGMA -->
+  <button type="button" class="mobile-telegram-fab" id="mobileTelegramFab" aria-label="Bo'limlar menyusi" title="Bo'limlar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
       <line x1="4" y1="7" x2="20" y2="7"/>
       <line x1="4" y1="12" x2="20" y2="12"/>
       <line x1="4" y1="17" x2="20" y2="17"/>
     </svg>
   </button>
+
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
 
   <aside class="side-rail" id="sideRailPanel" aria-label="Boshqaruv paneli">
     <div class="rail-top-group">
@@ -594,50 +749,79 @@
 
       <nav class="rail-nav">
         {% if "dashboard" in allowed_nav %}
-          <a href="/" class="rail-link {% if active_nav == 'dashboard' %}active{% endif %}" title="Asosiy">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <a href="/" class="rail-link {% if active_nav == 'dashboard' %}active{% endif %}">
+            <span class="rail-link-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+            </span>
             <span class="nav-label-text">Asosiy</span>
           </a>
         {% endif %}
-        {% if "menu" in allowed_nav %}
-          <a href="/menu/" class="rail-link {% if active_nav == 'menu' %}active{% endif %}" title="Menyu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
-            <span class="nav-label-text">Menyu</span>
-          </a>
-        {% endif %}
+
         {% if "hall" in allowed_nav %}
-          <a href="/hall/" class="rail-link {% if active_nav == 'hall' %}active{% endif %}" title="Zal & Bron">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <a href="/hall/" class="rail-link {% if active_nav == 'hall' %}active{% endif %}">
+            <span class="rail-link-icon">
+              <!-- Zal & Bron logotipchasi: VIP stol va qalqon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16"/><path d="M6 10v9"/><path d="M18 10v9"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+            </span>
             <span class="nav-label-text">Zal &amp; Bron</span>
           </a>
         {% endif %}
+
         {% if "waiter" in allowed_nav %}
-          <a href="/orders/waiter/" class="rail-link {% if active_nav == 'waiter' %}active{% endif %}" title="Ofitsiant">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 17a7 7 0 0 1 14 0"/><line x1="12" y1="7" x2="12" y2="10"/></svg>
+          <a href="/orders/waiter/" class="rail-link {% if active_nav == 'waiter' %}active{% endif %}">
+            <span class="rail-link-icon">
+              <!-- Ofitsiant logotipchasi: xizmat qo'ng'irog'i / patnis -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><line x1="12" y1="8" x2="12" y2="11"/><line x1="10" y1="8" x2="14" y2="8"/></svg>
+            </span>
             <span class="nav-label-text">Ofitsiant</span>
           </a>
         {% endif %}
-        {% if "kitchen" in allowed_nav %}
-          <a href="/orders/kitchen/" class="rail-link {% if active_nav == 'kitchen' %}active{% endif %}" title="Oshxona">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2.5 4 4 4 7a4 4 0 0 1-8 0c0-3 2.5-4.5 4-7z"/><path d="M6 19h12"/></svg>
-            <span class="nav-label-text">Oshxona</span>
-          </a>
-        {% endif %}
+
         {% if "billing" in allowed_nav %}
-          <a href="/billing/" class="rail-link {% if active_nav == 'billing' %}active{% endif %}" title="Kassa">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <a href="/billing/" class="rail-link {% if active_nav == 'billing' %}active{% endif %}">
+            <span class="rail-link-icon">
+              <!-- Kassa logotipchasi: seyf / chek va olmos -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="17" cy="14.5" r="1.5"/></svg>
+            </span>
             <span class="nav-label-text">Kassa</span>
           </a>
         {% endif %}
+
+        {% if "kitchen" in allowed_nav %}
+          <a href="/orders/kitchen/" class="rail-link {% if active_nav == 'kitchen' %}active{% endif %}">
+            <span class="rail-link-icon">
+              <!-- Oshxona logotipchasi: olov va qozon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.8 2.6 4.5 4.2 4.5 7.5a4.5 4.5 0 0 1-9 0C7.5 6.2 10.2 4.6 12 2z"/><path d="M5 19h14"/></svg>
+            </span>
+            <span class="nav-label-text">Oshxona</span>
+          </a>
+        {% endif %}
+
+        {% if "menu" in allowed_nav %}
+          <a href="/menu/" class="rail-link {% if active_nav == 'menu' %}active{% endif %}">
+            <span class="rail-link-icon">
+              <!-- Menyu logotipchasi: maxsus taomnoma kitobi -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 0-3 3V4z"/><line x1="9" y1="9" x2="14" y2="9"/><line x1="9" y1="13" x2="14" y2="13"/></svg>
+            </span>
+            <span class="nav-label-text">Menyu</span>
+          </a>
+        {% endif %}
+
         {% if "team" in allowed_nav %}
-          <a href="/team/" class="rail-link {% if active_nav == 'team' %}active{% endif %}" title="Jamoa">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="9" r="3"/></svg>
+          <a href="/team/" class="rail-link {% if active_nav == 'team' %}active{% endif %}">
+            <span class="rail-link-icon">
+              <!-- Jamoa logotipchasi: klan / jamoa -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="9" r="3"/></svg>
+            </span>
             <span class="nav-label-text">Jamoa</span>
           </a>
         {% endif %}
+
         {% if current_role_key == "manager" %}
-          <a href="/admin/" class="rail-link" title="Admin">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <a href="/admin/" class="rail-link">
+            <span class="rail-link-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
             <span class="nav-label-text">Admin</span>
           </a>
         {% endif %}
@@ -696,30 +880,44 @@
       const themeLabel = document.getElementById("themeToggleLabel");
       const soundBtn = document.getElementById("soundToggleBtn");
       const soundLabel = document.getElementById("soundToggleLabel");
+      const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+      const mobileSoundBtn = document.getElementById("mobileSoundBtn");
+      const mobileSoundIcon = document.getElementById("mobileSoundIcon");
+      const mobileThemeIcon = document.getElementById("mobileThemeIcon");
       const progressBar = document.getElementById("navProgressBar");
-      const mobileFab = document.getElementById("mobileCornerFab");
-      const sideRail = document.getElementById("sideRailPanel");
 
-      // Telefonda boshlang'ich holatda ixcham yig'ilgan turadi, tugma bosilsa ochiladi
-      if (sideRail && window.innerWidth <= 820) {
-        sideRail.classList.add("is-collapsed-mobile");
+      const mobileFab = document.getElementById("mobileTelegramFab");
+      const sideRail = document.getElementById("sideRailPanel");
+      const drawerBackdrop = document.getElementById("mobileDrawerBackdrop");
+
+      function setMobileDrawer(open) {
+        if (!sideRail || !drawerBackdrop) return;
+        if (open) {
+          sideRail.classList.add("is-open-mobile");
+          drawerBackdrop.classList.add("is-open");
+        } else {
+          sideRail.classList.remove("is-open-mobile");
+          drawerBackdrop.classList.remove("is-open");
+        }
       }
 
-      if (mobileFab && sideRail) {
+      if (mobileFab && sideRail && drawerBackdrop) {
         mobileFab.addEventListener("click", (e) => {
           e.stopPropagation();
-          sideRail.classList.toggle("is-collapsed-mobile");
+          const willOpen = !sideRail.classList.contains("is-open-mobile");
+          setMobileDrawer(willOpen);
         });
 
-        document.addEventListener("click", (e) => {
-          if (
-            window.innerWidth <= 820 &&
-            !sideRail.classList.contains("is-collapsed-mobile") &&
-            !sideRail.contains(e.target) &&
-            !mobileFab.contains(e.target)
-          ) {
-            sideRail.classList.add("is-collapsed-mobile");
-          }
+        drawerBackdrop.addEventListener("click", () => {
+          setMobileDrawer(false);
+        });
+
+        sideRail.querySelectorAll("a.rail-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 820) {
+              setMobileDrawer(false);
+            }
+          });
         });
       }
 
@@ -814,6 +1012,11 @@
         if (themeLabel) {
           themeLabel.textContent = next === "dark" ? "Kunduzgi" : "Tungi";
         }
+        if (mobileThemeIcon) {
+          mobileThemeIcon.innerHTML = next === "dark"
+            ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>'
+            : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
       }
 
       function applySoundState() {
@@ -822,6 +1025,11 @@
         } catch (e) {}
         if (soundLabel) {
           soundLabel.textContent = soundEnabled ? "Ovoz: Yoqik" : "Ovoz: O‘chiq";
+        }
+        if (mobileSoundIcon) {
+          mobileSoundIcon.innerHTML = soundEnabled
+            ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'
+            : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
         }
       }
 
@@ -836,21 +1044,22 @@
         }
       }, { passive: true });
 
-      if (themeBtn) {
-        themeBtn.addEventListener("click", () => {
-          const current = htmlEl.getAttribute("data-theme");
-          applyTheme(current === "dark" ? "light" : "dark");
-          playTapSound();
-        });
+      function toggleThemeAction() {
+        const current = htmlEl.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+        playTapSound();
       }
 
-      if (soundBtn) {
-        soundBtn.addEventListener("click", () => {
-          soundEnabled = !soundEnabled;
-          applySoundState();
-          if (soundEnabled) playTapSound();
-        });
+      function toggleSoundAction() {
+        soundEnabled = !soundEnabled;
+        applySoundState();
+        if (soundEnabled) playTapSound();
       }
+
+      if (themeBtn) themeBtn.addEventListener("click", toggleThemeAction);
+      if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleThemeAction);
+      if (soundBtn) soundBtn.addEventListener("click", toggleSoundAction);
+      if (mobileSoundBtn) mobileSoundBtn.addEventListener("click", toggleSoundAction);
 
       document.addEventListener("click", (event) => {
         const variantCard = event.target.closest(".table-option-card, .waiter-table-card");
@@ -864,7 +1073,7 @@
           variantCard.classList.add("active-table-variant");
         }
 
-        const interactive = event.target.closest("button, a.rail-link, .rail-chip, .rail-exit, .table-option-card, .waiter-table-card, .variant-preset-chip");
+        const interactive = event.target.closest("button, a.rail-link, .rail-chip, .rail-exit, .hud-icon-btn, .mobile-telegram-fab, .table-option-card, .waiter-table-card, .variant-preset-chip");
         if (interactive) {
           playTapSound();
         }
