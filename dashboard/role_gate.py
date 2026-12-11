@@ -1,6 +1,7 @@
 from functools import wraps
 from django.contrib import messages
 from django.shortcuts import redirect
+from django.urls import reverse
 
 ROLES = {
     "manager": {
@@ -62,17 +63,24 @@ def role_required(nav_key):
         @wraps(view_func)
         def _wrapped(request, *args, **kwargs):
             role_key = get_current_role(request)
+            login_path = reverse("dashboard:role_login")
+
             if not role_key:
-                messages.info(request, "Davom etish uchun rolni tanlang va kirish kodini kiriting.")
-                return redirect("dashboard:home")
+                if request.path != login_path:
+                    messages.info(request, "Davom etish uchun rolni tanlang va kirish kodini kiriting.")
+                    return redirect("dashboard:role_login")
+                return view_func(request, *args, **kwargs)
 
             role_cfg = ROLES[role_key]
             if nav_key not in role_cfg["allowed_nav"]:
-                messages.warning(
-                    request,
-                    f"Siz «{role_cfg['label']}» rolidasiz — bu bo‘lim sizning faoliyat darajangizga kirmaydi.",
-                )
-                return redirect(role_cfg["home_url"])
+                target_url_name = role_cfg["home_url"]
+                target_path = reverse(target_url_name)
+                if request.path != target_path:
+                    messages.warning(
+                        request,
+                        f"Siz «{role_cfg['label']}» rolidasiz — bu bo‘lim sizning faoliyat darajangizga kirmaydi.",
+                    )
+                    return redirect(target_url_name)
 
             return view_func(request, *args, **kwargs)
 

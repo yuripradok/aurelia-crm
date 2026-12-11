@@ -18,10 +18,6 @@ from .role_gate import (
 
 
 def role_login(request):
-    current_role = get_current_role(request)
-    if current_role and request.method == "GET":
-        return redirect(ROLES[current_role]["home_url"])
-
     if request.method == "POST":
         role_key = request.POST.get("role", "").strip()
         pin = request.POST.get("pin", "").strip()
@@ -55,7 +51,6 @@ def role_login(request):
             "role_options": role_options,
         },
     )
-
 
 def role_logout(request):
     clear_role_session(request)
