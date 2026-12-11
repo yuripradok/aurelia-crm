@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,8 +18,23 @@
       --ok: #38b778;
       --warn: #f59e0b;
       --danger: #ef4444;
-      --border: rgba(251, 246, 240, 0.11);
+      --border: rgba(251, 246, 240, 0.12);
+      --topbar-bg: rgba(20, 16, 14, 0.88);
       --radius: 16px;
+    }
+    html[data-theme="light"] {
+      --bg: #f6f1ea;
+      --surface: #ffffff;
+      --surface-2: #efe7dc;
+      --text: #1c1613;
+      --muted: #66584c;
+      --accent: #d45b19;
+      --accent-2: #b9770e;
+      --ok: #1f9259;
+      --warn: #c77700;
+      --danger: #dc2626;
+      --border: rgba(28, 22, 19, 0.12);
+      --topbar-bg: rgba(246, 241, 234, 0.9);
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -30,15 +45,17 @@
                   var(--bg);
       color: var(--text);
       min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
     }
     a { color: inherit; text-decoration: none; }
+
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(20, 16, 14, 0.88);
+      background: var(--topbar-bg);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
       display: flex;
@@ -57,19 +74,24 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1.12rem;
       letter-spacing: 0.3px;
     }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #14100e;
-      box-shadow: 0 6px 18px rgba(224, 109, 43, 0.35);
+    .brand-logo-svg {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(224, 109, 43, 0.3);
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
     .role-pill {
       display: inline-flex;
@@ -77,8 +99,8 @@
       gap: 6px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(242, 184, 75, 0.12);
-      border: 1px solid rgba(242, 184, 75, 0.28);
+      background: rgba(242, 184, 75, 0.14);
+      border: 1px solid rgba(242, 184, 75, 0.3);
       color: var(--accent-2);
       font-size: 0.78rem;
       font-weight: 600;
@@ -86,7 +108,7 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .nav {
@@ -95,27 +117,29 @@
       gap: 7px;
       align-items: center;
     }
-    .nav a {
+    .nav a, .icon-chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 13px;
+      gap: 6px;
+      padding: 8px 12px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      transition: 0.18s ease;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, color 0.18s ease;
     }
-    .nav a:hover, .nav a.active {
+    .nav a:hover, .nav a.active, .icon-chip:hover {
       color: var(--text);
-      background: rgba(224, 109, 43, 0.16);
+      background: rgba(224, 109, 43, 0.18);
       border-color: rgba(242, 184, 75, 0.45);
+      transform: translateY(-1px);
     }
     .nav a.switch-role-link {
-      color: var(--text);
-      background: rgba(224, 109, 43, 0.2);
-      border-color: rgba(224, 109, 43, 0.45);
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #c85519);
+      border-color: transparent;
       font-weight: 600;
     }
     .nav svg {
@@ -123,11 +147,29 @@
       height: 15px;
       flex-shrink: 0;
     }
+
+    /* Kitob varog'idek ochilish animatsiyasi */
+    .book-stage {
+      perspective: 1400px;
+    }
     .container {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 24px 20px 60px;
+      padding: 24px 20px 36px;
+      transform-origin: left center;
+      animation: bookPageOpen 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+    @keyframes bookPageOpen {
+      0% {
+        opacity: 0;
+        transform: rotateY(-16deg) translateX(18px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) translateX(0) scale(1);
+      }
+    }
+
     .hero {
       display: flex;
       flex-wrap: wrap;
@@ -154,7 +196,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
     }
     .badge {
       display: inline-block;
@@ -162,12 +204,12 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
-      background: rgba(242, 184, 75, 0.14);
+      background: rgba(242, 184, 75, 0.15);
       color: var(--accent-2);
     }
-    .badge.ok { background: rgba(56, 183, 120, 0.16); color: #6ee7b7; }
-    .badge.warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-    .badge.danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .badge.ok { background: rgba(56, 183, 120, 0.16); color: var(--ok); }
+    .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .badge.danger { background: rgba(239, 68, 68, 0.16); color: var(--danger); }
     .text-ok { color: var(--ok); }
     .text-warn { color: var(--warn); }
     .btn {
@@ -183,6 +225,10 @@
       cursor: pointer;
       background: linear-gradient(135deg, var(--accent), #c85519);
       color: #fff;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn:active, .icon-chip:active {
+      transform: scale(0.96);
     }
     .btn.secondary {
       background: var(--surface-2);
@@ -210,13 +256,44 @@
     .msg.error { border-left-color: var(--danger); }
     .msg.success { border-left-color: var(--ok); }
 
+    /* Yaratuvchi footer */
+    .creator-footer {
+      max-width: 1280px;
+      margin: 12px auto 32px;
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .creator-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .creator-link {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .creator-link:hover {
+      border-color: rgba(242, 184, 75, 0.5);
+      color: var(--accent-2);
+    }
+
     @media (max-width: 720px) {
-      .topbar {
-        padding: 10px 14px;
-      }
-      .container {
-        padding: 18px 14px 48px;
-      }
+      .topbar { padding: 10px 14px; }
+      .container { padding: 18px 14px 32px; }
       .nav {
         width: 100%;
         overflow-x: auto;
@@ -224,14 +301,12 @@
         padding-bottom: 4px;
         -webkit-overflow-scrolling: touch;
       }
-      .nav a {
+      .nav a, .icon-chip {
         white-space: nowrap;
         padding: 8px 12px;
         font-size: 0.82rem;
       }
-      .card {
-        padding: 14px;
-      }
+      .card { padding: 14px; }
       table {
         display: block;
         overflow-x: auto;
@@ -245,14 +320,22 @@
   <header class="topbar">
     <div class="topbar-left">
       <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 17h18"/>
-            <path d="M5 17a7 7 0 0 1 14 0"/>
-            <path d="M12 7V5"/>
-          </svg>
+        <!-- Aurelia CRM maxsus logotipi -->
+        <svg class="brand-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="aureliaGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e06d2b"/>
+              <stop offset="100%" stop-color="#f2b84b"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#aureliaGrad)"/>
+          <path d="M24 11L35 35H30.2L27.9 29.5H20.1L17.8 35H13L24 11ZM24 18.8L21.6 25.5H26.4L24 18.8Z" fill="#14100e"/>
+          <circle cx="36" cy="13" r="3.5" fill="#fbf6f0"/>
+        </svg>
+        <span>
+          Aurelia CRM
+          <span class="brand-sub">Restaurant OS</span>
         </span>
-        <span>Aurelia CRM</span>
       </a>
 
       {% if current_role_label %}
@@ -269,52 +352,53 @@
       <nav class="nav" aria-label="Asosiy menyu">
         {% if "dashboard" in allowed_nav %}
           <a href="/" class="{% if active_nav == 'dashboard' %}active{% endif %}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
             <span>Boshqaruv</span>
           </a>
         {% endif %}
 
         {% if "menu" in allowed_nav %}
           <a href="/menu/" class="{% if active_nav == 'menu' %}active{% endif %}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             <span>Menyu</span>
           </a>
         {% endif %}
 
         {% if "hall" in allowed_nav %}
           <a href="/hall/" class="{% if active_nav == 'hall' %}active{% endif %}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
             <span>Zal &amp; Bron</span>
           </a>
         {% endif %}
 
         {% if "waiter" in allowed_nav %}
           <a href="/orders/waiter/" class="{% if active_nav == 'waiter' %}active{% endif %}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
             <span>Ofitsiant</span>
           </a>
         {% endif %}
 
         {% if "kitchen" in allowed_nav %}
           <a href="/orders/kitchen/" class="{% if active_nav == 'kitchen' %}active{% endif %}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
             <span>Oshxona</span>
           </a>
         {% endif %}
 
         {% if "billing" in allowed_nav %}
           <a href="/billing/" class="{% if active_nav == 'billing' %}active{% endif %}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             <span>Kassa</span>
           </a>
         {% endif %}
 
         {% if current_role_key == "manager" %}
           <a href="/admin/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             <span>Admin</span>
           </a>
         {% endif %}
+
+        <button type="button" class="icon-chip" id="themeToggleBtn" title="Tungi / Kunduzgi rejim">
+          <span id="themeToggleLabel">Kunduzgi</span>
+        </button>
+
+        <button type="button" class="icon-chip" id="soundToggleBtn" title="Tugma ovozi">
+          <span id="soundToggleLabel">Ovoz: Yoqik</span>
+        </button>
 
         {% if current_role_key %}
           <a href="/role-logout/" class="switch-role-link">
@@ -325,16 +409,112 @@
     </div>
   </header>
 
-  <main class="container">
-    {% if messages %}
-      <div class="messages">
-        {% for message in messages %}
-          <div class="msg {{ message.tags }}">{{ message }}</div>
-        {% endfor %}
-      </div>
-    {% endif %}
-    {% block content %}{% endblock %}
-  </main>
+  <div class="book-stage">
+    <main class="container" id="bookPageMain">
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="msg {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <!-- Yaratuvchi ma'lumotlari (o'zingizning @username'laringizga almashtiring) -->
+  <footer class="creator-footer">
+    <div>
+      <strong>Yaratuvchi:</strong> Aurelia Studio · Restoran CRM tizimi
+    </div>
+    <div class="creator-links">
+      <a class="creator-link" href="https://instagram.com/your_instagram" target="_blank" rel="noopener noreferrer">
+        Instagram: @your_instagram
+      </a>
+      <a class="creator-link" href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer">
+        Telegram: @your_telegram
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const themeLabel = document.getElementById("themeToggleLabel");
+      const soundBtn = document.getElementById("soundToggleBtn");
+      const soundLabel = document.getElementById("soundToggleLabel");
+
+      let soundEnabled = localStorage.getItem("aurelia_sound") !== "off";
+      let audioCtx = null;
+
+      function playTapSound() {
+        if (!soundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(640, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.045);
+
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.055);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.06);
+        } catch (e) {}
+      }
+
+      function applyTheme(mode) {
+        const next = mode === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", next);
+        localStorage.setItem("aurelia_theme", next);
+        if (themeLabel) {
+          themeLabel.textContent = next === "dark" ? "Kunduzgi" : "Tungi";
+        }
+      }
+
+      function applySoundState() {
+        localStorage.setItem("aurelia_sound", soundEnabled ? "on" : "off");
+        if (soundLabel) {
+          soundLabel.textContent = soundEnabled ? "Ovoz: Yoqik" : "Ovoz: O‘chiq";
+        }
+      }
+
+      applyTheme(localStorage.getItem("aurelia_theme") || "dark");
+      applySoundState();
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const current = htmlEl.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark");
+          playTapSound();
+        });
+      }
+
+      if (soundBtn) {
+        soundBtn.addEventListener("click", () => {
+          soundEnabled = !soundEnabled;
+          applySoundState();
+          if (soundEnabled) playTapSound();
+        });
+      }
+
+      document.addEventListener("click", (event) => {
+        const interactive = event.target.closest("button, a, .table-option-card, .waiter-table-card, .chip-btn");
+        if (interactive) {
+          playTapSound();
+        }
+      });
+    })();
+  </script>
 
   {% block extra_js %}{% endblock %}
 </body>

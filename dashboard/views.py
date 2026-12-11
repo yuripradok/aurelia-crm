@@ -11,10 +11,13 @@ from .role_gate import (
     ROLES,
     SESSION_STAFF_NAME_KEY,
     clear_role_session,
-    get_current_role,
     role_required,
     set_role_session,
 )
+
+
+def _role_options():
+    return [{"key": k, "label": v["label"]} for k, v in ROLES.items()]
 
 
 def role_login(request):
@@ -26,11 +29,19 @@ def role_login(request):
         role_cfg = ROLES.get(role_key)
         if not role_cfg:
             messages.error(request, "Iltimos, kim bo‘lib kirayotganingizni tanlang.")
-            return redirect("dashboard:role_login")
+            return render(
+                request,
+                "dashboard/role_login.html",
+                {"active_nav": "dashboard", "role_options": _role_options()},
+            )
 
         if pin != role_cfg["pin"]:
             messages.error(request, f"«{role_cfg['label']}» uchun kirish kodi noto‘g‘ri.")
-            return redirect("dashboard:role_login")
+            return render(
+                request,
+                "dashboard/role_login.html",
+                {"active_nav": "dashboard", "role_options": _role_options()},
+            )
 
         set_role_session(request, role_key, staff_name)
         messages.success(
@@ -39,21 +50,19 @@ def role_login(request):
         )
         return redirect(role_cfg["home_url"])
 
-    role_options = [
-        {"key": k, "label": v["label"], "home_url": v["home_url"]}
-        for k, v in ROLES.items()
-    ]
+    # GET so'rovda sessiyada yig'ilib qolgan eski xabarlarni o'qib tozalaymiz
+    list(messages.get_messages(request))
+
     return render(
         request,
         "dashboard/role_login.html",
-        {
-            "active_nav": "dashboard",
-            "role_options": role_options,
-        },
+        {"active_nav": "dashboard", "role_options": _role_options()},
     )
+
 
 def role_logout(request):
     clear_role_session(request)
+    list(messages.get_messages(request))
     messages.info(request, "Rol sessiyasi yakunlandi. Qayta kirish uchun rol va kodni kiriting.")
     return redirect("dashboard:role_login")
 
@@ -61,7 +70,6 @@ def role_logout(request):
 @role_required("dashboard")
 def home_dashboard(request):
     today = timezone.localdate()
-
     calc_date_str = request.GET.get("date", "").strip()
     run_calc = request.GET.get("calc") == "1"
     selected_date = today
@@ -99,16 +107,9 @@ def home_dashboard(request):
         reservation_start__date=selected_date
     ).exclude(status=Reservation.Status.CANCELLED)
 
-    reserved_guests = (
-        day_reservations.aggregate(s=Sum("guests_count"))["s"] or 0
-    )
-    reserved_seats = sum(
-        r.table.seats for r in day_reservations.select_related("table")
-    )
-
-    occupied_seats_now = sum(
-        t.seats for t in tables if t.status == DiningTable.Status.OCCUPIED
-    )
+    reserved_guests = day_reservations.aggregate(s=Sum("guests_count"))["s"] or 0
+    reserved_seats = sum(r.table.seats for r in day_reservations.select_related("table"))
+    occupied_seats_now = sum(t.seats for t in tables if t.status == DiningTable.Status.OCCUPIED)
 
     people_entered = reserved_guests + occupied_seats_now
     remaining_seats = max(total_seats - max(occupied_seats_now, reserved_seats), 0)
@@ -120,9 +121,7 @@ def home_dashboard(request):
         .select_related("menu_item", "order")
     )
 
-    total_food_portions = (
-        day_order_items.aggregate(s=Sum("quantity"))["s"] or 0
-    )
+    total_food_portions = day_order_items.aggregate(s=Sum("quantity"))["s"] or 0
     orders_count_day = (
         Order.objects.filter(created_at__date=selected_date)
         .exclude(status=Order.Status.CANCELLED)
@@ -142,7 +141,6 @@ def home_dashboard(request):
     chef_specials = MenuItem.objects.filter(
         is_available=True, is_chef_special=True
     )[:4]
-
     open_shift = CashShift.objects.filter(status=CashShift.Status.OPEN).first()
 
     context = {

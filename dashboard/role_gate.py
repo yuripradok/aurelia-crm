@@ -67,7 +67,6 @@ def role_required(nav_key):
 
             if not role_key:
                 if request.path != login_path:
-                    messages.info(request, "Davom etish uchun rolni tanlang va kirish kodini kiriting.")
                     return redirect("dashboard:role_login")
                 return view_func(request, *args, **kwargs)
 
@@ -76,10 +75,6 @@ def role_required(nav_key):
                 target_url_name = role_cfg["home_url"]
                 target_path = reverse(target_url_name)
                 if request.path != target_path:
-                    messages.warning(
-                        request,
-                        f"Siz «{role_cfg['label']}» rolidasiz — bu bo‘lim sizning faoliyat darajangizga kirmaydi.",
-                    )
                     return redirect(target_url_name)
 
             return view_func(request, *args, **kwargs)
