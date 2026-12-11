@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Jamoa, Kalendar va Vakansiyalar — Aurelia CRM{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div>
+      <span class="badge">Kadrlar &amp; Smena Nazorati</span>
+      <h1 style="margin-top:8px;">Ishchilar kalendari, toifalar va vakansiyalar</h1>
+      <p>Tanlangan sana bo‘yicha ishchi kalendari, kirdi-chiqdi nazorati (sabab izohi bilan), ishchilar soni/maoshi va ochiq ish o‘rinlari.</p>
+    </div>
+    <form method="get" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <input type="date" name="date" value="{{ selected_date }}" style="padding:9px 12px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+      <button class="btn" type="submit">Sanani ochish</button>
+    </form>
+  </div>
+
+  <!-- Kalendar (haftalik kunlar kesimi) -->
+  <div class="card" style="margin-bottom:20px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <strong>Haftalik smena kalendari ({{ selected_date }})</strong>
+      <span class="badge">Jami ishchi: {{ total_staff_count }} nafar · Ochiq vakansiya: {{ open_positions_total }} o‘rin</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:10px;">
+      {% for day in week_days %}
+        <a href="/team/?date={{ day.iso }}" style="display:block; padding:12px; border-radius:12px; border:1px solid {% if day.is_selected %}var(--accent-2){% else %}var(--border){% endif %}; background:{% if day.is_selected %}rgba(224,109,43,0.18){% else %}var(--surface-2){% endif %};">
+          <div style="font-weight:700; font-size:0.9rem;">{{ day.label }}</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">
+            Keldi: <span class="text-ok">{{ day.came_cnt }}</span> · Sabab/Yo‘q: <span class="text-warn">{{ day.absent_cnt }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Kirdi-chiqdi nazorati + Sabab izohi -->
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); margin-bottom:22px;">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong>Kirdi-chiqdi nazorati ({{ selected_date }})</strong>
+        <span class="badge ok">Keldi: {{ came_today }} · Kelmadi/Sabab: {{ absent_today }}</span>
+      </div>
+
+      <form method="post" style="display:grid; gap:10px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border);">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="log_attendance" />
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <input type="text" name="staff_name" placeholder="Xodim ismi" style="padding:9px 11px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+          <select name="role_label" style="padding:9px 11px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
+            {% for r_name in role_choices %}
+              <option value="{{ r_name }}">{{ r_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1.6fr; gap:8px;">
+          <select name="status" style="padding:9px 11px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
+            <option value="Keldi">Keldi</option>
+            <option value="Kechikdi">Kechikdi</option>
+            <option value="Kelmadi">Kelmadi</option>
+            <option value="Sababli">Sababli (ta’til/ruxsat)</option>
+          </select>
+          <input type="text" name="reason" placeholder="Sabab / izoh (masalan: transport, shifokor...)" style="padding:9px 11px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+        </div>
+
+        <button class="btn" type="submit">Davomat va izohni saqlash</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Xodim</th>
+            <th>Rol</th>
+            <th>Holat</th>
+            <th>Izoh / Sabab</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in attendance_list %}
+            <tr>
+              <td><strong>{{ row.staff_name }}</strong></td>
+              <td>{{ row.role_label }}</td>
+              <td>
+                {% if row.status == "Keldi" %}
+                  <span class="badge ok">{{ row.status }}</span>
+                {% elif row.status == "Kechikdi" %}
+                  <span class="badge warn">{{ row.status }}</span>
+                {% else %}
+                  <span class="badge danger">{{ row.status }}</span>
+                {% endif %}
+              </td>
+              <td style="color:var(--muted);">{{ row.reason }}</td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4" style="color:var(--muted);">Bu sana uchun hali qayd kiritilmagan.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Vakansiyalar (Yangi ish o'rni e'lonlari) -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong>Vakansiyalar (Yangi ish o‘rinlari)</strong>
+        <span class="badge">{{ open_vacancies_count }} ta ochiq e’lon</span>
+      </div>
+
+      {% if is_manager %}
+        <form method="post" style="display:grid; gap:10px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border);">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_vacancy" />
+          <div style="display:grid; grid-template-columns:1.6fr 0.8fr; gap:8px;">
+            <input type="text" name="role_title" required placeholder="Lavozim (masalan: Barista)" style="padding:9px 11px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+            <input type="number" name="openings" min="1" value="1" required placeholder="O‘rin" style="padding:9px 11px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+          </div>
+          <input type="text" name="salary_offer" required placeholder="Maosh (masalan: 4 000 000 so‘m + KPI)" style="padding:9px 11px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+          <input type="text" name="note" placeholder="Qo‘shimcha talab yoki izoh" style="padding:9px 11px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+          <button class="btn" type="submit">Vakansiya e’lonini joylash</button>
+        </form>
+      {% else %}
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">Yangi vakansiya joylash va holatini o‘zgartirish faqat Boshqaruvchi rolida mavjud.</p>
+      {% endif %}
+
+      <div style="display:grid; gap:10px;">
+        {% for vac in vacancies %}
+          <div style="padding:12px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>{{ vac.role_title }} ({{ vac.openings }} o‘rin)</strong>
+              <span class="badge {% if vac.status == 'Ochiq' %}ok{% else %}warn{% endif %}">{{ vac.status }}</span>
+            </div>
+            <div style="font-size:0.86rem; color:var(--accent-2); margin-top:4px;">Maosh: {{ vac.salary_offer }}</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">{{ vac.note }}</div>
+            {% if is_manager %}
+              <form method="post" style="margin-top:8px;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="toggle_vacancy" />
+                <input type="hidden" name="vac_id" value="{{ vac.id }}" />
+                <button class="btn secondary" type="submit" style="padding:6px 11px; font-size:0.78rem;">
+                  {% if vac.status == "Ochiq" %}E’lonni yopish{% else %}Qayta ochish{% endif %}
+                </button>
+              </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Ishchilar toifasi, soni va maoshi -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <strong>Ishchilar toifasi, soni va oylik maoshi</strong>
+      <span class="badge">Jami xodimlar: {{ total_staff_count }} nafar</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Toifa / Lavozim</th>
+          <th>Soni</th>
+          <th>Maosh</th>
+          <th>Smena vaqti</th>
+          {% if is_manager %}<th>Tezkor tahrir</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for cat in categories %}
+          <tr>
+            <td><strong>{{ cat.title }}</strong></td>
+            <td><span class="badge ok">{{ cat.count }} nafar</span></td>
+            <td>{{ cat.salary }}</td>
+            <td style="color:var(--muted);">{{ cat.shift_time }}</td>
+            {% if is_manager %}
+              <td>
+                <form method="post" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="update_category" />
+                  <input type="hidden" name="cat_id" value="{{ cat.id }}" />
+                  <input type="number" name="count" min="0" value="{{ cat.count }}" style="width:68px; padding:6px 8px; border-radius:8px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+                  <input type="text" name="salary" value="{{ cat.salary }}" style="width:155px; padding:6px 8px; border-radius:8px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+                  <button class="btn secondary" type="submit" style="padding:6px 10px; font-size:0.78rem;">Saqlash</button>
+                </form>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

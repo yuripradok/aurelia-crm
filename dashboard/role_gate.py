@@ -8,31 +8,31 @@ ROLES = {
         "label": "Boshqaruvchi",
         "pin": "1111",
         "home_url": "dashboard:home",
-        "allowed_nav": {"dashboard", "menu", "hall", "waiter", "kitchen", "billing"},
+        "allowed_nav": {"dashboard", "menu", "hall", "waiter", "kitchen", "billing", "team"},
     },
     "hall": {
         "label": "Zal va Bron menejeri",
         "pin": "2222",
         "home_url": "hall:overview",
-        "allowed_nav": {"hall", "menu"},
+        "allowed_nav": {"hall", "menu", "team"},
     },
     "waiter": {
         "label": "Ofitsiant",
         "pin": "3333",
         "home_url": "orders:waiter",
-        "allowed_nav": {"waiter", "menu"},
+        "allowed_nav": {"waiter", "menu", "team"},
     },
     "kitchen": {
         "label": "Oshpaz (KDS)",
         "pin": "4444",
         "home_url": "orders:kitchen",
-        "allowed_nav": {"kitchen", "menu"},
+        "allowed_nav": {"kitchen", "menu", "team"},
     },
     "cashier": {
         "label": "Kassir",
         "pin": "5555",
         "home_url": "billing:desk",
-        "allowed_nav": {"billing"},
+        "allowed_nav": {"billing", "team"},
     },
 }
 

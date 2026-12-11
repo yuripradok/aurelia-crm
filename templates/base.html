@@ -469,6 +469,12 @@
           </a>
         {% endif %}
 
+        {% if "team" in allowed_nav %}
+          <a href="/team/" class="{% if active_nav == 'team' %}active{% endif %}">
+            <span>Jamoa &amp; Kalendar</span>
+          </a>
+        {% endif %}
+
         {% if current_role_key == "manager" %}
           <a href="/admin/">
             <span>Admin</span>
