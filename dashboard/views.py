@@ -20,6 +20,7 @@ from .role_gate import (
 SESSION_STAFF_CATEGORIES_KEY = "crm_staff_categories"
 SESSION_VACANCIES_KEY = "crm_vacancies"
 SESSION_ATTENDANCE_KEY = "crm_attendance_logs"
+SESSION_WELCOME_BANNER_KEY = "crm_welcome_banner"
 
 
 def _default_categories():
@@ -130,10 +131,11 @@ def role_login(request):
             )
 
         set_role_session(request, role_key, staff_name)
-        messages.success(
-            request,
-            f"Xush kelibsiz, {request.session.get(SESSION_STAFF_NAME_KEY)} ({role_cfg['label']})!",
-        )
+        resolved_name = request.session.get(SESSION_STAFF_NAME_KEY) or role_cfg["label"]
+        request.session[SESSION_WELCOME_BANNER_KEY] = {
+            "staff_name": resolved_name,
+            "role_label": role_cfg["label"],
+        }
         return redirect(role_cfg["home_url"])
 
     list(messages.get_messages(request))
@@ -147,15 +149,20 @@ def role_login(request):
 
 def role_logout(request):
     clear_role_session(request)
+    request.session.pop(SESSION_WELCOME_BANNER_KEY, None)
     list(messages.get_messages(request))
-    messages.info(request, "Rol sessiyasi yakunlandi. Qayta kirish uchun rol va PIN-kodni kiriting.")
     return redirect("dashboard:role_login")
+
+
+def _pop_welcome_banner(request):
+    return request.session.pop(SESSION_WELCOME_BANNER_KEY, None)
 
 
 @role_required("team")
 def team_operations(request):
     current_role = get_current_role(request)
     is_manager = current_role == "manager"
+    welcome_banner = _pop_welcome_banner(request)
 
     today = timezone.localdate()
     date_str = request.GET.get("date", "").strip()
@@ -312,6 +319,7 @@ def team_operations(request):
 
     context = {
         "active_nav": "team",
+        "welcome_banner": welcome_banner,
         "is_manager": is_manager,
         "selected_date": selected_date_str,
         "week_days": week_days,
@@ -330,6 +338,8 @@ def team_operations(request):
 
 @role_required("dashboard")
 def home_dashboard(request):
+    welcome_banner = _pop_welcome_banner(request)
+
     today = timezone.localdate()
     calc_date_str = request.GET.get("date", "").strip()
     run_calc = request.GET.get("calc") == "1"
@@ -406,6 +416,7 @@ def home_dashboard(request):
 
     context = {
         "active_nav": "dashboard",
+        "welcome_banner": welcome_banner,
         "selected_date": selected_date.isoformat(),
         "run_calc": run_calc,
         "net_revenue": net_revenue,
