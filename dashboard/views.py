@@ -283,7 +283,6 @@ def team_operations(request):
             messages.success(request, f"{staff_name} ({status_val}) bo‘yicha kirdi-chiqdi qayd etildi.")
             return redirect(f"/team/?date={selected_date_str}")
 
-    # Haftalik kalendar (tanlangan sana atrofida 7 kun)
     week_start = selected_date - timedelta(days=selected_date.weekday())
     week_days = []
     uz_days = ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"]
@@ -379,7 +378,7 @@ def home_dashboard(request):
     day_order_items = (
         OrderItem.objects.filter(order__created_at__date=selected_date)
         .exclude(kitchen_status=OrderItem.KitchenStatus.CANCELLED)
-        .exclude(order__status=OrderItem.Status.CANCELLED)
+        .exclude(order__status=Order.Status.CANCELLED)
         .select_related("menu_item", "order")
     )
 
