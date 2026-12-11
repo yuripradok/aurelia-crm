@@ -74,7 +74,7 @@ def home_dashboard(request):
     day_order_items = (
         OrderItem.objects.filter(order__created_at__date=selected_date)
         .exclude(kitchen_status=OrderItem.KitchenStatus.CANCELLED)
-        .exclude(order__status=OrderItem.Status.CANCELLED)
+        .exclude(order__status=Order.Status.CANCELLED)
         .select_related("menu_item", "order")
     )
 
