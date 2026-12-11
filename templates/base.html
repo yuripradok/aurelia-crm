@@ -29,8 +29,9 @@
       --warn: #f59e0b;
       --danger: #ef4444;
       --border: rgba(251, 246, 240, 0.12);
-      --topbar-bg: rgba(20, 16, 14, 0.94);
+      --panel-bg: rgba(24, 19, 16, 0.96);
       --radius: 16px;
+      --rail-w: 236px;
     }
     html[data-theme="light"] {
       --bg: #f6f1ea;
@@ -44,7 +45,7 @@
       --warn: #c77700;
       --danger: #dc2626;
       --border: rgba(28, 22, 19, 0.12);
-      --topbar-bg: rgba(246, 241, 234, 0.96);
+      --panel-bg: rgba(252, 249, 244, 0.97);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -64,7 +65,7 @@
       left: 0;
       height: 3px;
       width: 0%;
-      z-index: 60;
+      z-index: 80;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       opacity: 0;
       transition: width 0.25s ease, opacity 0.2s ease;
@@ -79,171 +80,148 @@
       opacity: 0;
     }
 
-    .fireworks-overlay {
+    /* Chap yon panel (katta ekran uchun jips blok) */
+    .side-rail {
       position: fixed;
-      inset: 0;
-      z-index: 90;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      background: rgba(12, 9, 8, 0.72);
-      opacity: 1;
-      transition: opacity 0.4s ease;
-    }
-    .fireworks-overlay.is-hiding {
-      opacity: 0;
-      pointer-events: none;
-    }
-    #fireworksCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-    .welcome-hero-card {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 26px 24px;
+      top: 14px;
+      left: 14px;
+      bottom: 14px;
+      width: var(--rail-w);
+      z-index: 30;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      background: var(--surface);
-      border: 1px solid rgba(242, 184, 75, 0.45);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      width: 100%;
-      max-width: 460px;
-    }
-    .welcome-role-tag {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(242, 184, 75, 0.15);
-      color: var(--accent-2);
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .welcome-main-title {
-      margin: 0;
-      font-size: clamp(1.5rem, 6vw, 2.3rem);
-      font-weight: 800;
-      color: var(--accent-2);
-      word-break: break-word;
-    }
-    .welcome-sub-text {
-      margin: 8px 0 18px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--topbar-bg);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 14px 12px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
     }
-    .topbar-left {
+    .rail-top-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+      flex: 1 1 auto;
+    }
+    .rail-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-      min-width: 0;
+      padding: 2px 4px;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-    .brand-logo-svg {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+    .rail-logo-svg {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       flex-shrink: 0;
     }
-    .brand-sub {
+    .rail-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      line-height: 1.15;
+    }
+    .rail-sub {
       display: block;
-      font-size: 0.64rem;
-      font-weight: 600;
+      font-size: 0.68rem;
       color: var(--muted);
-      text-transform: uppercase;
+      margin-top: 2px;
     }
     .role-pill {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
+      gap: 5px;
+      padding: 6px 9px;
+      border-radius: 11px;
       background: rgba(242, 184, 75, 0.14);
-      border: 1px solid rgba(242, 184, 75, 0.3);
+      border: 1px solid rgba(242, 184, 75, 0.28);
       color: var(--accent-2);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .topbar-right {
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .rail-link {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      min-width: 0;
-      flex: 1 1 auto;
-      justify-content: flex-end;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      white-space: nowrap;
     }
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+    .rail-link:hover, .rail-link.active {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border);
     }
-    .nav a, .icon-chip {
+    .rail-link.active {
+      color: var(--accent-2);
+      border-color: rgba(242, 184, 75, 0.35);
+      font-weight: 700;
+    }
+    .rail-footer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .rail-chip, .rail-exit {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .nav a:hover, .nav a.active, .icon-chip:hover {
-      color: var(--text);
-      background: rgba(224, 109, 43, 0.18);
-      border-color: rgba(242, 184, 75, 0.45);
-    }
-    .nav a.switch-role-link {
-      color: #fff;
-      background: linear-gradient(135deg, var(--accent), #c85519);
-      border-color: transparent;
+      padding: 7px 8px;
+      border-radius: 10px;
+      font-size: 0.75rem;
       font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .rail-exit {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--accent), #c85519);
+      color: #fff;
+      border: 0;
+    }
+
+    /* Asosiy ishchi maydon */
+    .workspace-shell {
+      margin-left: calc(var(--rail-w) + 28px);
+      padding: 18px 20px 28px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      animation: pageGlideIn 0.24s ease-out both;
+    }
+    @keyframes pageGlideIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .active-table-variant {
       border-color: var(--accent-2) !important;
       background: rgba(224, 109, 43, 0.2) !important;
       box-shadow: 0 0 0 2px rgba(242, 184, 75, 0.25);
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 20px 16px 32px;
-      animation: pageGlideIn 0.25s ease-out both;
-    }
-    @keyframes pageGlideIn {
-      0% { opacity: 0; transform: translateY(6px); }
-      100% { opacity: 1; transform: translateY(0); }
     }
 
     .hero {
@@ -256,18 +234,18 @@
     }
     .hero h1 {
       margin: 0 0 4px;
-      font-size: clamp(1.35rem, 5vw, 2rem);
+      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
       line-height: 1.2;
     }
     .hero p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 14px;
+      gap: 16px;
       align-items: start;
     }
     .card {
@@ -313,10 +291,10 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
     th, td {
-      padding: 9px 8px;
+      padding: 10px 8px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
@@ -333,8 +311,8 @@
     .msg.success { border-left-color: var(--ok); }
 
     .creator-footer {
-      max-width: 1280px;
-      margin: 8px auto 24px;
+      max-width: 1240px;
+      margin: 16px auto 0;
       padding: 12px 16px;
       border-radius: var(--radius);
       background: var(--surface);
@@ -362,56 +340,141 @@
       font-size: 0.76rem;
     }
 
-    @media (max-width: 768px) {
-      .topbar {
-        padding: 10px 12px;
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .topbar-left {
+    /* Mushakbozlik ekrani */
+    .fireworks-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(12, 9, 8, 0.72);
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+    .fireworks-overlay.is-hiding {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .welcome-hero-card {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 26px 24px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid rgba(242, 184, 75, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      width: 100%;
+      max-width: 440px;
+    }
+    .welcome-role-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(242, 184, 75, 0.15);
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .welcome-main-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+    .welcome-sub-text {
+      margin: 8px 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Telefonda pastki ixcham dock ichida hamma narsa bir chiziqda */
+    @media (max-width: 820px) {
+      .side-rail {
+        top: auto;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        width: auto;
+        padding: 6px 8px;
+        border-radius: 16px;
+        flex-direction: row;
+        align-items: center;
         justify-content: space-between;
-      }
-      .topbar-right {
-        justify-content: flex-start;
-      }
-      .nav {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 6px;
-        width: 100%;
       }
-      .nav a, .icon-chip {
-        width: 100%;
-        padding: 8px 8px;
-        font-size: 0.78rem;
-        border-radius: 10px;
+      .rail-top-group {
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
       }
-      .container {
-        padding: 14px 12px 24px;
+      .rail-brand .rail-title,
+      .rail-brand .rail-sub,
+      .role-pill {
+        display: none;
+      }
+      .rail-logo-svg {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+      }
+      .rail-nav {
+        flex-direction: row;
+        align-items: center;
+        gap: 4px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-right: 0;
+        scrollbar-width: none;
+      }
+      .rail-nav::-webkit-scrollbar {
+        display: none;
+      }
+      .rail-link {
+        padding: 6px 9px;
+        font-size: 0.74rem;
+        border-radius: 9px;
+        flex-shrink: 0;
+      }
+      .rail-footer-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding-top: 0;
+        border-top: 0;
+        flex-shrink: 0;
+      }
+      .rail-chip, .rail-exit {
+        padding: 6px 7px;
+        font-size: 0.7rem;
+        border-radius: 9px;
+      }
+      .rail-exit {
+        grid-column: auto;
+      }
+      .workspace-shell {
+        margin-left: 0;
+        padding: 14px 12px 76px;
       }
       .grid {
         grid-template-columns: 1fr;
       }
-      .card {
-        padding: 13px;
-        border-radius: 14px;
-      }
       table {
         display: block;
         overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
         white-space: nowrap;
-      }
-      .creator-footer {
-        margin: 8px 12px 20px;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .nav {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
   </style>
@@ -432,102 +495,103 @@
     </div>
   {% endif %}
 
-  <header class="topbar">
-    <div class="topbar-left">
-      <a class="brand" href="/">
-        <svg class="brand-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <aside class="side-rail" aria-label="Boshqaruv paneli">
+    <div class="rail-top-group">
+      <a class="rail-brand" href="/">
+        <svg class="rail-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id="aureliaGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+            <linearGradient id="restSymbolGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#e06d2b"/>
               <stop offset="100%" stop-color="#f2b84b"/>
             </linearGradient>
           </defs>
-          <rect width="48" height="48" rx="14" fill="url(#aureliaGrad)"/>
-          <path d="M24 11L35 35H30.2L27.9 29.5H20.1L17.8 35H13L24 11ZM24 18.8L21.6 25.5H26.4L24 18.8Z" fill="#14100e"/>
-          <circle cx="36" cy="13" r="3.5" fill="#fbf6f0"/>
+          <rect width="48" height="48" rx="13" fill="url(#restSymbolGrad)"/>
+          <path d="M13 21H33V25C33 29.9706 28.9706 34 24 34H22C17.0294 34 13 29.9706 13 25V21Z" fill="#14100e"/>
+          <path d="M33 23H35.5C37.433 23 39 24.567 39 26.5C39 28.433 37.433 30 35.5 30H33" stroke="#14100e" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M23 11L24.4 14.2L27.6 15.6L24.4 17L23 20.2L21.6 17L18.4 15.6L21.6 14.2L23 11Z" fill="#fbf6f0"/>
         </svg>
-        <span>
-          Aurelia CRM
-          <span class="brand-sub">Restaurant OS</span>
-        </span>
+        <div>
+          <span class="rail-title">Aurelia</span>
+          <span class="rail-sub">Restoran tizimi</span>
+        </div>
       </a>
 
       {% if current_role_label %}
-        <span class="role-pill">
+        <div class="role-pill">
           <span>{{ current_role_label }}</span>
           {% if current_staff_name and current_staff_name != current_role_label %}
             <span>· {{ current_staff_name }}</span>
           {% endif %}
-        </span>
+        </div>
       {% endif %}
-    </div>
 
-    <div class="topbar-right">
-      <nav class="nav" aria-label="Asosiy menyu">
+      <nav class="rail-nav">
         {% if "dashboard" in allowed_nav %}
-          <a href="/" class="{% if active_nav == 'dashboard' %}active{% endif %}">Boshqaruv</a>
+          <a href="/" class="rail-link {% if active_nav == 'dashboard' %}active{% endif %}">Asosiy</a>
         {% endif %}
         {% if "menu" in allowed_nav %}
-          <a href="/menu/" class="{% if active_nav == 'menu' %}active{% endif %}">Menyu</a>
+          <a href="/menu/" class="rail-link {% if active_nav == 'menu' %}active{% endif %}">Menyu</a>
         {% endif %}
         {% if "hall" in allowed_nav %}
-          <a href="/hall/" class="{% if active_nav == 'hall' %}active{% endif %}">Zal &amp; Bron</a>
+          <a href="/hall/" class="rail-link {% if active_nav == 'hall' %}active{% endif %}">Zal &amp; Bron</a>
         {% endif %}
         {% if "waiter" in allowed_nav %}
-          <a href="/orders/waiter/" class="{% if active_nav == 'waiter' %}active{% endif %}">Ofitsiant</a>
+          <a href="/orders/waiter/" class="rail-link {% if active_nav == 'waiter' %}active{% endif %}">Ofitsiant</a>
         {% endif %}
         {% if "kitchen" in allowed_nav %}
-          <a href="/orders/kitchen/" class="{% if active_nav == 'kitchen' %}active{% endif %}">Oshxona</a>
+          <a href="/orders/kitchen/" class="rail-link {% if active_nav == 'kitchen' %}active{% endif %}">Oshxona</a>
         {% endif %}
         {% if "billing" in allowed_nav %}
-          <a href="/billing/" class="{% if active_nav == 'billing' %}active{% endif %}">Kassa</a>
+          <a href="/billing/" class="rail-link {% if active_nav == 'billing' %}active{% endif %}">Kassa</a>
         {% endif %}
         {% if "team" in allowed_nav %}
-          <a href="/team/" class="{% if active_nav == 'team' %}active{% endif %}">Jamoa</a>
+          <a href="/team/" class="rail-link {% if active_nav == 'team' %}active{% endif %}">Jamoa</a>
         {% endif %}
         {% if current_role_key == "manager" %}
-          <a href="/admin/">Admin</a>
-        {% endif %}
-
-        <button type="button" class="icon-chip" id="themeToggleBtn">
-          <span id="themeToggleLabel">Kunduzgi</span>
-        </button>
-
-        <button type="button" class="icon-chip" id="soundToggleBtn">
-          <span id="soundToggleLabel">Ovoz: Yoqik</span>
-        </button>
-
-        {% if current_role_key %}
-          <a href="/role-logout/" class="switch-role-link">Chiqish</a>
+          <a href="/admin/" class="rail-link">Admin</a>
         {% endif %}
       </nav>
     </div>
-  </header>
 
-  <main class="container" id="bookPageMain">
-    {% if messages %}
-      <div class="messages">
-        {% for message in messages %}
-          <div class="msg {{ message.tags }}">{{ message }}</div>
-        {% endfor %}
+    <div class="rail-footer-actions">
+      <button type="button" class="rail-chip" id="themeToggleBtn">
+        <span id="themeToggleLabel">Kunduzgi</span>
+      </button>
+      <button type="button" class="rail-chip" id="soundToggleBtn">
+        <span id="soundToggleLabel">Ovoz: Yoqik</span>
+      </button>
+      {% if current_role_key %}
+        <a href="/role-logout/" class="rail-exit">Chiqish</a>
+      {% endif %}
+    </div>
+  </aside>
+
+  <div class="workspace-shell">
+    <main class="container" id="bookPageMain">
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="msg {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="creator-footer">
+      <div>
+        <strong>Yaratuvchi:</strong> Aurelia Studio
       </div>
-    {% endif %}
-    {% block content %}{% endblock %}
-  </main>
-
-  <footer class="creator-footer">
-    <div>
-      <strong>Yaratuvchi:</strong> Aurelia Studio
-    </div>
-    <div class="creator-links">
-      <a class="creator-link" href="https://instagram.com/your_instagram" target="_blank" rel="noopener noreferrer">
-        @your_instagram
-      </a>
-      <a class="creator-link" href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer">
-        @your_telegram
-      </a>
-    </div>
-  </footer>
+      <div class="creator-links">
+        <a class="creator-link" href="https://instagram.com/your_instagram" target="_blank" rel="noopener noreferrer">
+          @your_instagram
+        </a>
+        <a class="creator-link" href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer">
+          @your_telegram
+        </a>
+      </div>
+    </footer>
+  </div>
 
   <script>
     (function () {
@@ -679,7 +743,7 @@
           variantCard.classList.add("active-table-variant");
         }
 
-        const interactive = event.target.closest("button, a.nav-link, .nav a, .icon-chip, .table-option-card, .waiter-table-card, .variant-preset-chip");
+        const interactive = event.target.closest("button, a.rail-link, .rail-chip, .rail-exit, .table-option-card, .waiter-table-card, .variant-preset-chip");
         if (interactive) {
           playTapSound();
         }
