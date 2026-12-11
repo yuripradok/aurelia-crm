@@ -489,6 +489,52 @@
       font-size: 0.92rem;
     }
 
+    /* =========================================================
+       TELEFON UCHUN MAXSUS: 3D PUSHTI GUL YAPROG'I MENYUSI
+       ========================================================= */
+    @keyframes petalBloomIn {
+      0% {
+        opacity: 0;
+        transform: perspective(600px) rotateX(-38deg) rotateY(14deg) scale(0.76) translateY(14px);
+      }
+      70% {
+        opacity: 1;
+        transform: perspective(600px) rotateX(6deg) rotateY(-3deg) scale(1.03) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(600px) rotateX(0deg) rotateY(0deg) scale(1) translateY(0);
+      }
+    }
+
+    @keyframes petalSwayGentle {
+      0%, 100% {
+        transform: perspective(650px) rotateZ(-1.2deg) rotateY(2deg);
+      }
+      50% {
+        transform: perspective(650px) rotateZ(1.4deg) rotateY(-2.5deg) translateY(-1.5px);
+      }
+    }
+
+    @keyframes petalShedFall {
+      0% {
+        opacity: 1;
+        transform: perspective(650px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translate3d(0, 0, 0) scale(1);
+      }
+      35% {
+        opacity: 0.95;
+        transform: perspective(650px) rotateX(28deg) rotateY(-22deg) rotateZ(9deg) translate3d(10px, 28px, 18px) scale(0.97);
+      }
+      75% {
+        opacity: 0.55;
+        transform: perspective(650px) rotateX(64deg) rotateY(26deg) rotateZ(22deg) translate3d(-8px, 85px, -10px) scale(0.88);
+      }
+      100% {
+        opacity: 0;
+        transform: perspective(650px) rotateX(82deg) rotateY(-35deg) rotateZ(34deg) translate3d(14px, 145px, -24px) scale(0.75);
+      }
+    }
+
     @media (max-width: 820px) {
       #bookPageMain nav,
       #bookPageMain .nav,
@@ -512,26 +558,26 @@
         gap: 8px;
         padding: 7px 10px;
         border-radius: 16px;
-        background: rgba(15, 11, 10, 0.62);
+        background: rgba(28, 12, 20, 0.72);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
-        border: 1px solid rgba(212, 175, 55, 0.36);
+        border: 1px solid rgba(255, 143, 184, 0.42);
         box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       }
       html[data-theme="light"] .mobile-top-bar {
-        background: rgba(251, 247, 241, 0.72);
-        border-color: rgba(185, 119, 14, 0.38);
+        background: rgba(255, 245, 249, 0.82);
+        border-color: rgba(219, 39, 119, 0.34);
       }
       .mobile-top-title {
         font-size: 0.76rem;
         font-weight: 800;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #f3c65f;
+        color: #ff9ec4;
         white-space: nowrap;
       }
       html[data-theme="light"] .mobile-top-title {
-        color: #8c5206;
+        color: #be185d;
       }
       .mobile-top-row {
         display: flex;
@@ -550,15 +596,16 @@
         gap: 4px;
         font-size: 0.72rem;
         font-weight: 700;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(212, 175, 55, 0.3);
-        color: #f3c65f;
+        background: rgba(255, 130, 178, 0.14);
+        border: 1px solid rgba(255, 158, 196, 0.38);
+        color: #ffc2da;
         cursor: pointer;
         white-space: nowrap;
       }
       html[data-theme="light"] .top-ctrl-btn {
-        background: rgba(28, 22, 19, 0.06);
-        color: #7c4905;
+        background: rgba(244, 114, 182, 0.14);
+        border-color: rgba(219, 39, 119, 0.3);
+        color: #9d174d;
       }
       .top-ctrl-btn svg {
         width: 14px;
@@ -566,8 +613,8 @@
         flex-shrink: 0;
       }
       .top-ctrl-btn.is-exit {
-        background: linear-gradient(135deg, rgba(185, 28, 28, 0.85), rgba(127, 29, 29, 0.92));
-        border-color: rgba(248, 113, 113, 0.45);
+        background: linear-gradient(135deg, rgba(219, 39, 119, 0.88), rgba(157, 23, 77, 0.95));
+        border-color: rgba(251, 207, 232, 0.5);
         color: #fff;
       }
 
@@ -577,18 +624,16 @@
         left: auto;
         bottom: 16px;
         z-index: 65;
-        width: 48px;
-        height: 48px;
-        border-radius: 16px;
+        width: 50px;
+        height: 50px;
+        border-radius: 999px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: rgba(15, 11, 10, 0.72);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border: 1.5px solid rgba(212, 175, 55, 0.58);
-        color: #f3c65f;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58), inset 0 0 12px rgba(212, 175, 55, 0.14);
+        background: radial-gradient(circle at 30% 25%, #ff85b3, #db2777 72%, #9d174d);
+        border: 1.5px solid rgba(255, 220, 235, 0.75);
+        color: #fff;
+        box-shadow: 0 12px 28px rgba(219, 39, 119, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.45);
         cursor: pointer;
       }
       .mobile-bottom-menu-btn svg {
@@ -601,40 +646,42 @@
         position: fixed;
         inset: 0;
         z-index: 52;
-        background: rgba(5, 4, 4, 0.58);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
+        background: rgba(16, 6, 12, 0.62);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.24s ease;
+        transition: opacity 0.25s ease;
       }
       .mobile-half-backdrop.is-open {
         opacity: 1;
         pointer-events: auto;
       }
 
+      /* 3D Pushti gul yaproqlari oynasi */
       .side-rail {
         top: 0;
         left: 0;
         bottom: 0;
-        width: 50vw;
-        min-width: 195px;
-        max-width: 265px;
+        width: 58vw;
+        min-width: 205px;
+        max-width: 280px;
         z-index: 60;
-        border-radius: 0 22px 22px 0;
-        padding: 14px 9px 14px;
-        background: linear-gradient(170deg, rgba(18, 14, 13, 0.88), rgba(10, 8, 8, 0.94));
+        border-radius: 0 28px 28px 0;
+        padding: 14px 10px 14px;
+        perspective: 900px;
+        background: linear-gradient(165deg, rgba(44, 14, 28, 0.92), rgba(22, 8, 15, 0.96));
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
-        border: 1px solid rgba(212, 175, 55, 0.38);
+        border: 1px solid rgba(255, 143, 184, 0.45);
         border-left: 0;
-        box-shadow: 16px 0 42px rgba(0, 0, 0, 0.65);
-        transform: translateX(-105%);
-        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 18px 0 44px rgba(0, 0, 0, 0.68);
+        transform: translateX(-106%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
       html[data-theme="light"] .side-rail {
-        background: linear-gradient(170deg, rgba(252, 248, 242, 0.92), rgba(242, 234, 223, 0.96));
-        border-color: rgba(185, 119, 14, 0.4);
+        background: linear-gradient(165deg, rgba(255, 240, 247, 0.95), rgba(252, 224, 237, 0.97));
+        border-color: rgba(219, 39, 119, 0.38);
       }
       .side-rail.is-open-mobile {
         transform: translateX(0);
@@ -644,56 +691,132 @@
       }
       .rail-brand {
         padding-bottom: 6px;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+        border-bottom: 1px solid rgba(255, 158, 196, 0.28);
       }
       .rail-title {
-        color: #f3c65f;
-        font-size: 0.88rem;
+        color: #ff9ec4;
+        font-size: 0.9rem;
       }
       html[data-theme="light"] .rail-title {
-        color: #8c5206;
+        color: #be185d;
       }
       .role-pill {
         font-size: 0.68rem;
-        padding: 4px 7px;
+        padding: 4px 8px;
+        background: rgba(255, 118, 170, 0.16);
+        border-color: rgba(255, 158, 196, 0.4);
+        color: #ffc2da;
+      }
+      html[data-theme="light"] .role-pill {
+        color: #9d174d;
       }
 
       .rail-nav {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        padding-top: 3px;
+        gap: 8px;
+        padding: 6px 2px;
       }
-      .rail-link {
-        padding: 8px 8px;
-        border-radius: 11px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(212, 175, 55, 0.18);
-        font-size: 0.78rem;
-        font-weight: 600;
+
+      /* Har bir bo'lim — 3D pushti gul yaprog'i */
+      .side-rail .rail-link {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 9px 13px;
+        min-height: 38px;
+        border-radius: 6px 24px 8px 24px;
+        background:
+          radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.38), transparent 52%),
+          linear-gradient(135deg, #ff7eb3 0%, #f43f8e 55%, #be185d 100%);
+        border: 1px solid rgba(255, 214, 231, 0.65);
+        color: #fff9fc;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-shadow: 0 1px 3px rgba(90, 8, 44, 0.55);
+        box-shadow:
+          0 8px 18px rgba(190, 24, 93, 0.38),
+          inset 0 2px 6px rgba(255, 255, 255, 0.42),
+          inset 0 -3px 7px rgba(110, 10, 54, 0.45);
+        transform-style: preserve-3d;
+        animation: petalSwayGentle 4.2s ease-in-out infinite;
+      }
+      .side-rail.is-open-mobile .rail-link {
+        animation: petalBloomIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both, petalSwayGentle 4.4s ease-in-out 0.45s infinite;
+      }
+      .side-rail .rail-link:nth-child(2) {
+        margin-left: 6px;
+        background:
+          radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.4), transparent 52%),
+          linear-gradient(135deg, #ff92be 0%, #ec4899 58%, #be185d 100%);
+        animation-delay: 0.05s;
+      }
+      .side-rail .rail-link:nth-child(3) {
+        margin-left: 2px;
+        background:
+          radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.4), transparent 52%),
+          linear-gradient(135deg, #fda4af 0%, #f43f5e 58%, #be123c 100%);
+        animation-delay: 0.1s;
+      }
+      .side-rail .rail-link:nth-child(4) {
+        margin-left: 7px;
+        background:
+          radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.42), transparent 52%),
+          linear-gradient(135deg, #f9a8d4 0%, #ec4899 58%, #9d174d 100%);
+        animation-delay: 0.15s;
+      }
+      .side-rail .rail-link:nth-child(5),
+      .side-rail .rail-link:nth-child(6),
+      .side-rail .rail-link:nth-child(7),
+      .side-rail .rail-link:nth-child(8),
+      .side-rail .rail-link:nth-child(9) {
+        margin-left: 3px;
+        animation-delay: 0.2s;
+      }
+
+      .side-rail .rail-link-icon {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.24);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        color: #fff;
+      }
+      .side-rail .rail-link.active {
+        border-color: #fff0f6;
+        box-shadow:
+          0 10px 22px rgba(244, 63, 142, 0.55),
+          0 0 0 2px rgba(255, 182, 213, 0.45),
+          inset 0 2px 8px rgba(255, 255, 255, 0.55);
+      }
+
+      /* Bosgan zahoti gul bargi mayin tushib to'kiladi */
+      .side-rail .rail-link.is-petal-shedding {
+        animation: petalShedFall 0.62s cubic-bezier(0.32, 0, 0.67, 1) forwards !important;
+        pointer-events: none;
+      }
+
+      .side-rail .lang-pill-tag {
+        background: rgba(255, 255, 255, 0.24);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+      .side-rail .lang-drawer-panel {
+        background: rgba(255, 130, 178, 0.14);
+        border-color: rgba(255, 158, 196, 0.35);
+      }
+      .side-rail .lang-choice-btn {
         color: var(--text);
       }
-      html[data-theme="light"] .rail-link {
-        background: rgba(28, 22, 19, 0.04);
+      .side-rail .lang-choice-btn.active {
+        background: linear-gradient(135deg, #ff7eb3, #db2777);
+        color: #fff;
       }
-      .rail-link-icon {
-        width: 24px;
-        height: 24px;
-        border-radius: 8px;
-        background: rgba(212, 175, 55, 0.15);
-        border: 1px solid rgba(212, 175, 55, 0.32);
-        color: #f3c65f;
-      }
-      html[data-theme="light"] .rail-link-icon {
-        color: #8c5206;
-      }
-      .rail-link.active {
-        background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(224, 109, 43, 0.18));
-        border-color: rgba(212, 175, 55, 0.58);
-        color: #f3c65f;
-      }
-      html[data-theme="light"] .rail-link.active {
-        color: #7c4905;
+      .side-rail .rail-creator-box {
+        background: rgba(255, 118, 170, 0.12);
+        border-color: rgba(255, 158, 196, 0.32);
       }
 
       .workspace-shell {
@@ -1047,9 +1170,28 @@
         }
       };
 
-      /* To'liq sahifa matnlari, formalar, rollar va placeholderlar lug'ati */
+      /* Boshqaruv markazi, kirish oynasi, tugmalar va birliklar uchun to'liq lug'at */
       const CONTENT_PHRASES = {
         en: {
+          "Tezkor Hisob-Kitob": "Quick Ledger",
+          "Boshqaruv va bitta tugmali hisoblagich": "Management and one-click counter",
+          "Nechta odam kirdi, nechta joy ortib qoldi va nechta ovqat buyurtma qilindi — barchasi bitta tugmada.": "How many guests entered, how many seats remain, and how many dishes were ordered — all in one click.",
+          "Hisobni yangilash": "Refresh report",
+          "Zal va bron kalendari": "Hall & booking calendar",
+          "Menyu va tavsiyalar": "Menu & recommendations",
+          "Ofitsiant buyurtmalari": "Waiter orders",
+          "Oshxona KDS": "Kitchen KDS",
+          "Kassa & Smena": "Billing & shift",
+          "Kirgan odamlar (bron + band)": "Guests entered (booked + occupied)",
+          "Ortib qolgan joylar (o‘rindiq)": "Remaining seats",
+          "Zakaz tushgan ovqatlar": "Ordered dishes",
+          "Bugungi sof tushum": "Today's net revenue",
+          "Zakaz qilingan ovqatlar tafsiloti": "Ordered dishes breakdown",
+          "To‘lov nazorati (qolib ketmasligi uchun)": "Payment control (to prevent missed bills)",
+          "Tanlangan sana uchun hali ovqat buyurtmalari tushmagan.": "No food orders placed yet for the selected date.",
+          "To‘lovsiz osilib qolgan buyurtmalar yo‘q — hammasi nazoratda.": "No unpaid pending orders — everything is under control.",
+          "Kassa smenasi yopiq": "Cash register shift closed",
+          "Kassa smenasi ochiq": "Cash register shift open",
           "Xavfsiz kirish": "Secure login",
           "Navbatchi rol va kirish kodi": "Shift role and access code",
           "Smena boshlash va faoliyat darajangizga mos ishchi oynani ochish uchun rolni belgilang hamda shaxsiy PIN-kodni kiriting.": "Select your role and enter your personal PIN code to start the shift and open your workspace.",
@@ -1106,9 +1248,34 @@
           "Oshxona navbati": "Kitchen queue",
           "Menyu boshqaruvi": "Menu management",
           "Ma'lumot topilmadi": "No data found",
-          "Hozircha ma'lumot yo‘q": "No records yet"
+          "Hozircha ma'lumot yo‘q": "No records yet",
+          "kishi": "guests",
+          "o‘rindiq": "seats",
+          "o‘rin": "seats",
+          "porsiya": "portions",
+          "so‘m": "UZS",
+          "ta": "items"
         },
         ru: {
+          "Tezkor Hisob-Kitob": "Быстрый учёт",
+          "Boshqaruv va bitta tugmali hisoblagich": "Управление и счётчик в один клик",
+          "Nechta odam kirdi, nechta joy ortib qoldi va nechta ovqat buyurtma qilindi — barchasi bitta tugmada.": "Сколько гостей вошло, сколько мест осталось и сколько блюд заказано — всё в один клик.",
+          "Hisobni yangilash": "Обновить отчёт",
+          "Zal va bron kalendari": "Календарь зала и брони",
+          "Menyu va tavsiyalar": "Меню и рекомендации",
+          "Ofitsiant buyurtmalari": "Заказы официанта",
+          "Oshxona KDS": "Кухня KDS",
+          "Kassa & Smena": "Касса и смена",
+          "Kirgan odamlar (bron + band)": "Вошедшие гости (бронь + занято)",
+          "Ortib qolgan joylar (o‘rindiq)": "Свободные места",
+          "Zakaz tushgan ovqatlar": "Заказанные блюда",
+          "Bugungi sof tushum": "Чистая выручка за сегодня",
+          "Zakaz qilingan ovqatlar tafsiloti": "Детализация заказанных блюд",
+          "To‘lov nazorati (qolib ketmasligi uchun)": "Контроль оплат (чтобы не забыть)",
+          "Tanlangan sana uchun hali ovqat buyurtmalari tushmagan.": "За выбранную дату заказы на блюда ещё не поступали.",
+          "To‘lovsiz osilib qolgan buyurtmalar yo‘q — hammasi nazoratda.": "Неоплаченных зависших заказов нет — всё под контролем.",
+          "Kassa smenasi yopiq": "Кассовая смена закрыта",
+          "Kassa smenasi ochiq": "Кассовая смена открыта",
           "Xavfsiz kirish": "Безопасный вход",
           "Navbatchi rol va kirish kodi": "Роль смены и код доступа",
           "Smena boshlash va faoliyat darajangizga mos ishchi oynani ochish uchun rolni belgilang hamda shaxsiy PIN-kodni kiriting.": "Выберите роль и введите личный PIN-код, чтобы начать смену и открыть рабочее окно.",
@@ -1165,7 +1332,13 @@
           "Oshxona navbati": "Очередь кухни",
           "Menyu boshqaruvi": "Управление меню",
           "Ma'lumot topilmadi": "Данные не найдены",
-          "Hozircha ma'lumot yo‘q": "Данных пока нет"
+          "Hozircha ma'lumot yo‘q": "Данных пока нет",
+          "kishi": "чел.",
+          "o‘rindiq": "мест",
+          "o‘rin": "мест",
+          "porsiya": "порций",
+          "so‘m": "сум",
+          "ta": "шт."
         }
       };
 
@@ -1286,6 +1459,9 @@
       function setHalfDrawer(open) {
         if (!sideRail || !halfBackdrop) return;
         if (open) {
+          sideRail.querySelectorAll("a.rail-link.is-petal-shedding").forEach((el) => {
+            el.classList.remove("is-petal-shedding");
+          });
           sideRail.classList.add("is-open-mobile");
           halfBackdrop.classList.add("is-open");
         } else {
@@ -1304,11 +1480,25 @@
           setHalfDrawer(false);
         });
 
+        /* Telefonda bo'lim bosilganda gul bargi mayin tushib to'kiladi, so'ng sahifaga o'tadi */
         sideRail.querySelectorAll("a.rail-link").forEach((link) => {
-          link.addEventListener("click", () => {
-            if (window.innerWidth <= 820) {
-              setHalfDrawer(false);
+          link.addEventListener("click", (e) => {
+            if (window.innerWidth > 820) return;
+            const href = link.getAttribute("href");
+            if (!href || href.startsWith("#") || link.target === "_blank" || e.ctrlKey || e.metaKey) return;
+            if (link.dataset.petalNavigating === "1") return;
+
+            e.preventDefault();
+            link.dataset.petalNavigating = "1";
+            link.classList.add("is-petal-shedding");
+            if (progressBar) {
+              progressBar.classList.remove("done");
+              progressBar.classList.add("active");
             }
+            setTimeout(() => {
+              setHalfDrawer(false);
+              window.location.href = href;
+            }, 520);
           });
         });
       }
@@ -1504,6 +1694,10 @@
           progressBar.classList.remove("active");
           progressBar.classList.add("done");
         }
+        document.querySelectorAll("a.rail-link.is-petal-shedding").forEach((el) => {
+          el.classList.remove("is-petal-shedding");
+          delete el.dataset.petalNavigating;
+        });
       });
 
       const overlay = document.getElementById("welcomeFireworksOverlay");
