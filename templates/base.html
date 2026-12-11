@@ -322,7 +322,8 @@
 
     .mobile-top-bar,
     .mobile-bottom-menu-btn,
-    .mobile-half-backdrop {
+    .mobile-half-backdrop,
+    .mobile-center-flower {
       display: none;
     }
 
@@ -490,29 +491,21 @@
     }
 
     /* =========================================================
-       TELEFON UCHUN MAXSUS: 3D PUSHTI GUL YAPROG'I MENYUSI
+       TELEFON: HAQIQIY GUL BARGI SHAPIDAGI CHAP OYNA +
+       O'RTADA KATTA PUSHTI GUL VA NAFIS "AURELIA" YOZUVI
        ========================================================= */
-    @keyframes petalBloomIn {
-      0% {
-        opacity: 0;
-        transform: perspective(600px) rotateX(-38deg) rotateY(14deg) scale(0.76) translateY(14px);
-      }
-      70% {
-        opacity: 1;
-        transform: perspective(600px) rotateX(6deg) rotateY(-3deg) scale(1.03) translateY(-2px);
-      }
-      100% {
-        opacity: 1;
-        transform: perspective(600px) rotateX(0deg) rotateY(0deg) scale(1) translateY(0);
-      }
+    @keyframes flowerSlowSpin {
+      0% { transform: rotate(0deg) scale(0.96); }
+      50% { transform: rotate(6deg) scale(1.02); }
+      100% { transform: rotate(0deg) scale(0.96); }
     }
 
     @keyframes petalSwayGentle {
       0%, 100% {
-        transform: perspective(650px) rotateZ(-1.2deg) rotateY(2deg);
+        transform: perspective(650px) rotateZ(-1deg) rotateY(2deg);
       }
       50% {
-        transform: perspective(650px) rotateZ(1.4deg) rotateY(-2.5deg) translateY(-1.5px);
+        transform: perspective(650px) rotateZ(1.2deg) rotateY(-2deg) translateY(-1px);
       }
     }
 
@@ -523,15 +516,15 @@
       }
       35% {
         opacity: 0.95;
-        transform: perspective(650px) rotateX(28deg) rotateY(-22deg) rotateZ(9deg) translate3d(10px, 28px, 18px) scale(0.97);
+        transform: perspective(650px) rotateX(28deg) rotateY(-22deg) rotateZ(10deg) translate3d(10px, 28px, 16px) scale(0.96);
       }
       75% {
-        opacity: 0.55;
-        transform: perspective(650px) rotateX(64deg) rotateY(26deg) rotateZ(22deg) translate3d(-8px, 85px, -10px) scale(0.88);
+        opacity: 0.5;
+        transform: perspective(650px) rotateX(65deg) rotateY(25deg) rotateZ(24deg) translate3d(-8px, 85px, -10px) scale(0.86);
       }
       100% {
         opacity: 0;
-        transform: perspective(650px) rotateX(82deg) rotateY(-35deg) rotateZ(34deg) translate3d(14px, 145px, -24px) scale(0.75);
+        transform: perspective(650px) rotateX(84deg) rotateY(-35deg) rotateZ(36deg) translate3d(16px, 145px, -24px) scale(0.74);
       }
     }
 
@@ -569,10 +562,11 @@
         border-color: rgba(219, 39, 119, 0.34);
       }
       .mobile-top-title {
-        font-size: 0.76rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        font-size: 0.84rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
         color: #ff9ec4;
         white-space: nowrap;
       }
@@ -646,9 +640,9 @@
         position: fixed;
         inset: 0;
         z-index: 52;
-        background: rgba(16, 6, 12, 0.62);
-        backdrop-filter: blur(5px);
-        -webkit-backdrop-filter: blur(5px);
+        background: rgba(14, 5, 10, 0.58);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.25s ease;
@@ -658,30 +652,68 @@
         pointer-events: auto;
       }
 
-      /* 3D Pushti gul yaproqlari oynasi */
-      .side-rail {
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: 58vw;
-        min-width: 205px;
-        max-width: 280px;
-        z-index: 60;
-        border-radius: 0 28px 28px 0;
-        padding: 14px 10px 14px;
-        perspective: 900px;
-        background: linear-gradient(165deg, rgba(44, 14, 28, 0.92), rgba(22, 8, 15, 0.96));
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        border: 1px solid rgba(255, 143, 184, 0.45);
-        border-left: 0;
-        box-shadow: 18px 0 44px rgba(0, 0, 0, 0.68);
-        transform: translateX(-106%);
-        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      /* Asosiy o'rta oynada katta pushti gul + markazida "Aurelia" */
+      .mobile-center-flower {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 50%;
+        left: 62%;
+        transform: translate(-50%, -50%) scale(0.84);
+        width: 210px;
+        height: 210px;
+        z-index: 62;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      html[data-theme="light"] .side-rail {
-        background: linear-gradient(165deg, rgba(255, 240, 247, 0.95), rgba(252, 224, 237, 0.97));
-        border-color: rgba(219, 39, 119, 0.38);
+      .mobile-center-flower.is-open {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      .mobile-flower-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 14px 28px rgba(219, 39, 119, 0.48));
+        animation: flowerSlowSpin 12s ease-in-out infinite;
+      }
+      .mobile-flower-brand-text {
+        position: relative;
+        z-index: 2;
+        font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 1.55rem;
+        letter-spacing: 0.04em;
+        color: #fff8fb;
+        text-shadow: 0 2px 10px rgba(131, 11, 63, 0.75);
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 75%);
+      }
+
+      /* Chap yon oyna — haqiqiy gul bargi (yaproq) shaklida */
+      .side-rail {
+        top: 8px;
+        left: 4px;
+        bottom: 8px;
+        width: 56vw;
+        min-width: 204px;
+        max-width: 268px;
+        z-index: 60;
+        padding: 22px 12px 22px 14px;
+        border: 0;
+        border-radius: 0;
+        clip-path: path("M 8 24 C 45 -6, 155 -8, 224 42 C 266 75, 268 175, 226 355 C 188 510, 120 620, 18 718 C -4 640, -6 420, 8 24 Z");
+        background:
+          linear-gradient(90deg, rgba(255, 228, 240, 0.26) 0%, rgba(255, 228, 240, 0.04) 8%, transparent 14%),
+          linear-gradient(165deg, #ff7eb3 0%, #ec4899 52%, #be185d 100%);
+        box-shadow: 16px 0 36px rgba(190, 24, 93, 0.45);
+        transform: translateX(-112%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .side-rail.is-open-mobile {
         transform: translateX(0);
@@ -691,132 +723,112 @@
       }
       .rail-brand {
         padding-bottom: 6px;
-        border-bottom: 1px solid rgba(255, 158, 196, 0.28);
+        border-bottom: 1px solid rgba(255, 240, 247, 0.34);
       }
       .rail-title {
-        color: #ff9ec4;
-        font-size: 0.9rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        color: #fff;
+        font-size: 0.96rem;
+        text-shadow: 0 1px 4px rgba(110, 8, 52, 0.45);
       }
-      html[data-theme="light"] .rail-title {
-        color: #be185d;
+      .rail-sub {
+        color: rgba(255, 242, 248, 0.88);
       }
       .role-pill {
         font-size: 0.68rem;
         padding: 4px 8px;
-        background: rgba(255, 118, 170, 0.16);
-        border-color: rgba(255, 158, 196, 0.4);
-        color: #ffc2da;
-      }
-      html[data-theme="light"] .role-pill {
-        color: #9d174d;
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.42);
+        color: #fff;
       }
 
       .rail-nav {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 7px;
         padding: 6px 2px;
       }
 
-      /* Har bir bo'lim — 3D pushti gul yaprog'i */
+      /* Har bir bo'lim — gul yaprog'i ko'rinishida */
       .side-rail .rail-link {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 6px;
-        padding: 9px 13px;
-        min-height: 38px;
-        border-radius: 6px 24px 8px 24px;
+        padding: 8px 12px;
+        min-height: 36px;
+        border-radius: 4px 24px 6px 24px;
         background:
-          radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.38), transparent 52%),
-          linear-gradient(135deg, #ff7eb3 0%, #f43f8e 55%, #be185d 100%);
-        border: 1px solid rgba(255, 214, 231, 0.65);
-        color: #fff9fc;
-        font-size: 0.8rem;
+          radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.42), transparent 55%),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(136, 19, 55, 0.34));
+        border: 1px solid rgba(255, 232, 242, 0.68);
+        color: #fff;
+        font-size: 0.78rem;
         font-weight: 700;
-        text-shadow: 0 1px 3px rgba(90, 8, 44, 0.55);
-        box-shadow:
-          0 8px 18px rgba(190, 24, 93, 0.38),
-          inset 0 2px 6px rgba(255, 255, 255, 0.42),
-          inset 0 -3px 7px rgba(110, 10, 54, 0.45);
-        transform-style: preserve-3d;
+        text-shadow: 0 1px 3px rgba(105, 9, 50, 0.55);
+        box-shadow: 0 6px 14px rgba(110, 8, 52, 0.28), inset 0 1px 4px rgba(255, 255, 255, 0.45);
         animation: petalSwayGentle 4.2s ease-in-out infinite;
       }
-      .side-rail.is-open-mobile .rail-link {
-        animation: petalBloomIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both, petalSwayGentle 4.4s ease-in-out 0.45s infinite;
-      }
-      .side-rail .rail-link:nth-child(2) {
-        margin-left: 6px;
-        background:
-          radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.4), transparent 52%),
-          linear-gradient(135deg, #ff92be 0%, #ec4899 58%, #be185d 100%);
-        animation-delay: 0.05s;
-      }
-      .side-rail .rail-link:nth-child(3) {
-        margin-left: 2px;
-        background:
-          radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.4), transparent 52%),
-          linear-gradient(135deg, #fda4af 0%, #f43f5e 58%, #be123c 100%);
-        animation-delay: 0.1s;
-      }
-      .side-rail .rail-link:nth-child(4) {
+      .side-rail .rail-link:nth-child(even) {
         margin-left: 7px;
-        background:
-          radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.42), transparent 52%),
-          linear-gradient(135deg, #f9a8d4 0%, #ec4899 58%, #9d174d 100%);
-        animation-delay: 0.15s;
+        border-radius: 22px 6px 22px 6px;
       }
-      .side-rail .rail-link:nth-child(5),
-      .side-rail .rail-link:nth-child(6),
-      .side-rail .rail-link:nth-child(7),
-      .side-rail .rail-link:nth-child(8),
-      .side-rail .rail-link:nth-child(9) {
-        margin-left: 3px;
-        animation-delay: 0.2s;
-      }
-
       .side-rail .rail-link-icon {
-        width: 22px;
-        height: 22px;
+        width: 21px;
+        height: 21px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.26);
         border: 1px solid rgba(255, 255, 255, 0.45);
         color: #fff;
       }
       .side-rail .rail-link.active {
-        border-color: #fff0f6;
-        box-shadow:
-          0 10px 22px rgba(244, 63, 142, 0.55),
-          0 0 0 2px rgba(255, 182, 213, 0.45),
-          inset 0 2px 8px rgba(255, 255, 255, 0.55);
+        background:
+          radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.55), transparent 60%),
+          linear-gradient(135deg, #fff0f6, #fbcfe8);
+        color: #9d174d;
+        text-shadow: none;
+        border-color: #fff;
       }
-
-      /* Bosgan zahoti gul bargi mayin tushib to'kiladi */
+      .side-rail .rail-link.active .rail-link-icon {
+        background: #be185d;
+        color: #fff;
+        border-color: #be185d;
+      }
       .side-rail .rail-link.is-petal-shedding {
         animation: petalShedFall 0.62s cubic-bezier(0.32, 0, 0.67, 1) forwards !important;
         pointer-events: none;
       }
 
       .side-rail .lang-pill-tag {
-        background: rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.26);
         color: #fff;
-        border: 1px solid rgba(255, 255, 255, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.38);
       }
       .side-rail .lang-drawer-panel {
-        background: rgba(255, 130, 178, 0.14);
-        border-color: rgba(255, 158, 196, 0.35);
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(255, 255, 255, 0.38);
       }
       .side-rail .lang-choice-btn {
-        color: var(--text);
-      }
-      .side-rail .lang-choice-btn.active {
-        background: linear-gradient(135deg, #ff7eb3, #db2777);
         color: #fff;
       }
+      .side-rail .lang-choice-btn.active {
+        background: #fff;
+        color: #be185d;
+      }
       .side-rail .rail-creator-box {
-        background: rgba(255, 118, 170, 0.12);
-        border-color: rgba(255, 158, 196, 0.32);
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(255, 255, 255, 0.38);
+      }
+      .side-rail .rail-creator-head,
+      .side-rail .rail-creator-head strong {
+        color: #fff;
+      }
+      .side-rail .rail-creator-pill {
+        background: rgba(136, 19, 55, 0.38);
+        border-color: rgba(255, 255, 255, 0.42);
+        color: #fff;
       }
 
       .workspace-shell {
@@ -851,7 +863,7 @@
   {% endif %}
 
   <header class="mobile-top-bar" aria-label="Yuqori boshqaruv">
-    <span class="mobile-top-title">AURELIA</span>
+    <span class="mobile-top-title">Aurelia</span>
     <div class="mobile-top-row">
       <button type="button" class="top-ctrl-btn" id="mobileSoundBtn" title="Ovoz">
         <svg id="mobileSoundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -890,6 +902,50 @@
   {% endif %}
 
   <div class="mobile-half-backdrop" id="mobileHalfBackdrop"></div>
+
+  <!-- TELEFON O'RTA OYNASIDA KATTA PUSHTI GUL + MARKAZIDA "Aurelia" -->
+  <div class="mobile-center-flower" id="mobileCenterFlower" aria-hidden="true">
+    <svg class="mobile-flower-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="rosePetalGrad1" cx="35%" cy="25%" r="75%">
+          <stop offset="0%" stop-color="#ffd6e7"/>
+          <stop offset="55%" stop-color="#ff69a8"/>
+          <stop offset="100%" stop-color="#be185d"/>
+        </radialGradient>
+        <radialGradient id="rosePetalGrad2" cx="30%" cy="25%" r="75%">
+          <stop offset="0%" stop-color="#ffe4ef"/>
+          <stop offset="60%" stop-color="#f43f8e"/>
+          <stop offset="100%" stop-color="#9d174d"/>
+        </radialGradient>
+        <radialGradient id="roseCenterGold" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ff9ec4"/>
+          <stop offset="70%" stop-color="#db2777"/>
+          <stop offset="100%" stop-color="#831843"/>
+        </radialGradient>
+      </defs>
+      <!-- Tashqi katta pushti gul barglari -->
+      <g transform="translate(110,110)">
+        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5"/>
+        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-64" rx="34" ry="52" fill="url(#rosePetalGrad1)" stroke="rgba(255,245,250,0.7)" stroke-width="1.5" transform="rotate(300)"/>
+
+        <!-- Ichki qavat barglar -->
+        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(30)"/>
+        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(150)"/>
+        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(210)"/>
+        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-42" rx="28" ry="40" fill="url(#rosePetalGrad2)" stroke="rgba(255,250,252,0.75)" stroke-width="1.4" transform="rotate(330)"/>
+
+        <!-- Gul o'rtasi -->
+        <circle cx="0" cy="0" r="38" fill="url(#roseCenterGold)" stroke="rgba(255,235,245,0.85)" stroke-width="2"/>
+      </g>
+    </svg>
+    <span class="mobile-flower-brand-text">Aurelia</span>
+  </div>
 
   <aside class="side-rail" id="sideRailPanel" aria-label="Bo'limlar paneli">
     <div class="rail-top-group">
@@ -1100,6 +1156,7 @@
       const mobileOpenBtn = document.getElementById("mobileMenuOpenBtn");
       const sideRail = document.getElementById("sideRailPanel");
       const halfBackdrop = document.getElementById("mobileHalfBackdrop");
+      const centerFlower = document.getElementById("mobileCenterFlower");
 
       const I18N = {
         uz: {
@@ -1170,9 +1227,10 @@
         }
       };
 
-      /* Boshqaruv markazi, kirish oynasi, tugmalar va birliklar uchun to'liq lug'at */
-      const CONTENT_PHRASES = {
+      /* To'liq iboralar va so'zlar lug'ati (UZ -> EN / RU) */
+      const EXACT_PHRASES = {
         en: {
+          "Boshqaruv markazi": "Management Center",
           "Tezkor Hisob-Kitob": "Quick Ledger",
           "Boshqaruv va bitta tugmali hisoblagich": "Management and one-click counter",
           "Nechta odam kirdi, nechta joy ortib qoldi va nechta ovqat buyurtma qilindi — barchasi bitta tugmada.": "How many guests entered, how many seats remain, and how many dishes were ordered — all in one click.",
@@ -1210,53 +1268,11 @@
           "Kirish": "Enter",
           "Xush kelibsiz": "Welcome",
           "Zal & Bron": "Hall & Booking",
-          "Stol": "Table",
-          "Stollar": "Tables",
-          "Bron": "Booking",
-          "Bronlar": "Bookings",
-          "Buyurtma": "Order",
-          "Buyurtmalar": "Orders",
-          "Taom": "Dish",
-          "Taomlar": "Dishes",
-          "Narx": "Price",
-          "Jami": "Total",
-          "Holat": "Status",
-          "Saqlash": "Save",
-          "Bekor qilish": "Cancel",
-          "O‘chirish": "Delete",
-          "Tahrirlash": "Edit",
-          "Qo‘shish": "Add",
-          "Yangi": "New",
-          "Faol": "Active",
-          "Bo‘sh": "Available",
-          "Band": "Occupied",
-          "To‘landi": "Paid",
-          "To‘lanmagan": "Unpaid",
-          "Tayyor": "Ready",
-          "Tayyorlanmoqda": "Preparing",
-          "Kutilmoqda": "Pending",
-          "Yakunlangan": "Completed",
-          "Izoh": "Note",
-          "Sana": "Date",
-          "Vaqt": "Time",
-          "Miqdor": "Quantity",
-          "Soni": "Count",
-          "Xodim": "Staff",
-          "Xodimlar": "Staff",
-          "Lavozim": "Role",
-          "Kassa hisoboti": "Billing report",
-          "Oshxona navbati": "Kitchen queue",
-          "Menyu boshqaruvi": "Menu management",
           "Ma'lumot topilmadi": "No data found",
-          "Hozircha ma'lumot yo‘q": "No records yet",
-          "kishi": "guests",
-          "o‘rindiq": "seats",
-          "o‘rin": "seats",
-          "porsiya": "portions",
-          "so‘m": "UZS",
-          "ta": "items"
+          "Hozircha ma'lumot yo‘q": "No records yet"
         },
         ru: {
+          "Boshqaruv markazi": "Центр управления",
           "Tezkor Hisob-Kitob": "Быстрый учёт",
           "Boshqaruv va bitta tugmali hisoblagich": "Управление и счётчик в один клик",
           "Nechta odam kirdi, nechta joy ortib qoldi va nechta ovqat buyurtma qilindi — barchasi bitta tugmada.": "Сколько гостей вошло, сколько мест осталось и сколько блюд заказано — всё в один клик.",
@@ -1294,110 +1310,112 @@
           "Kirish": "Войти",
           "Xush kelibsiz": "Добро пожаловать",
           "Zal & Bron": "Зал и бронь",
-          "Stol": "Стол",
-          "Stollar": "Столы",
-          "Bron": "Бронь",
-          "Bronlar": "Бронирования",
-          "Buyurtma": "Заказ",
-          "Buyurtmalar": "Заказы",
-          "Taom": "Блюдо",
-          "Taomlar": "Блюда",
-          "Narx": "Цена",
-          "Jami": "Итого",
-          "Holat": "Статус",
-          "Saqlash": "Сохранить",
-          "Bekor qilish": "Отмена",
-          "O‘chirish": "Удалить",
-          "Tahrirlash": "Изменить",
-          "Qo‘shish": "Добавить",
-          "Yangi": "Новый",
-          "Faol": "Активно",
-          "Bo‘sh": "Свободен",
-          "Band": "Занят",
-          "To‘landi": "Оплачено",
-          "To‘lanmagan": "Не оплачено",
-          "Tayyor": "Готово",
-          "Tayyorlanmoqda": "Готовится",
-          "Kutilmoqda": "Ожидание",
-          "Yakunlangan": "Завершено",
-          "Izoh": "Комментарий",
-          "Sana": "Дата",
-          "Vaqt": "Время",
-          "Miqdor": "Количество",
-          "Soni": "Кол-во",
-          "Xodim": "Сотрудник",
-          "Xodimlar": "Сотрудники",
-          "Lavozim": "Должность",
-          "Kassa hisoboti": "Отчёт кассы",
-          "Oshxona navbati": "Очередь кухни",
-          "Menyu boshqaruvi": "Управление меню",
           "Ma'lumot topilmadi": "Данные не найдены",
-          "Hozircha ma'lumot yo‘q": "Данных пока нет",
+          "Hozircha ma'lumot yo‘q": "Данных пока нет"
+        }
+      };
+
+      const TOKEN_MAP = {
+        en: {
+          "kishi": "guests",
+          "o‘rindiq": "seats",
+          "o‘rin": "seats",
+          "porsiya": "portions",
+          "so‘m": "UZS",
+          "ta": "items",
+          "bron": "booked",
+          "band": "occupied",
+          "bo‘sh": "free",
+          "stol": "table",
+          "smena": "shift",
+          "zakaz": "order",
+          "ovqat": "dish",
+          "jami": "total",
+          "holat": "status"
+        },
+        ru: {
           "kishi": "чел.",
           "o‘rindiq": "мест",
           "o‘rin": "мест",
           "porsiya": "порций",
           "so‘m": "сум",
-          "ta": "шт."
+          "ta": "шт.",
+          "bron": "бронь",
+          "band": "занято",
+          "bo‘sh": "свободно",
+          "stol": "стол",
+          "smena": "смена",
+          "zakaz": "заказ",
+          "ovqat": "блюд",
+          "jami": "итого",
+          "holat": "статус"
         }
       };
 
-      const REVERSE_MAP = { en: {}, ru: {} };
-      ["en", "ru"].forEach((code) => {
-        Object.entries(CONTENT_PHRASES[code]).forEach(([uzVal, trVal]) => {
-          REVERSE_MAP[code][trVal] = uzVal;
-        });
-      });
-
-      function translateTextNodeValue(rawText, targetLang) {
+      function translateTextString(rawText, targetLang) {
         if (!rawText || !rawText.trim()) return rawText;
-        let out = rawText;
-        if (targetLang === "uz") {
-          ["en", "ru"].forEach((srcCode) => {
-            Object.entries(REVERSE_MAP[srcCode]).forEach(([trVal, uzVal]) => {
-              if (out.includes(trVal)) out = out.split(trVal).join(uzVal);
+        const trimmed = rawText.trim();
+        const leading = rawText.slice(0, rawText.indexOf(trimmed));
+        const trailing = rawText.slice(rawText.indexOf(trimmed) + trimmed.length);
+
+        let core = trimmed;
+        if (targetLang === "en" || targetLang === "ru") {
+          const phraseDict = EXACT_PHRASES[targetLang];
+          if (phraseDict[core]) {
+            core = phraseDict[core];
+          } else {
+            Object.entries(phraseDict).forEach(([uzPhrase, trPhrase]) => {
+              if (core.includes(uzPhrase)) {
+                core = core.split(uzPhrase).join(trPhrase);
+              }
             });
-          });
-          return out;
-        }
-        const dict = CONTENT_PHRASES[targetLang] || {};
-        ["en", "ru"].forEach((otherCode) => {
-          if (otherCode !== targetLang) {
-            Object.entries(REVERSE_MAP[otherCode]).forEach(([trVal, uzVal]) => {
-              if (out.includes(trVal)) out = out.split(trVal).join(uzVal);
+            const tokens = TOKEN_MAP[targetLang];
+            Object.entries(tokens).forEach(([uzWord, trWord]) => {
+              const re = new RegExp(`(^|[\\s/(+])(${uzWord})([\\s)/+.,!?:;-]|$)`, "gi");
+              core = core.replace(re, (_, p1, _p2, p3) => `${p1}${trWord}${p3}`);
             });
           }
-        });
-        Object.entries(dict).forEach(([uzVal, trVal]) => {
-          if (out.includes(uzVal)) out = out.split(uzVal).join(trVal);
-        });
-        return out;
+        }
+        return `${leading}${core}${trailing}`;
       }
 
+      const textNodeOriginals = new WeakMap();
+      const attrOriginals = new WeakMap();
+      let originalDocTitle = null;
       let isTranslatingDom = false;
+
       function translatePageContent(targetLang) {
         const mainEl = document.getElementById("bookPageMain");
         if (!mainEl || isTranslatingDom) return;
         isTranslatingDom = true;
         try {
+          if (originalDocTitle === null) {
+            originalDocTitle = document.title;
+          }
+          document.title = translateTextString(originalDocTitle, targetLang);
+
           const walker = document.createTreeWalker(mainEl, NodeFilter.SHOW_TEXT, null, false);
           let node;
           while ((node = walker.nextNode())) {
             const parentTag = node.parentElement && node.parentElement.tagName;
             if (!parentTag || parentTag === "SCRIPT" || parentTag === "STYLE") continue;
-            const nextVal = translateTextNodeValue(node.nodeValue, targetLang);
+            if (!textNodeOriginals.has(node)) {
+              textNodeOriginals.set(node, node.nodeValue);
+            }
+            const baseVal = textNodeOriginals.get(node);
+            const nextVal = translateTextString(baseVal, targetLang);
             if (nextVal !== node.nodeValue) {
               node.nodeValue = nextVal;
             }
           }
 
           mainEl.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((field) => {
-            const curPh = field.getAttribute("placeholder");
-            if (!field.dataset.origPh) {
-              field.dataset.origPh = curPh;
+            if (!attrOriginals.has(field)) {
+              attrOriginals.set(field, field.getAttribute("placeholder") || "");
             }
-            const nextPh = translateTextNodeValue(field.dataset.origPh, targetLang);
-            if (nextPh !== curPh) {
+            const basePh = attrOriginals.get(field);
+            const nextPh = translateTextString(basePh, targetLang);
+            if (nextPh !== field.getAttribute("placeholder")) {
               field.setAttribute("placeholder", nextPh);
             }
           });
@@ -1464,9 +1482,11 @@
           });
           sideRail.classList.add("is-open-mobile");
           halfBackdrop.classList.add("is-open");
+          if (centerFlower) centerFlower.classList.add("is-open");
         } else {
           sideRail.classList.remove("is-open-mobile");
           halfBackdrop.classList.remove("is-open");
+          if (centerFlower) centerFlower.classList.remove("is-open");
         }
       }
 
@@ -1480,7 +1500,6 @@
           setHalfDrawer(false);
         });
 
-        /* Telefonda bo'lim bosilganda gul bargi mayin tushib to'kiladi, so'ng sahifaga o'tadi */
         sideRail.querySelectorAll("a.rail-link").forEach((link) => {
           link.addEventListener("click", (e) => {
             if (window.innerWidth > 820) return;
@@ -1556,7 +1575,7 @@
               gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.36);
 
               osc.connect(gain);
-              gain.connect(ctx.destination);
+              gain.connect(audioCtx.destination);
               osc.start(t0);
               osc.stop(t0 + 0.38);
             });
@@ -1625,9 +1644,7 @@
       const mainContainerEl = document.getElementById("bookPageMain");
       if (mainContainerEl && window.MutationObserver) {
         const observer = new MutationObserver(() => {
-          if (currentLang !== "uz") {
-            translatePageContent(currentLang);
-          }
+          translatePageContent(currentLang);
         });
         observer.observe(mainContainerEl, { childList: true, subtree: true, characterData: true });
       }
