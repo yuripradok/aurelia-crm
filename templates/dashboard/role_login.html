@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}Rol va Kirish Kodi — Restoran CRM{% endblock %}
+{% block title %}Xodimlar Terminali — Aurelia CRM{% endblock %}
 
 {% block content %}
   <div class="hero">
     <div>
-      <span class="badge">Xodimlar kirishi</span>
-      <h1 style="margin-top:8px;">Kim bo‘lib kirayotganingizni tanlang</h1>
-      <p>Faoliyat darajangizga mos oyna ochilishi uchun rolni tanlang va kirish kodini (PIN) kiriting.</p>
+      <span class="badge">Xavfsiz kirish</span>
+      <h1 style="margin-top:8px;">Navbatchi rol va kirish kodi</h1>
+      <p>Smena boshlash va faoliyat darajangizga mos ishchi oynani ochish uchun rolni belgilang hamda shaxsiy PIN-kodni kiriting.</p>
     </div>
   </div>
 
@@ -16,7 +16,7 @@
       {% csrf_token %}
 
       <div>
-        <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:6px;">Rolni tanlang</label>
+        <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:6px;">Smena roli</label>
         <select name="role" required style="width:100%; padding:10px 12px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
           {% for r in role_options %}
             <option value="{{ r.key }}">{{ r.label }}</option>
@@ -31,10 +31,10 @@
 
       <div>
         <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:6px;">Kirish kodi (PIN)</label>
-        <input type="password" name="pin" required autocomplete="off" placeholder="4 xonali kod" style="width:100%; padding:10px 12px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+        <input type="password" name="pin" required autocomplete="off" placeholder="4 xonali PIN-kod" style="width:100%; padding:10px 12px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
       </div>
 
-      <button class="btn" type="submit">Kirish va oynani ochish</button>
+      <button class="btn" type="submit">Smena oynasini ochish</button>
     </form>
   </div>
 {% endblock %}
