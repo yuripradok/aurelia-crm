@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Menyu — Restoran CRM{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div>
+      <span class="badge">Ishtaha ochuvchi menyu</span>
+      <h1 style="margin-top:8px;">Issiq taomlar, maxsus souslar va tavsiyalar</h1>
+      <p>Har bir taom yangi masalliqlar va oshpaz mahorati bilan tayyorlanadi.</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn {% if not selected_category and not only_specials %}{% else %}secondary{% endif %}" href="/menu/">Barchasi</a>
+      <a class="btn {% if only_specials %}{% else %}secondary{% endif %}" href="/menu/?specials=1">Chef tavsiyasi</a>
+      {% for cat in categories %}
+        <a class="btn {% if selected_category == cat.pk|stringformat:'s' %}{% else %}secondary{% endif %}" href="/menu/?category={{ cat.pk }}">
+          {{ cat.name }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if items %}
+    <div class="grid">
+      {% for item in items %}
+        <article class="card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
+          {% if item.display_image %}
+            <img src="{{ item.display_image }}" alt="{{ item.name }}" style="width:100%; height:180px; object-fit:cover; display:block;" />
+          {% else %}
+            <div style="height:130px; background:linear-gradient(135deg, rgba(224,109,43,0.25), rgba(242,184,75,0.12)); display:flex; align-items:flex-end; padding:14px;">
+              <span class="badge">{{ item.category.name }}</span>
+            </div>
+          {% endif %}
+
+          <div style="padding:18px; display:flex; flex-direction:column; gap:10px; flex:1;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              {% if item.is_chef_special %}<span class="badge">Chef tavsiyasi</span>{% endif %}
+              {% if item.is_popular %}<span class="badge ok">Mashhur</span>{% endif %}
+              {% if item.spice_level != "none" %}<span class="badge warn">{{ item.get_spice_level_display }}</span>{% endif %}
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <h3 style="margin:0; font-size:1.1rem;">{{ item.name }}</h3>
+              <strong style="color:var(--accent-2); white-space:nowrap;">{{ item.price|floatformat:0 }} so‘m</strong>
+            </div>
+
+            {% if item.appetizing_description %}
+              <p style="margin:0; color:var(--muted); font-size:0.9rem; line-height:1.45;">
+                {{ item.appetizing_description }}
+              </p>
+            {% endif %}
+
+            {% if item.ingredients %}
+              <div style="font-size:0.8rem; color:var(--muted);">
+                <strong>Tarkibi:</strong> {{ item.ingredients }}
+              </div>
+            {% endif %}
+
+            <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:0.82rem; color:var(--muted);">
+              <span>{{ item.portion_info }}</span>
+              <span>~{{ item.prep_minutes }} daq</span>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card">
+      <h3 style="margin-top:0;">Menyu hozircha bo‘sh</h3>
+      <p style="color:var(--muted);">
+        Taomlar qo‘shish uchun <a href="/admin/" style="color:var(--accent-2);">Admin panelga</a> kiring, avval <strong>Menyu kategoriyalari</strong>, keyin <strong>Menyu taomlari</strong> yarating.
+      </p>
+    </div>
+  {% endif %}
+{% endblock %}

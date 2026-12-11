@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}Kassa va Smena — Restoran CRM{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div>
+      <span class="badge">Kassa, To‘lov va Smena</span>
+      <h1 style="margin-top:8px;">Hisob-kitob va smena nazorati</h1>
+      <p>To‘lov qolib ketmasligi uchun barcha ochiq hisoblar, bo‘lib to‘lash (Split Bill) va smena hisoboti shu yerda.</p>
+    </div>
+  </div>
+
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); margin-bottom:24px;">
+    <div class="card">
+      <h3 style="margin-top:0;">Kassa smenasi</h3>
+      {% if open_shift %}
+        <div style="margin-bottom:14px;">
+          <span class="badge ok">Ochiq smena #{{ open_shift.pk }}</span>
+          <div style="font-size:0.84rem; color:var(--muted); margin-top:6px;">
+            Kassir: <strong>{{ open_shift.cashier }}</strong> · Ochilgan: {{ open_shift.opened_at|date:"d.m.Y H:i" }}
+          </div>
+        </div>
+
+        <table>
+          <tbody>
+            <tr>
+              <th>Boshlang‘ich naqd</th>
+              <td>{{ open_shift.opening_cash|floatformat:0 }} so‘m</td>
+            </tr>
+            <tr>
+              <th>Naqd savdo</th>
+              <td>{{ open_shift.cash_sales|floatformat:0 }} so‘m</td>
+            </tr>
+            <tr>
+              <th>Karta / Click / Payme</th>
+              <td>{{ open_shift.card_and_digital_sales|floatformat:0 }} so‘m</td>
+            </tr>
+            <tr>
+              <th>Qaytarilgan (Refund)</th>
+              <td>{{ open_shift.total_refunds|floatformat:0 }} so‘m</td>
+            </tr>
+            <tr>
+              <th>Kutilayotgan kassa naqdi</th>
+              <td><strong style="color:var(--accent-2);">{{ open_shift.expected_cash_in_drawer|floatformat:0 }} so‘m</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <form method="post" style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="close_shift" />
+          <div style="flex:1; min-width:180px;">
+            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Smena oxirida sanalgan naqd</label>
+            <input type="number" step="0.01" min="0" name="closing_cash_declared" required placeholder="0" style="width:100%; padding:9px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+          </div>
+          <button class="btn secondary" type="submit">Smenani yopish</button>
+        </form>
+      {% else %}
+        <p style="color:var(--muted); margin-top:0;">Hozircha ochiq kassa smenasi yo‘q. Smena ochib, boshlang‘ich naqd pulni kiriting.</p>
+        <form method="post" style="display:grid; gap:10px;">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="open_shift" />
+          <div>
+            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Boshlang‘ich naqd pul (so‘m)</label>
+            <input type="number" step="0.01" min="0" name="opening_cash" value="0" required style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Izoh (ixtiyoriy)</label>
+            <input type="text" name="note" placeholder="Kunduzgi smena" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+          </div>
+          <button class="btn" type="submit">Smenani ochish</button>
+        </form>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">To‘lov qabul qilish (Split Bill qo‘llab-quvvatlanadi)</h3>
+      {% if unpaid_orders %}
+        <form method="post" style="display:grid; gap:10px;">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="take_payment" />
+
+          <div>
+            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">To‘lanmagan / qisman to‘langan buyurtma</label>
+            <select name="order_id" required style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
+              {% for o in unpaid_orders %}
+                <option value="{{ o.pk }}">
+                  {{ o.number }} — Stol №{{ o.table.number }} | Qoldiq: {{ o.balance_due|floatformat:0 }} so‘m
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">To‘lov turi</label>
+              <select name="method" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
+                {% for val, label in payment_methods %}
+                  <option value="{{ val }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Summa (so‘m)</label>
+              <input type="number" step="0.01" min="1" name="amount" required placeholder="Masalan: 120000" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Chek bo‘lish belgisi</label>
+              <input type="text" name="payer_label" placeholder="1-mehmon / Umumiy" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">Chek / Ref raqami</label>
+              <input type="text" name="transaction_ref" placeholder="Ixtiyoriy" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+            </div>
+          </div>
+
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--muted);">
+            <input type="checkbox" name="is_refund" />
+            <span>Bu qaytarilgan to‘lov (Refund)</span>
+          </label>
+
+          <button class="btn" type="submit">To‘lovni rasmiylashtirish</button>
+        </form>
+      {% else %}
+        <p style="color:var(--muted); margin:0;">Hozircha to‘lov kutilayotgan buyurtmalar yo‘q.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+    <div class="card">
+      <h3 style="margin-top:0;">So‘nggi to‘lovlar</h3>
+      {% if recent_payments %}
+        <table>
+          <thead>
+            <tr>
+              <th>Buyurtma</th>
+              <th>Usul</th>
+              <th>Summa</th>
+              <th>Vaqt</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in recent_payments %}
+              <tr>
+                <td><strong>{{ p.order.number }}</strong>{% if p.payer_label %} <span style="color:var(--muted); font-size:0.8rem;">({{ p.payer_label }})</span>{% endif %}</td>
+                <td>{{ p.get_method_display }}</td>
+                <td>
+                  {% if p.is_refund %}
+                    <span class="badge danger">-{{ p.amount|floatformat:0 }} so‘m</span>
+                  {% else %}
+                    <strong style="color:var(--ok);">{{ p.amount|floatformat:0 }} so‘m</strong>
+                  {% endif %}
+                </td>
+                <td>{{ p.created_at|date:"H:i" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p style="color:var(--muted); margin:0;">Hozircha to‘lovlar qayd etilmagan.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Smenalar tarixi</h3>
+      {% if recent_shifts %}
+        <table>
+          <thead>
+            <tr>
+              <th>Smena</th>
+              <th>Kassir</th>
+              <th>Kutilgan naqd</th>
+              <th>Farq</th>
+              <th>Holat</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in recent_shifts %}
+              <tr>
+                <td><strong>#{{ s.pk }}</strong></td>
+                <td>{{ s.cashier }}</td>
+                <td>{{ s.expected_cash_in_drawer|floatformat:0 }}</td>
+                <td>{{ s.cash_difference|floatformat:0 }}</td>
+                <td><span class="badge {% if s.status == 'open' %}ok{% endif %}">{{ s.get_status_display }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p style="color:var(--muted); margin:0;">Hali smenalar yo‘q.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

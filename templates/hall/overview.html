@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}Zal va Bron Kalendari — Restoran CRM{% endblock %}
+
+{% block content %}
+  <style>
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .chip-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .chip-btn:hover, .chip-btn.active {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .calc-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(242, 184, 75, 0.1);
+      border: 1px solid rgba(242, 184, 75, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .slot-tile {
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+  </style>
+
+  <div class="hero">
+    <div>
+      <span class="badge">Kalendar + Kalkulyator</span>
+      <h1 style="margin-top:8px;">Tezkor bron va zal vaqt jadvali</h1>
+      <p>Sana, soat va davomiylikni bir bosishda tanlang — tugash vaqti va bo‘sh stollar o‘zi hisoblanadi.</p>
+    </div>
+
+    <form method="get" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <input
+        type="date"
+        name="date"
+        value="{{ selected_date }}"
+        style="padding:9px 12px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);"
+      />
+      <button class="btn secondary" type="submit">Kalendarni ochish</button>
+    </form>
+  </div>
+
+  <!-- Kunlik kalendar vaqt bloklari -->
+  <div class="card" style="margin-bottom:24px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h3 style="margin:0;">{{ selected_date }} — Kunlik vaqt kalkulyatori</h3>
+        <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
+          Bron qilingan mehmonlar: <strong>{{ reserved_guests_day }} kishi</strong> · Jami zal sig‘imi: <strong>{{ total_seats }} o‘rin</strong>
+        </div>
+      </div>
+      <span class="badge">{{ reservations|length }} ta bron</span>
+    </div>
+
+    <div class="slot-grid">
+      {% for s in slots %}
+        <div class="slot-tile">
+          <div style="font-weight:700; color:var(--accent-2);">{{ s.label }}</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">Band: {{ s.busy_count }}</div>
+          <div style="font-size:0.78rem; color:var(--ok); margin-top:2px;">Bo‘sh: {{ s.free_tables }} stol</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); margin-bottom:24px;">
+    <!-- Kalkulyatorli Bron Formasi -->
+    <div class="card">
+      <h3 style="margin-top:0;">Kalkulyator orqali bron qilish</h3>
+      <form method="post" id="resForm" style="display:grid; gap:12px;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="create_reservation" />
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:4px;">Sana</label>
+            <input
+              type="date"
+              name="res_date"
+              id="resDate"
+              value="{{ selected_date }}"
+              required
+              style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);"
+            />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:4px;">Boshlanish soati</label>
+            <input
+              type="time"
+              name="res_time"
+              id="resTime"
+              value="18:00"
+              required
+              style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);"
+            />
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size:0.78rem; color:var(--muted);">Tezkor soat:</span>
+          <div class="chip-row">
+            <button type="button" class="chip-btn time-chip" data-time="12:00">12:00</button>
+            <button type="button" class="chip-btn time-chip" data-time="14:00">14:00</button>
+            <button type="button" class="chip-btn time-chip" data-time="17:00">17:00</button>
+            <button type="button" class="chip-btn time-chip active" data-time="18:00">18:00</button>
+            <button type="button" class="chip-btn time-chip" data-time="20:00">20:00</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:4px;">Mehmon soni</label>
+            <input
+              type="number"
+              name="guests_count"
+              id="guestsInput"
+              min="1"
+              value="2"
+              required
+              style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);"
+            />
+            <div class="chip-row">
+              <button type="button" class="chip-btn guest-chip active" data-guests="2">2</button>
+              <button type="button" class="chip-btn guest-chip" data-guests="4">4</button>
+              <button type="button" class="chip-btn guest-chip" data-guests="6">6</button>
+              <button type="button" class="chip-btn guest-chip" data-guests="8">8</button>
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:4px;">Davomiyligi (daq)</label>
+            <input
+              type="number"
+              name="duration_minutes"
+              id="durationInput"
+              min="30"
+              step="15"
+              value="120"
+              required
+              style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);"
+            />
+            <div class="chip-row">
+              <button type="button" class="chip-btn dur-chip" data-dur="60">1s</button>
+              <button type="button" class="chip-btn dur-chip" data-dur="90">1.5s</button>
+              <button type="button" class="chip-btn dur-chip active" data-dur="120">2s</button>
+              <button type="button" class="chip-btn dur-chip" data-dur="180">3s</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <span style="color:var(--muted);">Hisoblangan tugash vaqti:</span>
+          <strong id="calcEndLabel" style="color:var(--accent-2);">20:00 (2 soat)</strong>
+        </div>
+
+        <div>
+          <label style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:4px;">Mos stol tanlang</label>
+          <select name="table" id="tableSelect" required style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
+            {% for t in tables %}
+              <option value="{{ t.pk }}" data-seats="{{ t.seats }}">
+                Stol №{{ t.number }} — {{ t.zone.name }} ({{ t.seats }} kishi)
+              </option>
+            {% endfor %}
+          </select>
+          <div id="fitHint" style="font-size:0.78rem; color:var(--ok); margin-top:4px;"></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:4px;">Mehmon ismi</label>
+            <input type="text" name="guest_name" required placeholder="Azizbek" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:4px;">Telefon</label>
+            <input type="text" name="guest_phone" required placeholder="+998 90 123 45 67" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:4px;">Izoh</label>
+          <input type="text" name="note" placeholder="Deraza yonida, oilaviy" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+        </div>
+
+        <button class="btn" type="submit">Tezkor bronni saqlash</button>
+      </form>
+    </div>
+
+    <!-- Stollar holati -->
+    <div class="card">
+      <h3 style="margin-top:0;">Stollar holati</h3>
+      {% if tables %}
+        <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap:10px;">
+          {% for t in tables %}
+            <div style="padding:12px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);">
+              <div style="font-weight:700;">№{{ t.number }}</div>
+              <div style="font-size:0.8rem; color:var(--muted);">{{ t.zone.name }} · {{ t.seats }} kishi</div>
+              <div style="margin-top:8px;">
+                {% if t.status == "free" %}
+                  <span class="badge ok">{{ t.get_status_display }}</span>
+                {% elif t.status == "occupied" %}
+                  <span class="badge danger">{{ t.get_status_display }}</span>
+                {% else %}
+                  <span class="badge warn">{{ t.get_status_display }}</span>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="color:var(--muted);">Hali stollar yaratilmagan. <a href="/admin/hall/zone/add/" style="color:var(--accent-2);">Admin orqali zona va stol qo‘shing</a>.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Tanlangan sana bo'yicha bronlar -->
+  <div class="card">
+    <h3 style="margin-top:0;">{{ selected_date }} sanasidagi bronlar</h3>
+    {% if reservations %}
+      <table>
+        <thead>
+          <tr>
+            <th>Kod</th>
+            <th>Mehmon</th>
+            <th>Stol</th>
+            <th>Vaqt oralig‘i</th>
+            <th>Kishi</th>
+            <th>Holat</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reservations %}
+            <tr>
+              <td><strong>{{ r.code }}</strong></td>
+              <td>{{ r.guest_name }} ({{ r.guest_phone }})</td>
+              <td>№{{ r.table.number }}</td>
+              <td>{{ r.reservation_start|date:"H:i" }} – {{ r.reservation_end|date:"H:i" }} ({{ r.duration_minutes }} daq)</td>
+              <td>{{ r.guests_count }}</td>
+              <td><span class="badge">{{ r.get_status_display }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="color:var(--muted); margin:0;">Tanlangan sana uchun bronlar yo‘q.</p>
+    {% endif %}
+  </div>
+
+  <script>
+    (function () {
+      const timeInput = document.getElementById("resTime");
+      const durInput = document.getElementById("durationInput");
+      const guestsInput = document.getElementById("guestsInput");
+      const calcEndLabel = document.getElementById("calcEndLabel");
+      const tableSelect = document.getElementById("tableSelect");
+      const fitHint = document.getElementById("fitHint");
+
+      function updateEndTime() {
+        const tVal = timeInput.value || "18:00";
+        const dur = parseInt(durInput.value || "120", 10);
+        const parts = tVal.split(":");
+        const startMins = (parseInt(parts[0] || "18", 10) * 60) + parseInt(parts[1] || "0", 10);
+        const endMins = startMins + (isNaN(dur) ? 120 : dur);
+        const eh = String(Math.floor((endMins % 1440) / 60)).padStart(2, "0");
+        const em = String(endMins % 60).padStart(2, "0");
+        const hrs = (dur / 60).toFixed(1).replace(".0", "");
+        calcEndLabel.textContent = `${eh}:${em} (${hrs} soat)`;
+      }
+
+      function suggestTable() {
+        const g = parseInt(guestsInput.value || "1", 10);
+        if (!tableSelect || !tableSelect.options.length) return;
+        let bestOption = null;
+        for (const opt of tableSelect.options) {
+          const seats = parseInt(opt.dataset.seats || "0", 10);
+          if (seats >= g && (!bestOption || seats < parseInt(bestOption.dataset.seats || "999", 10))) {
+            bestOption = opt;
+          }
+        }
+        if (bestOption) {
+          tableSelect.value = bestOption.value;
+          fitHint.textContent = `${g} kishi uchun eng mos stol avtomatik tanlandi (${bestOption.dataset.seats} o‘rinli).`;
+          fitHint.style.color = "var(--ok)";
+        } else {
+          fitHint.textContent = `${g} kishi sig‘adigan alohida stol topilmadi — yaqin stolni tekshiring.`;
+          fitHint.style.color = "var(--warn)";
+        }
+      }
+
+      document.querySelectorAll(".time-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".time-chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          timeInput.value = btn.dataset.time;
+          updateEndTime();
+        });
+      });
+
+      document.querySelectorAll(".dur-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".dur-chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          durInput.value = btn.dataset.dur;
+          updateEndTime();
+        });
+      });
+
+      document.querySelectorAll(".guest-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".guest-chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          guestsInput.value = btn.dataset.guests;
+          suggestTable();
+        });
+      });
+
+      timeInput.addEventListener("input", updateEndTime);
+      durInput.addEventListener("input", updateEndTime);
+      guestsInput.addEventListener("input", suggestTable);
+
+      updateEndTime();
+      suggestTable();
+    })();
+  </script>
+{% endblock %}

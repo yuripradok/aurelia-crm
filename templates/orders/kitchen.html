@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}Oshxona KDS — Restoran CRM{% endblock %}
+
+{% block content %}
+  <style>
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .kds-card {
+      touch-action: pan-y;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+    }
+    .kds-card.moving {
+      transition: none;
+      border-color: rgba(242, 184, 75, 0.5);
+    }
+    .swipe-bar {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+
+  <div class="hero">
+    <div>
+      <span class="badge">Oshxona (KDS)</span>
+      <h1 style="margin-top:8px;">Pishirish navbati va analitika</h1>
+      <p>Kartani o‘ngga suring — keyingi bosqich, chapga sursangiz — oldingi bosqich.</p>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-bottom:24px;">
+    <div class="card glass-panel">
+      <div style="color:var(--muted); font-size:0.84rem;">Navbatda</div>
+      <div style="font-size:1.7rem; font-weight:700; margin-top:4px; color:var(--accent-2);">{{ queued_count }} ta</div>
+    </div>
+    <div class="card glass-panel">
+      <div style="color:var(--muted); font-size:0.84rem;">Tayyorlanmoqda</div>
+      <div style="font-size:1.7rem; font-weight:700; margin-top:4px; color:#fcd34d;">{{ cooking_count }} ta</div>
+    </div>
+    <div class="card glass-panel">
+      <div style="color:var(--muted); font-size:0.84rem;">Tayyor</div>
+      <div style="font-size:1.7rem; font-weight:700; margin-top:4px; color:#6ee7b7;">{{ ready_count }} ta</div>
+    </div>
+    <div class="card glass-panel">
+      <div style="color:var(--muted); font-size:0.84rem;">O‘rtacha vaqt</div>
+      <div style="font-size:1.7rem; font-weight:700; margin-top:4px;">~{{ avg_prep }} daq</div>
+    </div>
+  </div>
+
+  {% if kitchen_items %}
+    <div class="grid" style="margin-bottom:24px;">
+      {% for item in kitchen_items %}
+        <div
+          class="card glass-panel kds-card"
+          data-status="{{ item.kitchen_status }}"
+          style="display:flex; flex-direction:column; gap:12px;"
+        >
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge">Stol №{{ item.order.table.number }} · {{ item.order.table.zone.name }}</span>
+            <span class="badge ok">{{ item.get_kitchen_status_display }}</span>
+          </div>
+
+          <div style="font-size:1.15rem; font-weight:700;">
+            {{ item.menu_item.name }} <span style="color:var(--accent-2);">× {{ item.quantity }}</span>
+          </div>
+
+          <div style="font-size:0.82rem; color:var(--muted);">
+            {{ item.order.number }} · {{ item.created_at|date:"H:i" }} · ~{{ item.menu_item.prep_minutes }} daq
+          </div>
+
+          {% if item.special_instructions %}
+            <div style="padding:10px; border-radius:10px; background:rgba(245,158,11,0.14); color:#fde68a; font-size:0.86rem;">
+              <strong>Izoh:</strong> {{ item.special_instructions }}
+            </div>
+          {% endif %}
+
+          <div class="swipe-bar">
+            <span>← Orqaga</span>
+            <span>Surib o‘tkazing</span>
+            <span>Keyingi →</span>
+          </div>
+
+          <form method="post" class="status-form" style="display:flex; gap:8px; margin-top:auto;">
+            {% csrf_token %}
+            <input type="hidden" name="item_id" value="{{ item.pk }}" />
+            <button class="btn secondary" type="submit" name="kitchen_status" value="cooking" style="padding:7px 11px; font-size:0.82rem;">
+              Tayyorlanmoqda
+            </button>
+            <button class="btn" type="submit" name="kitchen_status" value="ready" style="padding:7px 11px; font-size:0.82rem;">
+              Tayyor
+            </button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card glass-panel" style="margin-bottom:24px;">
+      <p style="color:var(--muted); margin:0;">Hozircha oshxonada faol taomlar yo‘q.</p>
+    </div>
+  {% endif %}
+
+  <div class="card glass-panel">
+    <h3 style="margin-top:0;">Eng ko‘p pishirilgan taomlar (Analitika)</h3>
+    {% if top_dishes %}
+      <table>
+        <thead>
+          <tr>
+            <th>Taom nomi</th>
+            <th>Jami porsiya</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in top_dishes %}
+            <tr>
+              <td><strong>{{ d.name }}</strong></td>
+              <td style="color:var(--accent-2);">{{ d.qty }} ta</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="color:var(--muted); margin:0;">Hozircha statistika uchun buyurtmalar yo‘q.</p>
+    {% endif %}
+  </div>
+
+  <script>
+    (function () {
+      const stages = ["queued", "cooking", "ready"];
+      document.querySelectorAll(".kds-card").forEach((card) => {
+        let startX = 0;
+        let dx = 0;
+        let active = false;
+        const idx = stages.indexOf(card.dataset.status);
+
+        function sendStage(targetStage) {
+          const form = card.querySelector(".status-form");
+          if (!form || !targetStage) return;
+          let inp = form.querySelector('input[name="kitchen_status"]');
+          if (!inp) {
+            inp = document.createElement("input");
+            inp.type = "hidden";
+            inp.name = "kitchen_status";
+            form.appendChild(inp);
+          }
+          inp.value = targetStage;
+          form.submit();
+        }
+
+        card.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button, form, a")) return;
+          active = true;
+          startX = e.clientX;
+          dx = 0;
+          card.classList.add("moving");
+          card.setPointerCapture(e.pointerId);
+        });
+
+        card.addEventListener("pointermove", (e) => {
+          if (!active) return;
+          dx = e.clientX - startX;
+          card.style.transform = `translateX(${dx}px) rotate(${dx * 0.03}deg)`;
+        });
+
+        function endMove(e) {
+          if (!active) return;
+          active = false;
+          card.classList.remove("moving");
+          if (e && card.hasPointerCapture && card.hasPointerCapture(e.pointerId)) {
+            card.releasePointerCapture(e.pointerId);
+          }
+          if (dx > 70 && idx >= 0 && idx < stages.length - 1) {
+            sendStage(stages[idx + 1]);
+          } else if (dx < -70 && idx > 0) {
+            sendStage(stages[idx - 1]);
+          } else {
+            card.style.transform = "";
+          }
+          dx = 0;
+        }
+
+        card.addEventListener("pointerup", endMove);
+        card.addEventListener("pointercancel", endMove);
+      });
+    })();
+  </script>
+{% endblock %}

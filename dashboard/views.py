@@ -1,0 +1,127 @@
+from decimal import Decimal
+from django.db.models import Sum
+from django.shortcuts import render
+from django.utils import timezone
+from billing.models import CashShift, Payment
+from hall.models import DiningTable, Reservation
+from menu.models import MenuItem
+from orders.models import Order, OrderItem
+
+
+def home_dashboard(request):
+    today = timezone.localdate()
+
+    # Bitta tugma bilan hisoblash: tanlangan sana uchun (standart — bugun)
+    calc_date_str = request.GET.get("date", "").strip()
+    run_calc = request.GET.get("calc") == "1"
+    selected_date = today
+    if calc_date_str:
+        try:
+            selected_date = timezone.datetime.fromisoformat(calc_date_str).date()
+        except ValueError:
+            selected_date = today
+
+    # 1) Bugungi sof tushum
+    today_payments = Payment.objects.filter(created_at__date=today)
+    gross_paid = (
+        today_payments.filter(is_refund=False).aggregate(s=Sum("amount"))["s"]
+        or Decimal("0.00")
+    )
+    refunded = (
+        today_payments.filter(is_refund=True).aggregate(s=Sum("amount"))["s"]
+        or Decimal("0.00")
+    )
+    net_revenue = max(gross_paid - refunded, Decimal("0.00"))
+
+    # 2) To'lovsiz osilib qolgan buyurtmalar nazorati
+    unpaid_orders = Order.objects.exclude(
+        status__in=[Order.Status.CLOSED, Order.Status.CANCELLED]
+    ).exclude(payment_status=Order.PaymentStatus.PAID)
+
+    active_orders_count = Order.objects.exclude(
+        status__in=[Order.Status.CLOSED, Order.Status.CANCELLED]
+    ).count()
+
+    # 3) Zal va joylar (o'rindiqlar) hisobi
+    tables = list(DiningTable.objects.filter(is_active=True))
+    total_seats = sum(t.seats for t in tables)
+    free_tables_count = sum(1 for t in tables if t.status == DiningTable.Status.FREE)
+    occupied_tables_count = sum(1 for t in tables if t.status == DiningTable.Status.OCCUPIED)
+
+    # Tanlangan sana bo'yicha bronlar va buyurtmalar
+    day_reservations = Reservation.objects.filter(
+        reservation_start__date=selected_date
+    ).exclude(status=Reservation.Status.CANCELLED)
+
+    reserved_guests = (
+        day_reservations.aggregate(s=Sum("guests_count"))["s"] or 0
+    )
+    reserved_seats = sum(
+        r.table.seats for r in day_reservations.select_related("table")
+    )
+
+    occupied_seats_now = sum(
+        t.seats for t in tables if t.status == DiningTable.Status.OCCUPIED
+    )
+
+    # Kirgan odamlar (bron mehmonlari + hozir band stoldagi taxminiy mehmonlar)
+    people_entered = reserved_guests + occupied_seats_now
+
+    # Ortib qolgan joylar (umumiy o'rindiqdan band va bron qilinganini ayirib, 0 dan tushirmaymiz)
+    remaining_seats = max(total_seats - max(occupied_seats_now, reserved_seats), 0)
+
+    # Buyurtma tushgan ovqatlar (jami porsiya va taomlar kesimida)
+    day_order_items = (
+        OrderItem.objects.filter(order__created_at__date=selected_date)
+        .exclude(kitchen_status=OrderItem.KitchenStatus.CANCELLED)
+        .exclude(order__status=OrderItem.Status.CANCELLED)
+        .select_related("menu_item", "order")
+    )
+
+    total_food_portions = (
+        day_order_items.aggregate(s=Sum("quantity"))["s"] or 0
+    )
+    orders_count_day = (
+        Order.objects.filter(created_at__date=selected_date)
+        .exclude(status=Order.Status.CANCELLED)
+        .count()
+    )
+
+    food_breakdown_map = {}
+    for row in day_order_items:
+        name = row.menu_item.name
+        food_breakdown_map[name] = food_breakdown_map.get(name, 0) + row.quantity
+
+    food_breakdown = [
+        {"name": name, "qty": qty}
+        for name, qty in sorted(food_breakdown_map.items(), key=lambda x: x[1], reverse=True)
+    ]
+
+    chef_specials = MenuItem.objects.filter(
+        is_available=True, is_chef_special=True
+    )[:4]
+
+    open_shift = CashShift.objects.filter(status=CashShift.Status.OPEN).first()
+
+    context = {
+        "active_nav": "dashboard",
+        "selected_date": selected_date.isoformat(),
+        "run_calc": run_calc,
+        "net_revenue": net_revenue,
+        "refunded": refunded,
+        "active_orders_count": active_orders_count,
+        "unpaid_orders_count": unpaid_orders.count(),
+        "unpaid_orders": unpaid_orders[:6],
+        "free_tables_count": free_tables_count,
+        "occupied_tables_count": occupied_tables_count,
+        "total_tables_count": len(tables),
+        "total_seats": total_seats,
+        "people_entered": people_entered,
+        "remaining_seats": remaining_seats,
+        "total_food_portions": total_food_portions,
+        "orders_count_day": orders_count_day,
+        "food_breakdown": food_breakdown,
+        "chef_specials": chef_specials,
+        "open_shift": open_shift,
+    }
+    return render(request, "dashboard/home.html", context)

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Boshqaruv markazi — Restoran CRM{% endblock %}
+
+{% block content %}
+  <div class="hero">
+    <div>
+      <span class="badge">Tezkor Hisob-Kitob</span>
+      <h1 style="margin-top:8px;">Boshqaruv va bitta tugmali hisoblagich</h1>
+      <p>Nechta odam kirdi, nechta joy ortib qoldi va nechta ovqat buyurtma qilindi — barchasi bitta tugmada.</p>
+    </div>
+    <form method="get" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <input type="hidden" name="calc" value="1" />
+      <input
+        type="date"
+        name="date"
+        value="{{ selected_date }}"
+        style="padding:9px 12px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);"
+      />
+      <button class="btn" type="submit">Hisobni yangilash</button>
+    </form>
+  </div>
+
+  <!-- Bitta tugma natijasi: Odamlar, Joylar, Buyurtma ovqatlar -->
+  <div class="grid" style="margin-bottom:24px;">
+    <div class="card">
+      <div style="color:var(--muted); font-size:0.86rem;">Kirgan odamlar (bron + band)</div>
+      <div style="font-size:1.75rem; font-weight:700; margin:6px 0; color:var(--accent-2);">
+        {{ people_entered }} kishi
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted);">
+        Sana: {{ selected_date }}
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="color:var(--muted); font-size:0.86rem;">Ortib qolgan joylar (o‘rindiq)</div>
+      <div style="font-size:1.75rem; font-weight:700; margin:6px 0; color:var(--ok);">
+        {{ remaining_seats }} o‘rin
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted);">
+        Jami zal sig‘imi: {{ total_seats }} o‘rin ({{ free_tables_count }}/{{ total_tables_count }} stol bo‘sh)
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="color:var(--muted); font-size:0.86rem;">Buyurtma tushgan ovqatlar</div>
+      <div style="font-size:1.75rem; font-weight:700; margin:6px 0;">
+        {{ total_food_portions }} porsiya
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted);">
+        Jami buyurtmalar: {{ orders_count_day }} ta
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="color:var(--muted); font-size:0.86rem;">Bugungi sof tushum</div>
+      <div style="font-size:1.75rem; font-weight:700; margin:6px 0; color:var(--accent-2);">
+        {{ net_revenue|floatformat:0 }} so‘m
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted);">
+        {% if open_shift %}
+          Smena #{{ open_shift.pk }} ochiq
+        {% else %}
+          Kassa smenasi yopiq
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Qaysi ovqatdan nechta buyurtma tushgani + to'lov nazorati -->
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">Buyurtma qilingan ovqatlar tafsiloti</h3>
+        <span class="badge">{{ total_food_portions }} porsiya</span>
+      </div>
+      {% if food_breakdown %}
+        <table>
+          <thead>
+            <tr>
+              <th>Ovqat nomi</th>
+              <th>Buyurtma soni</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in food_breakdown %}
+              <tr>
+                <td><strong>{{ item.name }}</strong></td>
+                <td style="color:var(--accent-2);"><strong>{{ item.qty }} ta</strong></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p style="color:var(--muted); margin:0;">Tanlangan sana uchun hali ovqat buyurtmalari tushmagan.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">To‘lov nazorati (qolib ketmasligi uchun)</h3>
+        <span class="badge warn">{{ unpaid_orders_count }} ta</span>
+      </div>
+      {% if unpaid_orders %}
+        <table>
+          <thead>
+            <tr>
+              <th>Buyurtma</th>
+              <th>Stol</th>
+              <th>Qoldiq</th>
+              <th>Holat</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in unpaid_orders %}
+              <tr>
+                <td><strong>{{ order.number }}</strong></td>
+                <td>№{{ order.table.number }}</td>
+                <td>{{ order.balance_due|floatformat:0 }} so‘m</td>
+                <td><span class="badge warn">{{ order.get_payment_status_display }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p style="color:var(--muted); margin:0;">To‘lovsiz osilib qolgan buyurtmalar yo‘q — hammasi nazoratda.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
