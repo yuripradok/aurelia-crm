@@ -11,8 +11,14 @@
         var savedTheme = localStorage.getItem("aurelia_theme");
         var theme = savedTheme === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", theme);
+        var savedLang = localStorage.getItem("aurelia_lang");
+        var lang = (savedLang === "en" || savedLang === "ru") ? savedLang : "uz";
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("data-lang", lang);
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.setAttribute("lang", "uz");
+        document.documentElement.setAttribute("data-lang", "uz");
       }
     })();
   </script>
@@ -91,17 +97,17 @@
       background: var(--panel-bg);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 14px 12px;
+      padding: 14px 12px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
     }
     .rail-top-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       min-height: 0;
       flex: 1 1 auto;
     }
@@ -112,19 +118,19 @@
       padding: 2px 4px;
     }
     .rail-logo-svg {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 11px;
       flex-shrink: 0;
     }
     .rail-title {
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       line-height: 1.15;
     }
     .rail-sub {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -132,31 +138,53 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 9px;
-      border-radius: 11px;
+      padding: 5px 8px;
+      border-radius: 10px;
       background: rgba(242, 184, 75, 0.14);
       border: 1px solid rgba(242, 184, 75, 0.28);
       color: var(--accent-2);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .lang-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .lang-btn {
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .lang-btn.active {
+      background: rgba(242, 184, 75, 0.2);
+      border-color: rgba(242, 184, 75, 0.55);
+      color: var(--accent-2);
+    }
+
     .rail-nav {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       overflow-y: auto;
       padding-right: 2px;
     }
     .rail-link {
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 8px 11px;
-      border-radius: 11px;
-      font-size: 0.84rem;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
       font-weight: 500;
       color: var(--muted);
       background: transparent;
@@ -173,8 +201,8 @@
       flex-shrink: 0;
     }
     .rail-link svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
       opacity: 0.9;
     }
@@ -191,22 +219,28 @@
     .rail-link.active svg {
       opacity: 1;
     }
+
+    .rail-bottom-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
     .rail-footer-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
     }
     .rail-chip, .rail-exit {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 7px 8px;
+      padding: 6px 8px;
       border-radius: 10px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid var(--border);
@@ -215,8 +249,8 @@
       white-space: nowrap;
     }
     .rail-chip svg, .rail-exit svg {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       flex-shrink: 0;
     }
     .rail-exit {
@@ -226,11 +260,46 @@
       border: 0;
     }
 
+    /* Chap panelning eng pastida Yaratuvchi (Aurelia, Instagram, Telegram) */
+    .rail-creator-box {
+      padding: 7px 8px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rail-creator-head {
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+    .rail-creator-head strong {
+      color: var(--text);
+    }
+    .rail-creator-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .rail-creator-pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.66rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
     /* Telefon uchun maxsus elementlar (noutbukda yashirin) */
     .mobile-top-bar,
     .mobile-bottom-menu-btn,
     .mobile-half-backdrop,
-    .mobile-crm-showcase {
+    .mobile-only-aurelia-center {
       display: none;
     }
 
@@ -342,36 +411,6 @@
     .msg.error { border-left-color: var(--danger); }
     .msg.success { border-left-color: var(--ok); }
 
-    .creator-footer {
-      max-width: 1240px;
-      margin: 16px auto 0;
-      padding: 12px 16px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .creator-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .creator-link {
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.76rem;
-    }
-
     /* Mushakbozlik ekrani */
     .fireworks-overlay {
       position: fixed;
@@ -430,7 +469,7 @@
     }
 
     /* =========================================================
-       TELEFON UCHUN MAXSUS: SHAFFOF + MAFIA + O'NG PASTDA 3 CHIZIQ
+       TELEFON UCHUN MAXSUS: SHAFFOF + MAFIA + BO'M-BO'SH "AURELIA"
        ========================================================= */
     @media (max-width: 820px) {
       #bookPageMain nav,
@@ -442,18 +481,44 @@
         display: none !important;
       }
 
+      /* Kirgandan keyin asosiy oyna bo'm-bo'sh bo'lib, markazda faqat AURELIA so'zi turadi */
+      body.mobile-logged-in #bookPageMain > *:not(.messages) {
+        display: none !important;
+      }
+      body.mobile-logged-in .mobile-only-aurelia-center {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 140px);
+        width: 100%;
+      }
+      .mobile-center-aurelia-word {
+        margin: 0;
+        font-size: 2.35rem;
+        font-weight: 900;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #f3c65f;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      }
+      html[data-theme="light"] .mobile-center-aurelia-word {
+        color: #8c5206;
+        text-shadow: none;
+      }
+
+      /* Eng yuqorida gorizontal qatorda: Ovoz, Rejim, Til, Chiqish */
       .mobile-top-bar {
         position: fixed;
         top: 10px;
-        left: 12px;
-        right: 12px;
+        left: 10px;
+        right: 10px;
         z-index: 45;
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        padding: 7px 10px;
+        gap: 6px;
+        padding: 6px 8px;
         border-radius: 16px;
         background: rgba(15, 11, 10, 0.62);
         backdrop-filter: blur(14px);
@@ -466,14 +531,12 @@
         border-color: rgba(185, 119, 14, 0.38);
       }
       .mobile-top-title {
-        font-size: 0.76rem;
+        font-size: 0.72rem;
         font-weight: 800;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #f3c65f;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
       html[data-theme="light"] .mobile-top-title {
         color: #8c5206;
@@ -482,18 +545,18 @@
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         flex-shrink: 0;
       }
       .top-ctrl-btn {
-        height: 32px;
-        padding: 0 9px;
-        border-radius: 10px;
+        height: 30px;
+        padding: 0 7px;
+        border-radius: 9px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        font-size: 0.72rem;
+        gap: 3px;
+        font-size: 0.68rem;
         font-weight: 700;
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid rgba(212, 175, 55, 0.3);
@@ -506,8 +569,8 @@
         color: #7c4905;
       }
       .top-ctrl-btn svg {
-        width: 14px;
-        height: 14px;
+        width: 13px;
+        height: 13px;
         flex-shrink: 0;
       }
       .top-ctrl-btn.is-exit {
@@ -516,6 +579,7 @@
         color: #fff;
       }
 
+      /* Pastki O'NG burchakda 3 chiziqchali tugma (faqat kirgandan keyin) */
       .mobile-bottom-menu-btn.is-visible-logged-in {
         position: fixed;
         right: 14px;
@@ -558,6 +622,7 @@
         pointer-events: auto;
       }
 
+      /* 3 chiziqcha bosilganda ekranning yarmiga teng (50vw) chap oyna */
       .side-rail {
         top: 0;
         left: 0;
@@ -567,8 +632,8 @@
         max-width: 260px;
         z-index: 60;
         border-radius: 0 22px 22px 0;
-        padding: 16px 10px 76px;
-        background: linear-gradient(170deg, rgba(18, 14, 13, 0.86), rgba(10, 8, 8, 0.92));
+        padding: 14px 9px 14px;
+        background: linear-gradient(170deg, rgba(18, 14, 13, 0.88), rgba(10, 8, 8, 0.94));
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
         border: 1px solid rgba(212, 175, 55, 0.38);
@@ -578,7 +643,7 @@
         transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       }
       html[data-theme="light"] .side-rail {
-        background: linear-gradient(170deg, rgba(252, 248, 242, 0.90), rgba(242, 234, 223, 0.95));
+        background: linear-gradient(170deg, rgba(252, 248, 242, 0.92), rgba(242, 234, 223, 0.96));
         border-color: rgba(185, 119, 14, 0.4);
       }
       .side-rail.is-open-mobile {
@@ -588,37 +653,37 @@
         display: none;
       }
       .rail-brand {
-        padding-bottom: 8px;
+        padding-bottom: 6px;
         border-bottom: 1px solid rgba(212, 175, 55, 0.22);
       }
       .rail-title {
         color: #f3c65f;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
       }
       html[data-theme="light"] .rail-title {
         color: #8c5206;
       }
       .role-pill {
-        font-size: 0.7rem;
-        padding: 5px 8px;
+        font-size: 0.68rem;
+        padding: 4px 7px;
       }
 
       .rail-nav {
         display: flex;
         flex-direction: column;
-        gap: 7px;
-        padding-top: 4px;
+        gap: 6px;
+        padding-top: 3px;
       }
       .rail-link {
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 8px;
-        padding: 9px 9px;
-        border-radius: 12px;
+        gap: 7px;
+        padding: 8px 8px;
+        border-radius: 11px;
         background: rgba(255, 255, 255, 0.04);
         border: 1px solid rgba(212, 175, 55, 0.18);
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 600;
         color: var(--text);
       }
@@ -626,8 +691,8 @@
         background: rgba(28, 22, 19, 0.04);
       }
       .rail-link-icon {
-        width: 26px;
-        height: 26px;
+        width: 24px;
+        height: 24px;
         border-radius: 8px;
         background: rgba(212, 175, 55, 0.15);
         border: 1px solid rgba(212, 175, 55, 0.32);
@@ -645,65 +710,9 @@
         color: #7c4905;
       }
 
-      .mobile-crm-showcase {
-        display: block;
-        margin-bottom: 14px;
-        padding: 16px 14px 14px;
-        border-radius: 20px;
-        background: linear-gradient(155deg, rgba(22, 17, 15, 0.78), rgba(11, 8, 8, 0.88));
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border: 1px solid rgba(212, 175, 55, 0.38);
-        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 0 28px rgba(212, 175, 55, 0.09);
-        text-align: center;
-      }
-      html[data-theme="light"] .mobile-crm-showcase {
-        background: linear-gradient(155deg, rgba(255, 252, 247, 0.86), rgba(243, 234, 221, 0.94));
-        border-color: rgba(185, 119, 14, 0.38);
-      }
-      .crm-brand-crest {
-        display: inline-block;
-        font-size: 0.66rem;
-        font-weight: 800;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-        color: var(--muted);
-        margin-bottom: 4px;
-      }
-      .crm-hero-title {
-        margin: 0;
-        font-size: 1.75rem;
-        font-weight: 900;
-        letter-spacing: 0.08em;
-        line-height: 1.08;
-        color: #f3c65f;
-      }
-      html[data-theme="light"] .crm-hero-title {
-        color: #8c5206;
-      }
-      .crm-hero-sub {
-        margin: 4px 0 10px;
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #f3c65f;
-        opacity: 0.9;
-      }
-      html[data-theme="light"] .crm-hero-sub {
-        color: #7c4905;
-      }
-      .crm-art-svg {
-        width: 100%;
-        max-width: 320px;
-        height: 92px;
-        display: block;
-        margin: 0 auto;
-      }
-
       .workspace-shell {
         margin-left: 0;
-        padding: 58px 12px 76px;
+        padding: 56px 12px 76px;
       }
       .grid {
         grid-template-columns: 1fr;
@@ -717,7 +726,7 @@
   </style>
   {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="{% if current_role_key %}mobile-logged-in{% endif %}">
   <div class="nav-progress" id="navProgressBar" aria-hidden="true"></div>
 
   {% if welcome_banner %}
@@ -732,9 +741,9 @@
     </div>
   {% endif %}
 
-  <!-- TELEFON: ENG YUQORIDA GORIZONTAL QATORDA OVOZ, REJIM, CHIQISH -->
+  <!-- TELEFON: ENG YUQORIDA GORIZONTAL QATORDA OVOZ, REJIM, TIL, CHIQISH -->
   <header class="mobile-top-bar" aria-label="Yuqori boshqaruv">
-    <span class="mobile-top-title">AURELIA CRM</span>
+    <span class="mobile-top-title">AURELIA</span>
     <div class="mobile-top-row">
       <button type="button" class="top-ctrl-btn" id="mobileSoundBtn" title="Ovoz">
         <svg id="mobileSoundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -749,14 +758,17 @@
         </svg>
         <span id="mobileThemeText">Rejim</span>
       </button>
+      <button type="button" class="top-ctrl-btn" id="mobileLangCycleBtn" title="Til">
+        <span id="mobileLangBadge">UZ</span>
+      </button>
       {% if current_role_key %}
-        <a href="/role-logout/" class="top-ctrl-btn is-exit" title="Chiqish">
+        <a href="/role-logout/" class="top-ctrl-btn is-exit" id="mobileExitLink" title="Chiqish">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
             <polyline points="16 17 21 12 16 7"/>
             <line x1="21" y1="12" x2="9" y2="12"/>
           </svg>
-          <span>Chiqish</span>
+          <span id="mobileExitText">Chiqish</span>
         </a>
       {% endif %}
     </div>
@@ -792,7 +804,7 @@
         </svg>
         <div>
           <span class="rail-title">Aurelia</span>
-          <span class="rail-sub">Restoran tizimi</span>
+          <span class="rail-sub" id="railSubLabel">Restoran tizimi</span>
         </div>
       </a>
 
@@ -805,13 +817,20 @@
         </div>
       {% endif %}
 
+      <!-- 3 TIL ALMASHTIRGICH (UZ / EN / RU) -->
+      <div class="lang-switcher" role="group" aria-label="Tilni tanlash">
+        <button type="button" class="lang-btn" data-lang-code="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang-code="en">EN</button>
+        <button type="button" class="lang-btn" data-lang-code="ru">RU</button>
+      </div>
+
       <nav class="rail-nav">
         {% if "dashboard" in allowed_nav %}
           <a href="/" class="rail-link {% if active_nav == 'dashboard' %}active{% endif %}">
             <span class="rail-link-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
             </span>
-            <span class="nav-label-text">Asosiy</span>
+            <span class="nav-label-text" data-i18n="nav_dashboard">Asosiy</span>
           </a>
         {% endif %}
 
@@ -820,7 +839,7 @@
             <span class="rail-link-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><line x1="12" y1="8" x2="12" y2="11"/></svg>
             </span>
-            <span class="nav-label-text">Ofitsiant</span>
+            <span class="nav-label-text" data-i18n="nav_waiter">Ofitsiant</span>
           </a>
         {% endif %}
 
@@ -829,7 +848,7 @@
             <span class="rail-link-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             </span>
-            <span class="nav-label-text">Kassa</span>
+            <span class="nav-label-text" data-i18n="nav_billing">Kassa</span>
           </a>
         {% endif %}
 
@@ -838,7 +857,7 @@
             <span class="rail-link-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.8 2.6 4.5 4.2 4.5 7.5a4.5 4.5 0 0 1-9 0C7.5 6.2 10.2 4.6 12 2z"/><path d="M5 19h14"/></svg>
             </span>
-            <span class="nav-label-text">Oshxona</span>
+            <span class="nav-label-text" data-i18n="nav_kitchen">Oshxona</span>
           </a>
         {% endif %}
 
@@ -847,7 +866,7 @@
             <span class="rail-link-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16"/><path d="M6 10v9"/><path d="M18 10v9"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
             </span>
-            <span class="nav-label-text">Zal &amp; Bron</span>
+            <span class="nav-label-text" data-i18n="nav_hall">Zal &amp; Bron</span>
           </a>
         {% endif %}
 
@@ -856,7 +875,7 @@
             <span class="rail-link-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 0-3 3V4z"/><line x1="9" y1="9" x2="14" y2="9"/><line x1="9" y1="13" x2="14" y2="13"/></svg>
             </span>
-            <span class="nav-label-text">Menyu</span>
+            <span class="nav-label-text" data-i18n="nav_menu">Menyu</span>
           </a>
         {% endif %}
 
@@ -865,7 +884,7 @@
             <span class="rail-link-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="9" r="3"/></svg>
             </span>
-            <span class="nav-label-text">Jamoa</span>
+            <span class="nav-label-text" data-i18n="nav_team">Jamoa</span>
           </a>
         {% endif %}
 
@@ -874,66 +893,52 @@
             <span class="rail-link-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </span>
-            <span class="nav-label-text">Admin</span>
+            <span class="nav-label-text" data-i18n="nav_admin">Admin</span>
           </a>
         {% endif %}
       </nav>
     </div>
 
-    <div class="rail-footer-actions">
-      <button type="button" class="rail-chip" id="themeToggleBtn" title="Tungi / Kunduzgi">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
-        <span class="nav-label-text" id="themeToggleLabel">Kunduzgi</span>
-      </button>
-      <button type="button" class="rail-chip" id="soundToggleBtn" title="Ovoz">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        <span class="nav-label-text" id="soundToggleLabel">Ovoz: Yoqik</span>
-      </button>
-      {% if current_role_key %}
-        <a href="/role-logout/" class="rail-exit" title="Chiqish">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          <span class="nav-label-text">Chiqish</span>
-        </a>
-      {% endif %}
+    <div class="rail-bottom-stack">
+      <div class="rail-footer-actions">
+        <button type="button" class="rail-chip" id="themeToggleBtn" title="Tungi / Kunduzgi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+          <span class="nav-label-text" id="themeToggleLabel">Kunduzgi</span>
+        </button>
+        <button type="button" class="rail-chip" id="soundToggleBtn" title="Ovoz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span class="nav-label-text" id="soundToggleLabel">Ovoz: Yoqik</span>
+        </button>
+        {% if current_role_key %}
+          <a href="/role-logout/" class="rail-exit" title="Chiqish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="nav-label-text" data-i18n="exit_label">Chiqish</span>
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- CHAP PANELNING ENG PASTIDA: YARATUVCHI — AURELIA (INSTAGRAM & TELEGRAM) -->
+      <div class="rail-creator-box">
+        <div class="rail-creator-head">
+          <span data-i18n="creator_label">Yaratuvchi</span>: <strong>Aurelia</strong>
+        </div>
+        <div class="rail-creator-links">
+          <a class="rail-creator-pill" href="https://instagram.com/your_instagram" target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
+          <a class="rail-creator-pill" href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer">
+            Telegram
+          </a>
+        </div>
+      </div>
     </div>
   </aside>
 
   <div class="workspace-shell">
-    <!-- TELEFON: KATTALASHTIRILGAN CRM NOMI VA CRMGA XOS NAFIS KOMPOZITSIYA -->
-    <section class="mobile-crm-showcase" aria-label="Aurelia CRM">
-      <span class="crm-brand-crest">Private Hospitality Suite</span>
-      <h1 class="crm-hero-title">AURELIA CRM</h1>
-      <div class="crm-hero-sub">Hall · Orders · Kitchen · Billing</div>
-      <svg class="crm-art-svg" viewBox="0 0 320 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="crmGoldLine" x1="0" y1="0" x2="320" y2="92" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f2b84b" stop-opacity="0.9"/>
-            <stop offset="50%" stop-color="#e06d2b" stop-opacity="0.6"/>
-            <stop offset="100%" stop-color="#f2b84b" stop-opacity="0.9"/>
-          </linearGradient>
-          <radialGradient id="crmCenterGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#f2b84b" stop-opacity="0.32"/>
-            <stop offset="100%" stop-color="#e06d2b" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect x="4" y="4" width="312" height="84" rx="14" stroke="url(#crmGoldLine)" stroke-width="1.2" stroke-dasharray="5 4"/>
-        <ellipse cx="160" cy="46" rx="88" ry="34" fill="url(#crmCenterGlow)"/>
-
-        <rect x="24" y="24" width="54" height="44" rx="8" stroke="#f2b84b" stroke-width="1.2" fill="rgba(242,184,75,0.06)"/>
-        <circle cx="51" cy="46" r="10" stroke="#f2b84b" stroke-width="1.2"/>
-        <circle cx="51" cy="46" r="3" fill="#f2b84b"/>
-
-        <polygon points="160,10 186,46 160,82 134,46" stroke="#f2b84b" stroke-width="1.5" fill="rgba(242,184,75,0.1)"/>
-        <path d="M160 33L163.5 42.5L173 46L163.5 49.5L160 59L156.5 49.5L147 46L156.5 42.5L160 33Z" fill="#f2b84b"/>
-
-        <rect x="242" y="24" width="54" height="44" rx="8" stroke="#f2b84b" stroke-width="1.2" fill="rgba(242,184,75,0.06)"/>
-        <polyline points="252,54 263,43 271,49 286,34" stroke="#f2b84b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="286" cy="34" r="2.5" fill="#f2b84b"/>
-
-        <line x1="84" y1="46" x2="128" y2="46" stroke="url(#crmGoldLine)" stroke-width="1"/>
-        <line x1="192" y1="46" x2="236" y2="46" stroke="url(#crmGoldLine)" stroke-width="1"/>
-      </svg>
-    </section>
+    <!-- TELEFONDA KIRGACH BO'M-BO'SH OYNADA MARKAZDA FAQAT AURELIA SO'ZI -->
+    <div class="mobile-only-aurelia-center" aria-hidden="true">
+      <h1 class="mobile-center-aurelia-word">AURELIA</h1>
+    </div>
 
     <main class="container" id="bookPageMain">
       {% if messages %}
@@ -945,20 +950,6 @@
       {% endif %}
       {% block content %}{% endblock %}
     </main>
-
-    <footer class="creator-footer">
-      <div>
-        <strong>Yaratuvchi:</strong> Aurelia Studio
-      </div>
-      <div class="creator-links">
-        <a class="creator-link" href="https://instagram.com/your_instagram" target="_blank" rel="noopener noreferrer">
-          @your_instagram
-        </a>
-        <a class="creator-link" href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer">
-          @your_telegram
-        </a>
-      </div>
-    </footer>
   </div>
 
   <script>
@@ -975,11 +966,112 @@
       const mobileThemeIcon = document.getElementById("mobileThemeIcon");
       const mobileThemeText = document.getElementById("mobileThemeText");
       const mobileSoundText = document.getElementById("mobileSoundText");
+      const mobileLangCycleBtn = document.getElementById("mobileLangCycleBtn");
+      const mobileLangBadge = document.getElementById("mobileLangBadge");
+      const mobileExitText = document.getElementById("mobileExitText");
+      const railSubLabel = document.getElementById("railSubLabel");
       const progressBar = document.getElementById("navProgressBar");
 
       const mobileOpenBtn = document.getElementById("mobileMenuOpenBtn");
       const sideRail = document.getElementById("sideRailPanel");
       const halfBackdrop = document.getElementById("mobileHalfBackdrop");
+
+      const I18N = {
+        uz: {
+          sub: "Restoran tizimi",
+          nav_dashboard: "Asosiy",
+          nav_waiter: "Ofitsiant",
+          nav_billing: "Kassa",
+          nav_kitchen: "Oshxona",
+          nav_hall: "Zal & Bron",
+          nav_menu: "Menyu",
+          nav_team: "Jamoa",
+          nav_admin: "Admin",
+          theme_to_light: "Kunduzgi",
+          theme_to_dark: "Tungi",
+          sound_on: "Ovoz: Yoqik",
+          sound_off: "Ovoz: O‘chiq",
+          m_sound_on: "Ovoz",
+          m_sound_off: "Jim",
+          m_theme_light: "Kunduz",
+          m_theme_dark: "Tungi",
+          exit_label: "Chiqish",
+          creator_label: "Yaratuvchi"
+        },
+        en: {
+          sub: "Restaurant suite",
+          nav_dashboard: "Dashboard",
+          nav_waiter: "Waiter",
+          nav_billing: "Billing",
+          nav_kitchen: "Kitchen",
+          nav_hall: "Hall & Booking",
+          nav_menu: "Menu",
+          nav_team: "Team",
+          nav_admin: "Admin",
+          theme_to_light: "Light",
+          theme_to_dark: "Dark",
+          sound_on: "Sound: On",
+          sound_off: "Sound: Off",
+          m_sound_on: "Sound",
+          m_sound_off: "Mute",
+          m_theme_light: "Light",
+          m_theme_dark: "Dark",
+          exit_label: "Logout",
+          creator_label: "Creator"
+        },
+        ru: {
+          sub: "Система ресторана",
+          nav_dashboard: "Главная",
+          nav_waiter: "Официант",
+          nav_billing: "Касса",
+          nav_kitchen: "Кухня",
+          nav_hall: "Зал и бронь",
+          nav_menu: "Меню",
+          nav_team: "Команда",
+          nav_admin: "Админ",
+          theme_to_light: "День",
+          theme_to_dark: "Ночь",
+          sound_on: "Звук: Вкл",
+          sound_off: "Звук: Выкл",
+          m_sound_on: "Звук",
+          m_sound_off: "Тихо",
+          m_theme_light: "День",
+          m_theme_dark: "Ночь",
+          exit_label: "Выход",
+          creator_label: "Создатель"
+        }
+      };
+
+      let currentLang = (htmlEl.getAttribute("data-lang") || "uz");
+      if (!I18N[currentLang]) currentLang = "uz";
+      let soundEnabled = localStorage.getItem("aurelia_sound") !== "off";
+      let audioCtx = null;
+
+      function applyLanguage(lang) {
+        currentLang = I18N[lang] ? lang : "uz";
+        htmlEl.setAttribute("lang", currentLang);
+        htmlEl.setAttribute("data-lang", currentLang);
+        try {
+          localStorage.setItem("aurelia_lang", currentLang);
+        } catch (e) {}
+
+        const dict = I18N[currentLang];
+        if (railSubLabel) railSubLabel.textContent = dict.sub;
+        if (mobileLangBadge) mobileLangBadge.textContent = currentLang.toUpperCase();
+        if (mobileExitText) mobileExitText.textContent = dict.exit_label;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang-code") === currentLang);
+        });
+
+        applyTheme(htmlEl.getAttribute("data-theme") || "dark");
+        applySoundState();
+      }
 
       function setHalfDrawer(open) {
         if (!sideRail || !halfBackdrop) return;
@@ -1010,9 +1102,6 @@
           });
         });
       }
-
-      let soundEnabled = localStorage.getItem("aurelia_sound") !== "off";
-      let audioCtx = null;
 
       function ensureAudioContext() {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1095,15 +1184,16 @@
 
       function applyTheme(mode) {
         const next = mode === "light" ? "light" : "dark";
+        const dict = I18N[currentLang] || I18N.uz;
         htmlEl.setAttribute("data-theme", next);
         try {
           localStorage.setItem("aurelia_theme", next);
         } catch (e) {}
         if (themeLabel) {
-          themeLabel.textContent = next === "dark" ? "Kunduzgi" : "Tungi";
+          themeLabel.textContent = next === "dark" ? dict.theme_to_light : dict.theme_to_dark;
         }
         if (mobileThemeText) {
-          mobileThemeText.textContent = next === "dark" ? "Kunduzgi" : "Tungi";
+          mobileThemeText.textContent = next === "dark" ? dict.m_theme_light : dict.m_theme_dark;
         }
         if (mobileThemeIcon) {
           mobileThemeIcon.innerHTML = next === "dark"
@@ -1113,14 +1203,15 @@
       }
 
       function applySoundState() {
+        const dict = I18N[currentLang] || I18N.uz;
         try {
           localStorage.setItem("aurelia_sound", soundEnabled ? "on" : "off");
         } catch (e) {}
         if (soundLabel) {
-          soundLabel.textContent = soundEnabled ? "Ovoz: Yoqik" : "Ovoz: O‘chiq";
+          soundLabel.textContent = soundEnabled ? dict.sound_on : dict.sound_off;
         }
         if (mobileSoundText) {
-          mobileSoundText.textContent = soundEnabled ? "Ovoz" : "Jim";
+          mobileSoundText.textContent = soundEnabled ? dict.m_sound_on : dict.m_sound_off;
         }
         if (mobileSoundIcon) {
           mobileSoundIcon.innerHTML = soundEnabled
@@ -1129,8 +1220,23 @@
         }
       }
 
-      applyTheme(htmlEl.getAttribute("data-theme") || "dark");
-      applySoundState();
+      applyLanguage(currentLang);
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.getAttribute("data-lang-code"));
+          playTapSound();
+        });
+      });
+
+      if (mobileLangCycleBtn) {
+        mobileLangCycleBtn.addEventListener("click", () => {
+          const order = ["uz", "en", "ru"];
+          const nextLang = order[(order.indexOf(currentLang) + 1) % order.length];
+          applyLanguage(nextLang);
+          playTapSound();
+        });
+      }
 
       window.addEventListener("pointerdown", () => {
         if (!soundEnabled) return;
