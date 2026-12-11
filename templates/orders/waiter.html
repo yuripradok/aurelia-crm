@@ -3,6 +3,142 @@
 {% block title %}Ofitsiant bo‘limi — Restoran CRM{% endblock %}
 
 {% block content %}
+  <style>
+    .order-open-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .field-control:focus {
+      outline: none;
+      border-color: rgba(242, 184, 75, 0.55);
+    }
+
+    /* Variantli stol tanlash paneli */
+    .waiter-table-panel {
+      margin-top: 4px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(20, 16, 14, 0.45);
+      border: 1px solid var(--border);
+    }
+    .waiter-table-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .waiter-zone-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .zone-filter-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+    .zone-filter-btn:hover, .zone-filter-btn.active {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .waiter-table-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 9px;
+    }
+    .waiter-table-card {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .waiter-table-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 75, 0.5);
+    }
+    .waiter-table-card.selected {
+      background: rgba(224, 109, 43, 0.18);
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 2px rgba(242, 184, 75, 0.25);
+    }
+    .waiter-table-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .waiter-table-num {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .waiter-seats-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: rgba(242, 184, 75, 0.12);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .waiter-zone-text {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+    .waiter-status-text {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .waiter-selected-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px dashed rgba(242, 184, 75, 0.4);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+
   <div class="hero">
     <div>
       <span class="badge">Ofitsiant</span>
@@ -13,25 +149,72 @@
 
   <div class="card" style="margin-bottom:24px;">
     <h3 style="margin-top:0;">Yangi buyurtma ochish</h3>
-    <form method="post" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
+    <form method="post" id="createOrderForm" style="display:grid; gap:14px;">
       {% csrf_token %}
       <input type="hidden" name="action" value="create_order" />
 
-      <div style="min-width:220px; flex:1;">
-        <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:4px;">Stol tanlang</label>
-        <select name="table" required style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
-          {% for t in tables %}
-            <option value="{{ t.pk }}">Stol №{{ t.number }} ({{ t.zone.name }} — {{ t.get_status_display }})</option>
-          {% endfor %}
-        </select>
+      <div>
+        <label class="field-label">Stol tanlang (variantni bosib belgilang)</label>
+        <input type="hidden" name="table" id="selectedWaiterTableInput" value="{% if tables %}{{ tables.0.pk }}{% endif %}" required />
+
+        {% if tables %}
+          <div class="waiter-table-panel">
+            <div class="waiter-table-top">
+              <span>Jami <strong>{{ tables|length }}</strong> ta stol — o‘zingizga yoqqanini belgilang</span>
+              <div class="waiter-zone-filters" id="waiterZoneFilters">
+                <button type="button" class="zone-filter-btn active" data-zone="__all__">Barcha hududlar</button>
+              </div>
+            </div>
+
+            <div class="waiter-table-grid" id="waiterTableGrid">
+              {% for t in tables %}
+                <button
+                  type="button"
+                  class="waiter-table-card"
+                  data-pk="{{ t.pk }}"
+                  data-number="{{ t.number }}"
+                  data-zone="{{ t.zone.name }}"
+                  data-seats="{{ t.seats }}"
+                  data-status-label="{{ t.get_status_display }}"
+                >
+                  <div class="waiter-table-card-head">
+                    <span class="waiter-table-num">Stol №{{ t.number }}</span>
+                    <span class="waiter-seats-pill">{{ t.seats }} kishi</span>
+                  </div>
+                  <div class="waiter-zone-text">{{ t.zone.name }}</div>
+                  {% if t.status == "free" %}
+                    <div class="waiter-status-text" style="color:var(--ok);">{{ t.get_status_display }}</div>
+                  {% elif t.status == "occupied" %}
+                    <div class="waiter-status-text" style="color:var(--danger);">{{ t.get_status_display }}</div>
+                  {% else %}
+                    <div class="waiter-status-text" style="color:var(--warn);">{{ t.get_status_display }}</div>
+                  {% endif %}
+                </button>
+              {% endfor %}
+            </div>
+
+            <div class="waiter-selected-bar">
+              <span>Belgilangan stol: <strong id="waiterSelectedSummary" style="color:var(--accent-2);">Hali tanlanmagan</strong></span>
+              <span id="waiterSelectedMeta" style="font-size:0.78rem; color:var(--muted);"></span>
+            </div>
+          </div>
+        {% else %}
+          <p style="color:var(--muted); margin:4px 0 0; font-size:0.88rem;">
+            Hali stollar yaratilmagan. Admin paneldan zona va stol qo‘shing.
+          </p>
+        {% endif %}
       </div>
 
-      <div style="min-width:240px; flex:2;">
-        <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:4px;">Umumiy izoh</label>
-        <input type="text" name="guest_note" placeholder="Masalan: Oilaviy kechki ovqat" style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
-      </div>
+      <div class="order-open-grid">
+        <div style="grid-column: span 2; min-width:240px;">
+          <label class="field-label">Umumiy izoh</label>
+          <input type="text" name="guest_note" placeholder="Masalan: Oilaviy kechki ovqat" class="field-control" />
+        </div>
 
-      <button class="btn" type="submit">+ Buyurtma ochish</button>
+        <div>
+          <button class="btn" type="submit" style="width:100%;">+ Buyurtma ochish</button>
+        </div>
+      </div>
     </form>
   </div>
 
@@ -97,15 +280,15 @@
             <input type="hidden" name="action" value="add_item" />
             <input type="hidden" name="order_id" value="{{ order.pk }}" />
             <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
-              <select name="menu_item" required style="padding:9px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
+              <select name="menu_item" required class="field-control" style="padding:9px;">
                 {% for m in menu_items %}
                   <option value="{{ m.pk }}">{{ m.name }} ({{ m.price|floatformat:0 }})</option>
                 {% endfor %}
               </select>
-              <input type="number" name="quantity" min="1" value="1" required style="padding:9px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+              <input type="number" name="quantity" min="1" value="1" required class="field-control" style="padding:9px;" />
             </div>
             <div style="display:grid; grid-template-columns:2fr 1fr; gap:8px;">
-              <input type="text" name="special_instructions" placeholder="Oshpazga izoh (ixtiyoriy)" style="padding:9px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);" />
+              <input type="text" name="special_instructions" placeholder="Oshpazga izoh (ixtiyoriy)" class="field-control" style="padding:9px;" />
               <button class="btn" type="submit">+ Qo‘shish</button>
             </div>
           </form>
@@ -122,4 +305,69 @@
       <p style="color:var(--muted); margin:0;">Hozircha ochiq buyurtmalar yo‘q. Yuqoridagi forma orqali stolga buyurtma oching.</p>
     </div>
   {% endif %}
+
+  <script>
+    (function () {
+      const tableInput = document.getElementById("selectedWaiterTableInput");
+      const summaryEl = document.getElementById("waiterSelectedSummary");
+      const metaEl = document.getElementById("waiterSelectedMeta");
+      const zoneFiltersEl = document.getElementById("waiterZoneFilters");
+      const tableCards = Array.from(document.querySelectorAll(".waiter-table-card"));
+
+      if (!tableCards.length) return;
+
+      const zones = Array.from(
+        new Set(tableCards.map((card) => (card.dataset.zone || "").trim()).filter(Boolean))
+      );
+
+      if (zoneFiltersEl && zones.length > 1) {
+        zones.forEach((zoneName) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "zone-filter-btn";
+          btn.dataset.zone = zoneName;
+          btn.textContent = zoneName;
+          zoneFiltersEl.appendChild(btn);
+        });
+
+        zoneFiltersEl.addEventListener("click", (event) => {
+          const btn = event.target.closest(".zone-filter-btn");
+          if (!btn) return;
+          const selectedZone = btn.dataset.zone;
+          zoneFiltersEl.querySelectorAll(".zone-filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          tableCards.forEach((card) => {
+            const match = selectedZone === "__all__" || card.dataset.zone === selectedZone;
+            card.style.display = match ? "" : "none";
+          });
+        });
+      }
+
+      function markTableCard(card) {
+        if (!card) return;
+        tableCards.forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        if (tableInput) {
+          tableInput.value = card.dataset.pk || "";
+        }
+        if (summaryEl) {
+          summaryEl.textContent = `Stol №${card.dataset.number} (${card.dataset.seats} kishi)`;
+        }
+        if (metaEl) {
+          metaEl.textContent = `${card.dataset.zone} · ${card.dataset.statusLabel}`;
+        }
+      }
+
+      tableCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          markTableCard(card);
+        });
+      });
+
+      const initialCard =
+        tableCards.find((c) => c.dataset.pk === (tableInput && tableInput.value)) || tableCards[0];
+      markTableCard(initialCard);
+    })();
+  </script>
 {% endblock %}

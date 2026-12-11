@@ -3,10 +3,12 @@ from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from dashboard.role_gate import role_required
 from orders.models import Order
 from .models import CashShift, Payment
 
 
+@role_required("cashier")
 def cashier_desk(request):
     open_shift = CashShift.objects.filter(status=CashShift.Status.OPEN).order_by("-opened_at").first()
 

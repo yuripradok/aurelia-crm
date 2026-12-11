@@ -1,8 +1,9 @@
-
 from django.shortcuts import render
+from dashboard.role_gate import role_required
 from .models import Category, MenuItem
 
 
+@role_required("menu")
 def menu_showcase(request):
     selected_category = request.GET.get("category", "").strip()
     only_specials = request.GET.get("specials") == "1"

@@ -1,12 +1,13 @@
 from django.contrib import messages
 from django.core.exceptions import ValidationError
-from django.db.models import Avg, Sum
 from django.shortcuts import get_object_or_404, redirect, render
+from dashboard.role_gate import role_required
 from hall.models import DiningTable
 from menu.models import MenuItem
 from .models import Order, OrderItem
 
 
+@role_required("waiter")
 def waiter_desk(request):
     if request.method == "POST":
         action = request.POST.get("action")
@@ -81,6 +82,7 @@ def waiter_desk(request):
     return render(request, "orders/waiter.html", context)
 
 
+@role_required("kitchen")
 def kitchen_kds(request):
     if request.method == "POST":
         item_id = request.POST.get("item_id")

@@ -1,17 +1,72 @@
 from decimal import Decimal
+from django.contrib import messages
 from django.db.models import Sum
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.utils import timezone
 from billing.models import CashShift, Payment
 from hall.models import DiningTable, Reservation
 from menu.models import MenuItem
 from orders.models import Order, OrderItem
+from .role_gate import (
+    ROLES,
+    SESSION_STAFF_NAME_KEY,
+    clear_role_session,
+    get_current_role,
+    role_required,
+    set_role_session,
+)
 
 
+def role_login(request):
+    current_role = get_current_role(request)
+    if current_role and request.method == "GET":
+        return redirect(ROLES[current_role]["home_url"])
+
+    if request.method == "POST":
+        role_key = request.POST.get("role", "").strip()
+        pin = request.POST.get("pin", "").strip()
+        staff_name = request.POST.get("staff_name", "").strip()
+
+        role_cfg = ROLES.get(role_key)
+        if not role_cfg:
+            messages.error(request, "Iltimos, kim bo‘lib kirayotganingizni tanlang.")
+            return redirect("dashboard:role_login")
+
+        if pin != role_cfg["pin"]:
+            messages.error(request, f"«{role_cfg['label']}» uchun kirish kodi noto‘g‘ri.")
+            return redirect("dashboard:role_login")
+
+        set_role_session(request, role_key, staff_name)
+        messages.success(
+            request,
+            f"Xush kelibsiz, {request.session.get(SESSION_STAFF_NAME_KEY)} ({role_cfg['label']})!",
+        )
+        return redirect(role_cfg["home_url"])
+
+    role_options = [
+        {"key": k, "label": v["label"], "home_url": v["home_url"]}
+        for k, v in ROLES.items()
+    ]
+    return render(
+        request,
+        "dashboard/role_login.html",
+        {
+            "active_nav": "dashboard",
+            "role_options": role_options,
+        },
+    )
+
+
+def role_logout(request):
+    clear_role_session(request)
+    messages.info(request, "Rol sessiyasi yakunlandi. Qayta kirish uchun rol va kodni kiriting.")
+    return redirect("dashboard:role_login")
+
+
+@role_required("dashboard")
 def home_dashboard(request):
     today = timezone.localdate()
 
-    # Bitta tugma bilan hisoblash: tanlangan sana uchun (standart — bugun)
     calc_date_str = request.GET.get("date", "").strip()
     run_calc = request.GET.get("calc") == "1"
     selected_date = today
@@ -21,7 +76,6 @@ def home_dashboard(request):
         except ValueError:
             selected_date = today
 
-    # 1) Bugungi sof tushum
     today_payments = Payment.objects.filter(created_at__date=today)
     gross_paid = (
         today_payments.filter(is_refund=False).aggregate(s=Sum("amount"))["s"]
@@ -33,7 +87,6 @@ def home_dashboard(request):
     )
     net_revenue = max(gross_paid - refunded, Decimal("0.00"))
 
-    # 2) To'lovsiz osilib qolgan buyurtmalar nazorati
     unpaid_orders = Order.objects.exclude(
         status__in=[Order.Status.CLOSED, Order.Status.CANCELLED]
     ).exclude(payment_status=Order.PaymentStatus.PAID)
@@ -42,13 +95,11 @@ def home_dashboard(request):
         status__in=[Order.Status.CLOSED, Order.Status.CANCELLED]
     ).count()
 
-    # 3) Zal va joylar (o'rindiqlar) hisobi
     tables = list(DiningTable.objects.filter(is_active=True))
     total_seats = sum(t.seats for t in tables)
     free_tables_count = sum(1 for t in tables if t.status == DiningTable.Status.FREE)
     occupied_tables_count = sum(1 for t in tables if t.status == DiningTable.Status.OCCUPIED)
 
-    # Tanlangan sana bo'yicha bronlar va buyurtmalar
     day_reservations = Reservation.objects.filter(
         reservation_start__date=selected_date
     ).exclude(status=Reservation.Status.CANCELLED)
@@ -64,13 +115,9 @@ def home_dashboard(request):
         t.seats for t in tables if t.status == DiningTable.Status.OCCUPIED
     )
 
-    # Kirgan odamlar (bron mehmonlari + hozir band stoldagi taxminiy mehmonlar)
     people_entered = reserved_guests + occupied_seats_now
-
-    # Ortib qolgan joylar (umumiy o'rindiqdan band va bron qilinganini ayirib, 0 dan tushirmaymiz)
     remaining_seats = max(total_seats - max(occupied_seats_now, reserved_seats), 0)
 
-    # Buyurtma tushgan ovqatlar (jami porsiya va taomlar kesimida)
     day_order_items = (
         OrderItem.objects.filter(order__created_at__date=selected_date)
         .exclude(kitchen_status=OrderItem.KitchenStatus.CANCELLED)

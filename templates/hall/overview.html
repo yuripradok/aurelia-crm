@@ -50,6 +50,102 @@
       border: 1px solid var(--border);
       text-align: center;
     }
+
+    /* Vizual stol tanlash variantlari */
+    .table-picker-panel {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(20, 16, 14, 0.45);
+      border: 1px solid var(--border);
+    }
+    .table-picker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .table-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 9px;
+    }
+    .table-option-card {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .table-option-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 75, 0.5);
+    }
+    .table-option-card.selected {
+      background: rgba(224, 109, 43, 0.18);
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 2px rgba(242, 184, 75, 0.25);
+    }
+    .table-option-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .table-option-num {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .table-option-seats {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: rgba(242, 184, 75, 0.12);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .table-option-zone {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+    .table-option-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      font-size: 0.73rem;
+    }
+    .table-fit-tag {
+      font-weight: 600;
+      color: var(--ok);
+    }
+    .table-fit-tag.tight {
+      color: var(--warn);
+    }
+    .selected-table-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px dashed rgba(242, 184, 75, 0.4);
+      font-size: 0.82rem;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
   </style>
 
   <div class="hero">
@@ -184,16 +280,60 @@
           <strong id="calcEndLabel" style="color:var(--accent-2);">20:00 (2 soat)</strong>
         </div>
 
+        <!-- Tanlovli stol kartochkalari -->
         <div>
-          <label style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:4px;">Mos stol tanlang</label>
-          <select name="table" id="tableSelect" required style="width:100%; padding:10px; border-radius:10px; background:var(--surface-2); color:var(--text); border:1px solid var(--border);">
-            {% for t in tables %}
-              <option value="{{ t.pk }}" data-seats="{{ t.seats }}">
-                Stol №{{ t.number }} — {{ t.zone.name }} ({{ t.seats }} kishi)
-              </option>
-            {% endfor %}
-          </select>
-          <div id="fitHint" style="font-size:0.78rem; color:var(--ok); margin-top:4px;"></div>
+          <label style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:4px;">Stol tanlang (variantni bosib belgilang)</label>
+          <input type="hidden" name="table" id="tableSelect" value="{% if tables %}{{ tables.0.pk }}{% endif %}" required />
+
+          {% if tables %}
+            <div class="table-picker-panel">
+              <div class="table-picker-head">
+                <span style="font-size:0.78rem; color:var(--muted);">
+                  Jami <strong>{{ tables|length }}</strong> ta stol — o‘zingizga yoqqanini bosing
+                </span>
+                <button type="button" class="chip-btn" id="autoPickTableBtn">Eng mosini belgilash</button>
+              </div>
+
+              <div class="table-options-grid" id="tableOptionsGrid">
+                {% for t in tables %}
+                  <button
+                    type="button"
+                    class="table-option-card"
+                    data-pk="{{ t.pk }}"
+                    data-number="{{ t.number }}"
+                    data-zone="{{ t.zone.name }}"
+                    data-seats="{{ t.seats }}"
+                    data-status="{{ t.status }}"
+                  >
+                    <div class="table-option-top">
+                      <span class="table-option-num">Stol №{{ t.number }}</span>
+                      <span class="table-option-seats">{{ t.seats }} kishi</span>
+                    </div>
+                    <div class="table-option-zone">{{ t.zone.name }}</div>
+                    <div class="table-option-foot">
+                      {% if t.status == "free" %}
+                        <span style="color:var(--ok); font-weight:600;">{{ t.get_status_display }}</span>
+                      {% elif t.status == "occupied" %}
+                        <span style="color:var(--danger); font-weight:600;">{{ t.get_status_display }}</span>
+                      {% else %}
+                        <span style="color:var(--warn); font-weight:600;">{{ t.get_status_display }}</span>
+                      {% endif %}
+                      <span class="table-fit-tag" data-fit-label></span>
+                    </div>
+                  </button>
+                {% endfor %}
+              </div>
+
+              <div class="selected-table-banner">
+                <span>Tanlangan stol: <strong id="selectedTableSummary" style="color:var(--accent-2);">Hali tanlanmagan</strong></span>
+                <span id="fitHint" style="font-size:0.78rem; color:var(--ok);"></span>
+              </div>
+            </div>
+          {% else %}
+            <p style="color:var(--muted); font-size:0.85rem; margin:6px 0 0;">
+              Hali stollar yaratilmagan. <a href="/admin/hall/zone/add/" style="color:var(--accent-2);">Admin orqali zona va stol qo‘shing</a>.
+            </p>
+          {% endif %}
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -285,8 +425,11 @@
       const durInput = document.getElementById("durationInput");
       const guestsInput = document.getElementById("guestsInput");
       const calcEndLabel = document.getElementById("calcEndLabel");
-      const tableSelect = document.getElementById("tableSelect");
+      const tableHiddenInput = document.getElementById("tableSelect");
       const fitHint = document.getElementById("fitHint");
+      const selectedTableSummary = document.getElementById("selectedTableSummary");
+      const autoPickTableBtn = document.getElementById("autoPickTableBtn");
+      const tableCards = Array.from(document.querySelectorAll(".table-option-card"));
 
       if (filterDateInput && dateFilterForm) {
         filterDateInput.addEventListener("change", () => {
@@ -312,24 +455,71 @@
         calcEndLabel.textContent = `${eh}:${em} (${hrs} soat)`;
       }
 
-      function suggestTable() {
+      function refreshFitLabels() {
         const g = parseInt(guestsInput.value || "1", 10);
-        if (!tableSelect || !tableSelect.options.length) return;
-        let bestOption = null;
-        for (const opt of tableSelect.options) {
-          const seats = parseInt(opt.dataset.seats || "0", 10);
-          if (seats >= g && (!bestOption || seats < parseInt(bestOption.dataset.seats || "999", 10))) {
-            bestOption = opt;
+        let bestCard = null;
+
+        tableCards.forEach((card) => {
+          const seats = parseInt(card.dataset.seats || "0", 10);
+          const fitEl = card.querySelector("[data-fit-label]");
+          if (fitEl) {
+            if (seats >= g) {
+              fitEl.textContent = "Sig‘adi";
+              fitEl.classList.remove("tight");
+            } else {
+              fitEl.textContent = `${g - seats} joy kam`;
+              fitEl.classList.add("tight");
+            }
           }
-        }
-        if (bestOption) {
-          tableSelect.value = bestOption.value;
-          fitHint.textContent = `${g} kishi uchun eng mos stol avtomatik tanlandi (${bestOption.dataset.seats} o‘rinli).`;
+          if (seats >= g && (!bestCard || seats < parseInt(bestCard.dataset.seats || "999", 10))) {
+            bestCard = card;
+          }
+        });
+
+        if (bestCard) {
+          fitHint.textContent = `Tavsiya: Stol №${bestCard.dataset.number} (${bestCard.dataset.zone}, ${bestCard.dataset.seats} kishi)`;
           fitHint.style.color = "var(--ok)";
-        } else {
-          fitHint.textContent = `${g} kishi sig‘adigan alohida stol topilmadi — yaqin stolni tekshiring.`;
+        } else if (tableCards.length) {
+          fitHint.textContent = `${g} kishi sig‘adigan alohida stol topilmadi — variantni o‘zingiz tanlang.`;
           fitHint.style.color = "var(--warn)";
+        } else {
+          fitHint.textContent = "";
         }
+
+        return bestCard;
+      }
+
+      function selectTableCard(card) {
+        if (!card) return;
+        tableCards.forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        if (tableHiddenInput) {
+          tableHiddenInput.value = card.dataset.pk || "";
+        }
+        if (selectedTableSummary) {
+          selectedTableSummary.textContent = `Stol №${card.dataset.number} — ${card.dataset.zone} (${card.dataset.seats} kishi)`;
+        }
+      }
+
+      function suggestAndSelectTable() {
+        const bestCard = refreshFitLabels();
+        if (bestCard) {
+          selectTableCard(bestCard);
+        } else if (tableCards.length && tableHiddenInput && !tableHiddenInput.value) {
+          selectTableCard(tableCards[0]);
+        }
+      }
+
+      tableCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          selectTableCard(card);
+        });
+      });
+
+      if (autoPickTableBtn) {
+        autoPickTableBtn.addEventListener("click", () => {
+          suggestAndSelectTable();
+        });
       }
 
       document.querySelectorAll(".time-chip").forEach((btn) => {
@@ -355,16 +545,16 @@
           document.querySelectorAll(".guest-chip").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           guestsInput.value = btn.dataset.guests;
-          suggestTable();
+          suggestAndSelectTable();
         });
       });
 
       timeInput.addEventListener("input", updateEndTime);
       durInput.addEventListener("input", updateEndTime);
-      guestsInput.addEventListener("input", suggestTable);
+      guestsInput.addEventListener("input", suggestAndSelectTable);
 
       updateEndTime();
-      suggestTable();
+      suggestAndSelectTable();
     })();
   </script>
 {% endblock %}

@@ -4,9 +4,11 @@ from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
+from dashboard.role_gate import role_required
 from .models import DiningTable, Reservation, Zone
 
 
+@role_required("hall")
 def hall_overview(request):
     today = timezone.localdate()
     selected_date_str = request.GET.get("date", "").strip()
@@ -27,7 +29,6 @@ def hall_overview(request):
             duration_raw = request.POST.get("duration_minutes", "120").strip()
             note = request.POST.get("note", "").strip()
 
-            # Kalendar/kalkulyator uslubi: res_date + res_time, yoki fallback reservation_start
             res_date_str = request.POST.get("res_date", "").strip()
             res_time_str = request.POST.get("res_time", "").strip()
             start_raw = request.POST.get("reservation_start", "").strip()
@@ -101,7 +102,6 @@ def hall_overview(request):
     reserved_guests_day = sum(r.guests_count for r in day_reservations)
     total_seats = sum(t.seats for t in tables)
 
-    # Kunlik soat kesimlari (10:00 - 22:00 har 2 soatda)
     slots = []
     for hour in range(10, 23, 2):
         slot_start = timezone.make_aware(

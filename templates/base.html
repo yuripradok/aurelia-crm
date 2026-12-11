@@ -38,14 +38,20 @@
       z-index: 20;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(20, 16, 14, 0.85);
+      background: rgba(20, 16, 14, 0.88);
       border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .brand {
       display: inline-flex;
@@ -65,10 +71,29 @@
       color: #14100e;
       box-shadow: 0 6px 18px rgba(224, 109, 43, 0.35);
     }
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(242, 184, 75, 0.12);
+      border: 1px solid rgba(242, 184, 75, 0.28);
+      color: var(--accent-2);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
+      align-items: center;
     }
     .nav a {
       display: inline-flex;
@@ -76,7 +101,7 @@
       gap: 7px;
       padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
@@ -87,6 +112,12 @@
       background: rgba(224, 109, 43, 0.16);
       border-color: rgba(242, 184, 75, 0.45);
     }
+    .nav a.switch-role-link {
+      color: var(--text);
+      background: rgba(224, 109, 43, 0.2);
+      border-color: rgba(224, 109, 43, 0.45);
+      font-weight: 600;
+    }
     .nav svg {
       width: 15px;
       height: 15px;
@@ -95,7 +126,7 @@
     .container {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 28px 24px 60px;
+      padding: 24px 20px 60px;
     }
     .hero {
       display: flex;
@@ -107,7 +138,7 @@
     }
     .hero h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-size: clamp(1.45rem, 3vw, 2.2rem);
     }
     .hero p {
       margin: 0;
@@ -161,7 +192,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     th, td {
       padding: 11px 10px;
@@ -178,52 +209,120 @@
     }
     .msg.error { border-left-color: var(--danger); }
     .msg.success { border-left-color: var(--ok); }
+
+    @media (max-width: 720px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+      .container {
+        padding: 18px 14px 48px;
+      }
+      .nav {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav a {
+        white-space: nowrap;
+        padding: 8px 12px;
+        font-size: 0.82rem;
+      }
+      .card {
+        padding: 14px;
+      }
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
   </style>
   {% block extra_head %}{% endblock %}
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 17h18"/>
-          <path d="M5 17a7 7 0 0 1 14 0"/>
-          <path d="M12 7V5"/>
-        </svg>
-      </span>
-      <span>Aurelia CRM</span>
-    </a>
+    <div class="topbar-left">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17h18"/>
+            <path d="M5 17a7 7 0 0 1 14 0"/>
+            <path d="M12 7V5"/>
+          </svg>
+        </span>
+        <span>Aurelia CRM</span>
+      </a>
 
-    <nav class="nav">
-      <a href="/" class="{% if active_nav == 'dashboard' %}active{% endif %}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-        <span>Boshqaruv</span>
-      </a>
-      <a href="/menu/" class="{% if active_nav == 'menu' %}active{% endif %}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>Menyu</span>
-      </a>
-      <a href="/hall/" class="{% if active_nav == 'hall' %}active{% endif %}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
-        <span>Zal &amp; Bron</span>
-      </a>
-      <a href="/orders/waiter/" class="{% if active_nav == 'waiter' %}active{% endif %}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
-        <span>Ofitsiant</span>
-      </a>
-      <a href="/orders/kitchen/" class="{% if active_nav == 'kitchen' %}active{% endif %}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
-        <span>Oshxona</span>
-      </a>
-      <a href="/billing/" class="{% if active_nav == 'billing' %}active{% endif %}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        <span>Kassa</span>
-      </a>
-      <a href="/admin/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>Admin</span>
-      </a>
-    </nav>
+      {% if current_role_label %}
+        <span class="role-pill">
+          <span>{{ current_role_label }}</span>
+          {% if current_staff_name and current_staff_name != current_role_label %}
+            <span>· {{ current_staff_name }}</span>
+          {% endif %}
+        </span>
+      {% endif %}
+    </div>
+
+    <div class="topbar-right">
+      <nav class="nav" aria-label="Asosiy menyu">
+        {% if "dashboard" in allowed_nav %}
+          <a href="/" class="{% if active_nav == 'dashboard' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            <span>Boshqaruv</span>
+          </a>
+        {% endif %}
+
+        {% if "menu" in allowed_nav %}
+          <a href="/menu/" class="{% if active_nav == 'menu' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Menyu</span>
+          </a>
+        {% endif %}
+
+        {% if "hall" in allowed_nav %}
+          <a href="/hall/" class="{% if active_nav == 'hall' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+            <span>Zal &amp; Bron</span>
+          </a>
+        {% endif %}
+
+        {% if "waiter" in allowed_nav %}
+          <a href="/orders/waiter/" class="{% if active_nav == 'waiter' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+            <span>Ofitsiant</span>
+          </a>
+        {% endif %}
+
+        {% if "kitchen" in allowed_nav %}
+          <a href="/orders/kitchen/" class="{% if active_nav == 'kitchen' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+            <span>Oshxona</span>
+          </a>
+        {% endif %}
+
+        {% if "billing" in allowed_nav %}
+          <a href="/billing/" class="{% if active_nav == 'billing' %}active{% endif %}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Kassa</span>
+          </a>
+        {% endif %}
+
+        {% if current_role_key == "manager" %}
+          <a href="/admin/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Admin</span>
+          </a>
+        {% endif %}
+
+        {% if current_role_key %}
+          <a href="/role-logout/" class="switch-role-link">
+            <span>Rolni almashtirish</span>
+          </a>
+        {% endif %}
+      </nav>
+    </div>
   </header>
 
   <main class="container">
