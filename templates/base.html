@@ -236,13 +236,18 @@
       color: var(--accent-2);
     }
 
-    .role-entry-strip {
-      display: none;
+    /* Tizimga kirmasdan oldin (rol tanlanmaguncha) chap oyna va navigatsiya ko'rinmaydi */
+    body[data-role-key=""] .side-rail,
+    body[data-role-key=""] .mobile-menu-fab,
+    body[data-role-key=""] .mobile-backdrop,
+    body[data-role-key=""] .mobile-top-bar {
+      display: none !important;
     }
 
-    body[data-active-nav="dashboard"] .role-entry-strip,
-    body[data-role-key=""] .role-entry-strip {
-      display: block;
+    body[data-role-key=""] .workspace-shell {
+      margin-left: 0 !important;
+      width: 100% !important;
+      padding: 16px 14px 28px !important;
     }
 
     .side-rail {
@@ -447,7 +452,6 @@
 
     .rail-author strong { color: var(--accent-2); }
 
-    /* Yozuv va oynalarni yuqoriga ko'tarish */
     .workspace-shell {
       position: relative;
       z-index: 2;
@@ -483,7 +487,6 @@
       margin-top: 0 !important;
     }
 
-    /* Tugmalar: oq fon ustida oq yozuv bo'lmasligi uchun aniq kontrast */
     .btn,
     button[type="submit"].btn,
     .workspace-shell .btn,
@@ -1054,7 +1057,7 @@
       </a>
 
       {% if current_role_label %}
-        <div class="role-badge role-entry-strip">
+        <div class="role-badge">
           <span>{{ current_role_label }}</span>
           {% if current_staff_name and current_staff_name != current_role_label %}
             <span>· {{ current_staff_name }}</span>
@@ -1253,6 +1256,17 @@
       var isNavigating = false;
       var lastFormSubmitAt = 0;
       var selectedInfoKey = "aurelia";
+
+      /* Agar sahifada rol/PIN login formasi bor bo'lsa va rol hali tasdiqlanmagan bo'lsa,
+         yon panelni ko'rsatmaslik uchun data-role-key ni bo'sh ushlab turish */
+      (function syncAuthGate() {
+        var isLoginRoute = window.location.pathname.indexOf("/role-login") !== -1;
+        var hasRoleForm = !!(document.querySelector('form input[name*="pin"], form select[name*="role"]'));
+        var curRoleKey = document.body.getAttribute("data-role-key") || "";
+        if (!curRoleKey && (isLoginRoute || hasRoleForm)) {
+          document.body.setAttribute("data-role-key", "");
+        }
+      })();
 
       var INFO_DETAILS = {
         uz: {
