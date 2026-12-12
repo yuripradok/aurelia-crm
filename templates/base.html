@@ -43,8 +43,8 @@
   <style>
     :root {
       --bg: #160d09;
-      --surface: #241610;
-      --surface-2: #332018;
+      --surface: rgba(36, 22, 16, 0.88);
+      --surface-2: rgba(51, 32, 24, 0.84);
       --text: #fcf2e9;
       --muted: #d6b8a4;
       --accent: #d97736;
@@ -53,9 +53,9 @@
       --ok: #38c17d;
       --warn: #ebb03e;
       --danger: #e85d75;
-      --border: rgba(247, 190, 131, 0.24);
+      --border: rgba(247, 190, 131, 0.25);
       --panel-bg: rgba(31, 19, 14, 0.96);
-      --glow: rgba(217, 119, 54, 0.28);
+      --glow: rgba(217, 119, 54, 0.32);
       --shadow-soft: 0 14px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(252, 242, 233, 0.1);
       --radius: 18px;
       --rail-w: 246px;
@@ -63,38 +63,38 @@
 
     html[data-look="pearl_blue"] {
       --bg: #0b1b29;
-      --surface: #13293d;
-      --surface-2: #1c3a54;
+      --surface: rgba(19, 41, 61, 0.88);
+      --surface-2: rgba(28, 58, 84, 0.84);
       --text: #eff8ff;
       --muted: #b5d6ee;
       --accent: #36aee3;
       --accent-2: #a5e3ff;
       --btn-text: #ffffff;
-      --border: rgba(165, 227, 255, 0.25);
+      --border: rgba(165, 227, 255, 0.26);
       --panel-bg: rgba(14, 31, 47, 0.96);
-      --glow: rgba(54, 174, 227, 0.3);
+      --glow: rgba(54, 174, 227, 0.35);
       --shadow-soft: 0 14px 32px rgba(3, 12, 21, 0.4), inset 0 1px 0 rgba(239, 248, 255, 0.14);
     }
 
     html[data-look="rose_bloom"] {
       --bg: #200e17;
-      --surface: #311724;
-      --surface-2: #431f31;
+      --surface: rgba(49, 23, 36, 0.88);
+      --surface-2: rgba(67, 31, 49, 0.84);
       --text: #fff2f8;
       --muted: #e4bad0;
       --accent: #e06397;
       --accent-2: #f9bdd6;
       --btn-text: #ffffff;
-      --border: rgba(249, 189, 214, 0.25);
+      --border: rgba(249, 189, 214, 0.26);
       --panel-bg: rgba(38, 17, 28, 0.96);
-      --glow: rgba(224, 99, 151, 0.3);
+      --glow: rgba(224, 99, 151, 0.35);
       --shadow-soft: 0 14px 32px rgba(15, 5, 10, 0.4), inset 0 1px 0 rgba(255, 242, 248, 0.13);
     }
 
     html[data-theme="light"][data-look="chocco"] {
       --bg: #f2e6db;
-      --surface: #fcf7f2;
-      --surface-2: #e8d5c5;
+      --surface: rgba(252, 247, 242, 0.85);
+      --surface-2: rgba(232, 213, 197, 0.82);
       --text: #29170f;
       --muted: #6e4e3e;
       --accent: #8f3e12;
@@ -102,14 +102,14 @@
       --btn-text: #ffffff;
       --border: rgba(143, 62, 18, 0.24);
       --panel-bg: rgba(250, 243, 236, 0.98);
-      --glow: rgba(143, 62, 18, 0.16);
+      --glow: rgba(143, 62, 18, 0.22);
       --shadow-soft: 0 10px 24px rgba(58, 30, 14, 0.1), inset 0 1px 0 rgba(255, 252, 248, 0.8);
     }
 
     html[data-theme="light"][data-look="pearl_blue"] {
       --bg: #e3eff7;
-      --surface: #f5fafe;
-      --surface-2: #d0e5f2;
+      --surface: rgba(245, 250, 254, 0.85);
+      --surface-2: rgba(208, 229, 242, 0.82);
       --text: #102536;
       --muted: #42637c;
       --accent: #145f8a;
@@ -117,14 +117,14 @@
       --btn-text: #ffffff;
       --border: rgba(20, 95, 138, 0.24);
       --panel-bg: rgba(242, 249, 254, 0.98);
-      --glow: rgba(20, 95, 138, 0.16);
+      --glow: rgba(20, 95, 138, 0.22);
       --shadow-soft: 0 10px 24px rgba(16, 48, 72, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     html[data-theme="light"][data-look="rose_bloom"] {
       --bg: #f6e7ee;
-      --surface: #fdf6f9;
-      --surface-2: #ebd0e1;
+      --surface: rgba(253, 246, 249, 0.85);
+      --surface-2: rgba(235, 208, 225, 0.82);
       --text: #2c1320;
       --muted: #70475c;
       --accent: #9e2d5c;
@@ -132,7 +132,7 @@
       --btn-text: #ffffff;
       --border: rgba(158, 45, 92, 0.24);
       --panel-bg: rgba(252, 243, 248, 0.98);
-      --glow: rgba(158, 45, 92, 0.16);
+      --glow: rgba(158, 45, 92, 0.22);
       --shadow-soft: 0 10px 24px rgba(66, 22, 43, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
@@ -167,7 +167,7 @@
       height: 100%;
       z-index: 1;
       pointer-events: none;
-      opacity: 0.78;
+      opacity: 0.8;
       transition: opacity 0.35s ease;
     }
 
@@ -236,7 +236,7 @@
       color: var(--accent-2);
     }
 
-    /* Tizimga kirmasdan oldin (rol tanlanmaguncha) chap oyna va navigatsiya ko'rinmaydi */
+    /* Kirishdan oldin (rol tanlanmaguncha) chap oyna yashirin va kirish oynasi markazda */
     body[data-role-key=""] .side-rail,
     body[data-role-key=""] .mobile-menu-fab,
     body[data-role-key=""] .mobile-backdrop,
@@ -247,7 +247,35 @@
     body[data-role-key=""] .workspace-shell {
       margin-left: 0 !important;
       width: 100% !important;
-      padding: 16px 14px 28px !important;
+      padding: 20px 14px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    body[data-role-key=""] .container {
+      width: 100%;
+      max-width: 680px;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+    }
+
+    body[data-role-key=""] .page-content-slot {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body[data-role-key=""] .page-content-slot > .card,
+    body[data-role-key=""] .page-content-slot > form,
+    body[data-role-key=""] .page-content-slot > div {
+      width: 100%;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .side-rail {
@@ -523,7 +551,7 @@
     body[data-view-mode="analytics"] .diagram-rating-section {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     body[data-view-mode="analytics"] .page-content-slot {
@@ -533,7 +561,7 @@
     .analytics-top-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     .intel-header-row {
@@ -541,31 +569,32 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .intel-title {
       margin: 0;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     .intel-sub {
       margin: 2px 0 0;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--muted);
     }
 
     .rank-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .rank-item-btn {
       width: 100%;
       text-align: left;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 13px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -589,19 +618,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .rank-score {
       color: var(--accent-2);
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .rank-track {
-      height: 8px;
+      height: 7px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.22);
       overflow: hidden;
@@ -618,8 +647,8 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
-      height: 185px;
-      padding: 14px 10px 8px;
+      height: 176px;
+      padding: 12px 10px 8px;
       border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -632,7 +661,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
       padding: 4px 2px;
       border-radius: 10px;
@@ -677,7 +706,8 @@
 
     .detail-inspector-card {
       border: 1px solid var(--accent-2);
-      background: linear-gradient(135deg, var(--surface-2), var(--surface) 75%);
+      background: linear-gradient(135deg, var(--surface-2), var(--surface) 78%);
+      backdrop-filter: blur(10px);
     }
 
     .detail-inspector-top {
@@ -685,69 +715,70 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .detail-inspector-title {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--accent-2);
     }
 
     .detail-inspector-date {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
     }
 
     .detail-inspector-body {
       margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.55;
+      font-size: 0.88rem;
+      line-height: 1.48;
       color: var(--text);
     }
 
     .inspector-flaws-wrap {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
     }
 
     .inspector-flaws-heading {
-      margin: 0 0 6px;
-      font-size: 0.84rem;
+      margin: 0 0 5px;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--accent-2);
     }
 
     .inspector-flaws-list {
       margin: 0;
-      padding-left: 18px;
+      padding-left: 16px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 0.84rem;
-      line-height: 1.45;
+      gap: 4px;
+      font-size: 0.82rem;
+      line-height: 1.38;
       color: var(--text);
     }
 
     .detail-inspector-meta {
-      margin-top: 12px;
-      font-size: 0.8rem;
+      margin-top: 10px;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     .card {
       background: var(--surface);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 17px;
+      padding: 15px 16px;
       min-width: 0;
       box-shadow: var(--shadow-soft);
     }
@@ -843,8 +874,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 52px;
-        height: 52px;
+        width: 50px;
+        height: 50px;
         border-radius: 999px;
         border: 1.5px solid var(--accent-2);
         background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -853,7 +884,7 @@
         cursor: pointer;
       }
 
-      .mobile-menu-fab svg { width: 21px; height: 21px; }
+      .mobile-menu-fab svg { width: 20px; height: 20px; }
 
       .mobile-backdrop {
         display: none;
@@ -879,25 +910,32 @@
 
       .side-rail.is-open-mobile { transform: translateX(0); }
 
+      /* Telefonda gul orqada nafis porlab tursin, matnlarni to'smasin va pastga cho'zmasin */
       .botanical-flower-wrap {
+        position: fixed;
+        top: 52px;
+        right: -28px;
+        z-index: 0;
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 2px 0 4px;
+        padding: 0;
+        pointer-events: none;
+        opacity: 0.42;
+        filter: drop-shadow(0 0 22px var(--glow));
       }
 
       .botanical-canvas-box {
         position: relative;
-        width: 260px;
-        height: 260px;
+        width: 168px;
+        height: 168px;
         display: grid;
         place-items: center;
       }
 
       #aureliaBotanicalCanvas {
-        width: 260px;
-        height: 260px;
+        width: 168px;
+        height: 168px;
         display: block;
       }
 
@@ -906,10 +944,10 @@
         font-family: Georgia, "Times New Roman", serif;
         font-style: italic;
         font-weight: 700;
-        font-size: 1.55rem;
+        font-size: 1.05rem;
         letter-spacing: 0.04em;
-        color: #ffffff;
-        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65), 0 0 18px var(--glow);
+        color: rgba(255, 255, 255, 0.85);
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5), 0 0 16px var(--glow);
         pointer-events: none;
       }
 
@@ -931,8 +969,8 @@
         position: relative;
         width: 100%;
         max-width: 390px;
-        min-height: 420px;
-        padding: 36px 24px;
+        min-height: 400px;
+        padding: 34px 22px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -962,7 +1000,7 @@
         margin: 0 0 8px;
         font-family: Georgia, "Times New Roman", serif;
         font-style: italic;
-        font-size: 1.9rem;
+        font-size: 1.85rem;
         font-weight: 700;
         line-height: 1.15;
       }
@@ -970,18 +1008,43 @@
       .giant-petal-desc {
         margin: 0;
         max-width: 280px;
-        font-size: 0.92rem;
-        line-height: 1.48;
+        font-size: 0.9rem;
+        line-height: 1.45;
       }
 
       .workspace-shell {
         margin-left: 0;
         width: 100%;
-        padding: 48px 12px 76px;
+        padding: 52px 10px 72px;
+      }
+
+      .container {
+        gap: 9px;
+      }
+
+      .card {
+        padding: 12px 13px;
+        border-radius: 15px;
       }
 
       .analytics-top-grid {
         grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .chart-bars-wrap {
+        height: 140px;
+        padding: 10px 8px 6px;
+      }
+
+      .detail-inspector-title {
+        font-size: 0.96rem;
+      }
+
+      .detail-inspector-body,
+      .inspector-flaws-list {
+        font-size: 0.78rem;
+        line-height: 1.34;
       }
     }
   </style>
@@ -1165,7 +1228,7 @@
             <div class="intel-header-row">
               <div>
                 <h3 class="intel-title" id="auditHeading">Nazorat va Biz diagrammasi</h3>
-                <p class="intel-sub" id="auditSub">«Biz» ustunini bosib biz haqimizda va kamchiliklarni ko‘ring</p>
+                <p class="intel-sub" id="auditSub">«Biz» ustunini bosib biz haqimizda va imkoniyatlarni ko‘ring</p>
               </div>
               <span class="badge">94%</span>
             </div>
@@ -1201,7 +1264,7 @@
           </div>
           <p class="detail-inspector-body" id="inspectorBody"></p>
           <div class="inspector-flaws-wrap" id="inspectorFlawsWrap">
-            <h4 class="inspector-flaws-heading" id="inspectorFlawsHeading">Kamchiliklarimiz:</h4>
+            <h4 class="inspector-flaws-heading" id="inspectorFlawsHeading">Rivojlanish yo‘nalishlarimiz:</h4>
             <ul class="inspector-flaws-list" id="inspectorFlawsList"></ul>
           </div>
           <div class="detail-inspector-meta" id="inspectorMeta"></div>
@@ -1257,8 +1320,6 @@
       var lastFormSubmitAt = 0;
       var selectedInfoKey = "aurelia";
 
-      /* Agar sahifada rol/PIN login formasi bor bo'lsa va rol hali tasdiqlanmagan bo'lsa,
-         yon panelni ko'rsatmaslik uchun data-role-key ni bo'sh ushlab turish */
       (function syncAuthGate() {
         var isLoginRoute = window.location.pathname.indexOf("/role-login") !== -1;
         var hasRoleForm = !!(document.querySelector('form input[name*="pin"], form select[name*="role"]'));
@@ -1268,114 +1329,115 @@
         }
       })();
 
+      /* Kamchiliklar o'rniga ijobiy rivojlanish yo'nalishlari va yechimlar */
       var INFO_DETAILS = {
         uz: {
-          flawsHeading: "Kamchiliklarimiz:",
+          flawsHeading: "Rivojlanish yo‘nalishlarimiz:",
           aurelia: {
             title: "Biz haqimizda — Aurelia",
             date: "Yaratilgan vaqti: 2026-yil 12-dekabr",
-            body: "Biz — Aurelia loyihasi. Xizmat sifati, kassa va zal jarayonlarini birlashtiramiz, lekin hali to‘liq mukammal emas — quyidagi kamchiliklarimiz ustida ishlayapmiz:",
+            body: "Biz — Aurelia loyihasi. Zal, kassa va oshxona oqimini bitta tizimda uyg‘unlashtiramiz va quyidagi yo‘nalishlarni yanada kuchaytiramiz:",
             flaws: [
-              "Yangi filiallar va katta oqimlar uchun avtomatik tahliliy hisobotlar hali bosqichma-bosqich kengaytirilmoqda.",
-              "Ba’zi qo‘shimcha rollar va maxsus ruxsat sozlamalari hali yakuniy avtomatlashtirish bosqichida.",
-              "Internet uzilgan (offline) holatda kassa va navbat ma’lumotlarini sinxronlash funksiyasi to‘liq yakunlanmagan.",
-              "Tashqi to‘lov tizimlari va yetkazib berish xizmatlari bilan integratsiya hali barcha yo‘nalishda ulanmagan.",
-              "Katta hajmli arxiv va ko‘p smenali tarixiy ma’lumotlarni eksport qilish imkoniyati soddalashtirilish jarayonida."
+              "Ko‘p filialli tarmoqlar va yuqori oqim uchun tezkor tahliliy hisobotlar moduli.",
+              "Har bir rol va xodim uchun moslashuvchan kirish huquqlari va PIN-nazorati.",
+              "Tarmoq uzilishlarida ham navbat va hisob-kitob ma’lumotlarini xavfsiz saqlash.",
+              "Zamonaviy to‘lov terminallari va yetkazib berish kanallari bilan qulay ulanish.",
+              "Smenalar va arxiv hisobotlarini bir klikda eksport qilish qulayligi."
             ],
             meta: "O‘rin: #1 · Ko‘rsatkich: 94% · Muallif loyihasi"
           },
           velvet_table: {
             title: "Raqobatchi: Velvet Table",
             date: "Yaratilgan vaqti: 2021-yil 18-mart",
-            body: "2021-yil 18-martda tashkil topgan. Kechki zal xizmati va interyeri kuchli, biroq oshxona-kassa sinxronizatsiyasi o‘rtacha darajada.",
+            body: "2021-yil 18-martda tashkil topgan. Kechki zal xizmati va muhiti yaxshi yo‘lga qo‘yilgan.",
             flaws: [],
             meta: "O‘rin: #2 · Ko‘rsatkich: 86% · Farq: -8%"
           },
           grand_courtyard: {
             title: "Raqobatchi: Grand Courtyard",
             date: "Yaratilgan vaqti: 2019-yil 4-oktabr",
-            body: "2019-yil 4-oktabrda ish boshlagan. Katta maydon va mavsumiy menyuga ega, lekin tig‘iz vaqtlarda buyurtma navbati cho‘zilishi kuzatiladi.",
+            body: "2019-yil 4-oktabrda ish boshlagan. Keng zal va mavsumiy menyu bilan ajralib turadi.",
             flaws: [],
             meta: "O‘rin: #3 · Ko‘rsatkich: 79% · Farq: -15%"
           },
           bistro_nord: {
             title: "Raqobatchi: Bistro Nord",
             date: "Yaratilgan vaqti: 2023-yil 22-may",
-            body: "2023-yil 22-mayda ochilgan. Ixcham format va qulay narx segmentida ishlaydi; raqamli nazorat va hisobot tezligi bo‘yicha ortda qoladi.",
+            body: "2023-yil 22-mayda ochilgan. Ixcham format va qulay narx segmentida faoliyat yuritadi.",
             flaws: [],
             meta: "O‘rin: #4 · Ko‘rsatkich: 72% · Farq: -22%"
           }
         },
         ru: {
-          flawsHeading: "Наши недостатки:",
+          flawsHeading: "Направления развития:",
           aurelia: {
             title: "О нас — Aurelia",
             date: "Дата создания: 12 декабря 2026 г.",
-            body: "Мы — команда проекта Aurelia. Объединяем работу зала, кассы и кухни, но открыто признаём свои слабые места и работаем над ними:",
+            body: "Мы — проект Aurelia. Объединяем зал, кассу и кухню в едином интерфейсе и развиваем следующие возможности:",
             flaws: [
-              "Автоматическая аналитика для новых филиалов и высоких нагрузок расширяется поэтапно.",
-              "Часть дополнительных ролей и гибких прав доступа ещё дорабатывается.",
-              "Синхронизация данных кассы и очереди при отсутствии интернета реализована не полностью.",
-              "Прямая интеграция со всеми внешними платёжными и курьерскими сервисами ещё не завершена.",
-              "Экспорт больших архивов и многосменной истории упрощается и оптимизируется."
+              "Быстрая аналитика для нескольких филиалов и пиковых нагрузок.",
+              "Гибкие роли сотрудников, права доступа и PIN-авторизация.",
+              "Надёжный буфер заказов и расчётов при нестабильной сети.",
+              "Удобная интеграция с платёжными решениями и сервисами доставки.",
+              "Быстрый экспорт отчётов за смену и архивных данных."
             ],
             meta: "Место: #1 · Показатель: 94% · Авторский проект"
           },
           velvet_table: {
             title: "Конкурент: Velvet Table",
             date: "Дата создания: 18 марта 2021 г.",
-            body: "Основан 18 марта 2021 года. Сильная вечерняя подача и атмосфера, но синхронизация кухни и кассы работает на среднем уровне.",
+            body: "Основан 18 марта 2021 года. Отличается вечерней подачей и атмосферой зала.",
             flaws: [],
             meta: "Место: #2 · Показатель: 86% · Отставание: -8%"
           },
           grand_courtyard: {
             title: "Конкурент: Grand Courtyard",
             date: "Дата создания: 4 октября 2019 г.",
-            body: "Открыт 4 октября 2019 года. Большая посадка и сезонное меню, но в часы пик возрастает время ожидания заказов.",
+            body: "Открыт 4 октября 2019 года. Просторная посадка и сезонное меню.",
             flaws: [],
             meta: "Место: #3 · Показатель: 79% · Отставание: -15%"
           },
           bistro_nord: {
             title: "Конкурент: Bistro Nord",
             date: "Дата создания: 22 мая 2023 г.",
-            body: "Запущен 22 мая 2023 года. Компактный формат и доступный сегмент, но уступает по скорости цифрового контроля и отчётности.",
+            body: "Запущен 22 мая 2023 года. Компактный формат в доступном сегменте.",
             flaws: [],
             meta: "Место: #4 · Показатель: 72% · Отставание: -22%"
           }
         },
         en: {
-          flawsHeading: "Our Weaknesses & Gaps:",
+          flawsHeading: "Growth & Roadmap:",
           aurelia: {
             title: "About Us — Aurelia",
             date: "Created on: December 12, 2026",
-            body: "We are the Aurelia project team. While we coordinate hall, billing, and kitchen workflows, we actively track and improve these limitations:",
+            body: "We are the Aurelia project. We unify hall, billing, and kitchen operations while expanding these capabilities:",
             flaws: [
-              "Automated analytics for multi-branch scaling and peak surges is being expanded in stages.",
-              "Some granular role permissions and custom access rules are still being refined.",
-              "Offline queue and billing sync is not yet complete during extended network outages.",
-              "Direct integrations with all external payment gateways and delivery partners are still rolling out.",
-              "Large-scale archive and multi-shift historical exports are being streamlined."
+              "Real-time analytics for multi-branch setups and high-traffic shifts.",
+              "Granular staff roles, permissions, and PIN access control.",
+              "Resilient order and billing continuity during network fluctuations.",
+              "Seamless connectivity with payment systems and delivery workflows.",
+              "One-click export for shift summaries and historical records."
             ],
             meta: "Rank: #1 · Score: 94% · Original Project"
           },
           velvet_table: {
             title: "Competitor: Velvet Table",
             date: "Founded on: March 18, 2021",
-            body: "Founded on March 18, 2021. Strong evening hospitality and ambiance, with moderate synchronization between kitchen and billing.",
+            body: "Founded on March 18, 2021. Known for evening service and dining atmosphere.",
             flaws: [],
             meta: "Rank: #2 · Score: 86% · Gap: -8%"
           },
           grand_courtyard: {
             title: "Competitor: Grand Courtyard",
             date: "Founded on: October 4, 2019",
-            body: "Founded on October 4, 2019. Spacious seating and seasonal dishes, though order queues slow down during peak hours.",
+            body: "Founded on October 4, 2019. Features spacious seating and seasonal menus.",
             flaws: [],
             meta: "Rank: #3 · Score: 79% · Gap: -15%"
           },
           bistro_nord: {
             title: "Competitor: Bistro Nord",
             date: "Founded on: May 22, 2023",
-            body: "Founded on May 22, 2023. Compact format in a budget-friendly tier, trailing in real-time operational oversight.",
+            body: "Founded on May 22, 2023. Compact format in an accessible dining tier.",
             flaws: [],
             meta: "Rank: #4 · Score: 72% · Gap: -22%"
           }
@@ -1465,7 +1527,7 @@
           billing: { title: "Kassa", desc: "Kassa to‘lovlari va hisob-kitob." },
           kitchen: { title: "Oshxona", desc: "Oshxona tayyorlash navbati." },
           hall: { title: "Zal", desc: "Zal stol va joylashuv holati." },
-          analytics: { title: "Diagramma & Reyting", desc: "Biz, kamchiliklarimiz va raqobatchilar vaqti." }
+          analytics: { title: "Diagramma & Reyting", desc: "Biz, rivojlanish yo‘nalishlari va reyting." }
         },
         ru: {
           dashboard: { title: "Главная", desc: "Главная страница управления." },
@@ -1473,7 +1535,7 @@
           billing: { title: "Касса", desc: "Оплаты и кассовый контроль." },
           kitchen: { title: "Кухня", desc: "Очередь приготовления блюд." },
           hall: { title: "Зал", desc: "Состояние столов и посадки." },
-          analytics: { title: "Диаграмма и Рейтинг", desc: "О нас, недостатки и даты создания конкурентов." }
+          analytics: { title: "Диаграмма и Рейтинг", desc: "О нас, направления роста и рейтинг." }
         },
         en: {
           dashboard: { title: "Home", desc: "Main control workspace." },
@@ -1481,7 +1543,7 @@
           billing: { title: "Billing", desc: "Payments and cashier settlement." },
           kitchen: { title: "Kitchen", desc: "Kitchen dish preparation queue." },
           hall: { title: "Hall", desc: "Hall tables and seating layout." },
-          analytics: { title: "Chart & Ranking", desc: "About us, weaknesses, and competitor dates." }
+          analytics: { title: "Chart & Ranking", desc: "About us, growth roadmap, and ranking." }
         }
       };
 
@@ -1508,7 +1570,7 @@
           comp_title: "Raqobatchilar reytingi",
           comp_sub: "Har bir bandni bosib yaratilgan vaqti va ma’lumotini ko‘ring",
           audit_title: "Nazorat va Biz diagrammasi",
-          audit_sub: "«Biz» ustunini bosib biz haqimizda va kamchiliklarni ko‘ring",
+          audit_sub: "«Biz» ustunini bosib biz haqimizda va imkoniyatlarni ko‘ring",
           biz_lbl: "Biz"
         },
         ru: {
@@ -1533,7 +1595,7 @@
           comp_title: "Рейтинг конкурентов",
           comp_sub: "Нажмите на строку, чтобы увидеть дату создания и детали",
           audit_title: "Диаграмма контроля и «Мы»",
-          audit_sub: "Нажмите «Мы», чтобы узнать о нас и недостатках",
+          audit_sub: "Нажмите «Мы», чтобы узнать о нас и возможностях",
           biz_lbl: "Мы"
         },
         en: {
@@ -1558,7 +1620,7 @@
           comp_title: "Competitor Ranking",
           comp_sub: "Click any item to view founding date and details",
           audit_title: "Audit & Us Chart",
-          audit_sub: "Click “Us” to read about us and our weaknesses",
+          audit_sub: "Click “Us” to read about us and our capabilities",
           biz_lbl: "Us"
         }
       };
@@ -1569,12 +1631,18 @@
           "Navbatchi rol va kirish kodi": "Роль смены и код доступа",
           "Xavfsiz kirish": "Безопасный вход",
           "Smena roli": "Роль смены",
+          "Boshqaruvchi": "Управляющий",
+          "Ofitsiant": "Официант",
+          "Kassir": "Кассир",
+          "Oshpaz": "Повар",
           "Xodim ismi (ixtiyoriy)": "Имя сотрудника (необязательно)",
+          "Masalan: Jasur / Madina": "Например: Жасур / Мадина",
           "Kirish kodi (PIN)": "Код доступа (PIN)",
+          "4 xonali PIN-kod": "4-значный PIN-код",
           "Smena oynasini ochish": "Открыть окно смены",
+          "Smena boshlash va faoliyat darajangizga mos ishchi oynani ochish uchun rolni belgilang hamda shaxsiy PIN-kodni kiriting.": "Выберите роль и введите личный PIN-код, чтобы начать смену и открыть рабочий экран.",
           "Boshqaruv markazi": "Центр управления",
           "Hisobni yangilash": "Обновить расчёт",
-          "Ofitsiant": "Официант",
           "Kassa": "Касса",
           "Oshxona": "Кухня",
           "Zal": "Зал",
@@ -1588,12 +1656,18 @@
           "Navbatchi rol va kirish kodi": "Shift role and access code",
           "Xavfsiz kirish": "Secure sign-in",
           "Smena roli": "Shift role",
+          "Boshqaruvchi": "Manager",
+          "Ofitsiant": "Waiter",
+          "Kassir": "Cashier",
+          "Oshpaz": "Chef",
           "Xodim ismi (ixtiyoriy)": "Staff name (optional)",
+          "Masalan: Jasur / Madina": "Example: Jasur / Madina",
           "Kirish kodi (PIN)": "Access code (PIN)",
+          "4 xonali PIN-kod": "4-digit PIN code",
           "Smena oynasini ochish": "Open shift window",
+          "Smena boshlash va faoliyat darajangizga mos ishchi oynani ochish uchun rolni belgilang hamda shaxsiy PIN-kodni kiriting.": "Select your shift role and enter your personal PIN to start the shift and open your workspace.",
           "Boshqaruv markazi": "Control center",
           "Hisobni yangilash": "Refresh summary",
-          "Ofitsiant": "Waiter",
           "Kassa": "Billing",
           "Oshxona": "Kitchen",
           "Zal": "Hall",
@@ -1663,7 +1737,7 @@
 
         if (inspectorFlawsWrap && inspectorFlawsHeading && inspectorFlawsList) {
           if (Array.isArray(item.flaws) && item.flaws.length > 0) {
-            inspectorFlawsHeading.textContent = langPack.flawsHeading || "Kamchiliklarimiz:";
+            inspectorFlawsHeading.textContent = langPack.flawsHeading || "Rivojlanish yo‘nalishlarimiz:";
             inspectorFlawsList.innerHTML = "";
             item.flaws.forEach(function (flawText) {
               var li = document.createElement("li");
@@ -1842,7 +1916,7 @@
           var g = ctx.createLinearGradient(0, -6, 0, -len);
           g.addColorStop(0, accent);
           g.addColorStop(0.55, accent2);
-          g.addColorStop(1, "rgba(255,255,255,0.14)");
+          g.addColorStop(1, "rgba(255,255,255,0.16)");
 
           ctx.globalAlpha = fillAlpha;
           ctx.fillStyle = g;
@@ -1854,14 +1928,14 @@
           ctx.fill();
 
           ctx.globalAlpha = strokeAlpha;
-          ctx.strokeStyle = "rgba(255,255,255,0.52)";
+          ctx.strokeStyle = "rgba(255,255,255,0.58)";
           ctx.lineWidth = 1;
           ctx.stroke();
 
           ctx.beginPath();
           ctx.moveTo(0, -10);
           ctx.quadraticCurveTo(wid * 0.16, -len * 0.52, wid * 0.04, -len * 0.88);
-          ctx.strokeStyle = "rgba(255,255,255,0.34)";
+          ctx.strokeStyle = "rgba(255,255,255,0.38)";
           ctx.lineWidth = 0.9;
           ctx.stroke();
 
@@ -1872,31 +1946,31 @@
           var baseO = (o * Math.PI * 2) / 7 + Math.sin(timeSec * 0.65) * 0.06;
           var swayO = Math.sin(timeSec * 1.6 + o * 1.1) * 0.045;
           var lenO = 98 + Math.sin(timeSec * 1.3 + o * 1.7) * 4;
-          drawOrganicPetal(baseO, lenO, 34, swayO, 0.42, 0.52);
+          drawOrganicPetal(baseO, lenO, 34, swayO, 0.48, 0.56);
         }
 
         for (var m = 0; m < 7; m++) {
           var baseM = (m * Math.PI * 2) / 7 + Math.PI / 7 - Math.sin(timeSec * 0.65) * 0.05;
           var swayM = Math.cos(timeSec * 1.9 + m * 1.3) * 0.04;
           var lenM = 76 + Math.cos(timeSec * 1.5 + m * 1.4) * 3.5;
-          drawOrganicPetal(baseM, lenM, 27, swayM, 0.56, 0.64);
+          drawOrganicPetal(baseM, lenM, 27, swayM, 0.62, 0.68);
         }
 
         for (var k = 0; k < 5; k++) {
           var baseK = (k * Math.PI * 2) / 5 + 0.3;
           var swayK = Math.sin(timeSec * 2.2 + k) * 0.035;
-          drawOrganicPetal(baseK, 52, 19, swayK, 0.68, 0.75);
+          drawOrganicPetal(baseK, 52, 19, swayK, 0.74, 0.78);
         }
 
         ctx.save();
         ctx.translate(cx, cy);
         var corePulse = 23 + Math.sin(timeSec * 2.1) * 1.5;
         var coreGrad = ctx.createRadialGradient(-3, -3, 2, 0, 0, corePulse);
-        coreGrad.addColorStop(0, "rgba(255,255,255,0.88)");
+        coreGrad.addColorStop(0, "rgba(255,255,255,0.92)");
         coreGrad.addColorStop(0.6, accent2);
         coreGrad.addColorStop(1, accent);
 
-        ctx.globalAlpha = 0.84;
+        ctx.globalAlpha = 0.88;
         ctx.fillStyle = coreGrad;
         ctx.beginPath();
         ctx.arc(0, 0, corePulse, 0, Math.PI * 2);
@@ -1908,8 +1982,8 @@
           var px = Math.cos(sAng) * dist;
           var py = Math.sin(sAng) * dist;
 
-          ctx.globalAlpha = 0.72;
-          ctx.strokeStyle = "rgba(255,255,255,0.68)";
+          ctx.globalAlpha = 0.78;
+          ctx.strokeStyle = "rgba(255,255,255,0.72)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(0, 0);
@@ -1933,6 +2007,8 @@
       }
       requestAnimationFrame(animateScene);
 
+      var isTranslatingDom = false;
+
       function replaceTextInNode(node, map) {
         if (!node || !node.nodeValue) return;
         var original = node.nodeValue;
@@ -1942,31 +2018,56 @@
         }
       }
 
+      function applyMapToContainer(rootEl, map) {
+        if (!rootEl || !map) return;
+        var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+        var current;
+        while ((current = walker.nextNode())) {
+          replaceTextInNode(current, map);
+        }
+
+        rootEl.querySelectorAll("[placeholder]").forEach(function (el) {
+          var ph = el.getAttribute("placeholder");
+          if (ph && map[ph]) el.setAttribute("placeholder", map[ph]);
+        });
+
+        rootEl.querySelectorAll("[title]").forEach(function (el) {
+          var ti = el.getAttribute("title");
+          if (ti && map[ti]) el.setAttribute("title", map[ti]);
+        });
+      }
+
       function translatePageContent(lang) {
         if (!pageContentSlot) return;
-        if (!pageContentSlot.dataset.originalHtml) {
-          pageContentSlot.dataset.originalHtml = pageContentSlot.innerHTML;
-        }
-        pageContentSlot.innerHTML = pageContentSlot.dataset.originalHtml;
-
-        if (lang !== "uz" && WORD_MAP[lang]) {
-          var map = WORD_MAP[lang];
-          var walker = document.createTreeWalker(pageContentSlot, NodeFilter.SHOW_TEXT, null, false);
-          var current;
-          while ((current = walker.nextNode())) {
-            replaceTextInNode(current, map);
+        isTranslatingDom = true;
+        try {
+          if (!pageContentSlot.dataset.originalHtml) {
+            pageContentSlot.dataset.originalHtml = pageContentSlot.innerHTML;
           }
+          pageContentSlot.innerHTML = pageContentSlot.dataset.originalHtml;
 
-          pageContentSlot.querySelectorAll("[placeholder]").forEach(function (el) {
-            var ph = el.getAttribute("placeholder");
-            if (ph && map[ph]) el.setAttribute("placeholder", map[ph]);
-          });
-
-          pageContentSlot.querySelectorAll("[title]").forEach(function (el) {
-            var ti = el.getAttribute("title");
-            if (ti && map[ti]) el.setAttribute("title", map[ti]);
-          });
+          if (lang !== "uz" && WORD_MAP[lang]) {
+            applyMapToContainer(pageContentSlot, WORD_MAP[lang]);
+          }
+        } finally {
+          isTranslatingDom = false;
         }
+      }
+
+      if (pageContentSlot && window.MutationObserver) {
+        var domObserver = new MutationObserver(function () {
+          if (isTranslatingDom) return;
+          var curLang = getLang();
+          if (curLang !== "uz" && WORD_MAP[curLang]) {
+            isTranslatingDom = true;
+            try {
+              applyMapToContainer(pageContentSlot, WORD_MAP[curLang]);
+            } finally {
+              isTranslatingDom = false;
+            }
+          }
+        });
+        domObserver.observe(pageContentSlot, { childList: true, subtree: true });
       }
 
       function getLookLabel(look, dict) {
