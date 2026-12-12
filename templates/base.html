@@ -11,57 +11,115 @@
         var theme = savedTheme === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", theme);
 
+        var savedLook = localStorage.getItem("aurelia_look");
+        var validLooks = ["chocco_3d", "pearl_blue", "rose_bloom"];
+        var look = validLooks.indexOf(savedLook) !== -1 ? savedLook : "chocco_3d";
+        document.documentElement.setAttribute("data-look", look);
+
         var savedLang = localStorage.getItem("aurelia_lang");
         var lang = (savedLang === "en" || savedLang === "ru") ? savedLang : "uz";
         document.documentElement.setAttribute("lang", lang);
         document.documentElement.setAttribute("data-lang", lang);
-
-        var savedPalette = localStorage.getItem("aurelia_palette");
-        var palette = savedPalette === "pearl_blue" ? "pearl_blue" : "rose_pearl";
-        document.documentElement.setAttribute("data-palette", palette);
 
         if (localStorage.getItem("aurelia_sound") === null) {
           localStorage.setItem("aurelia_sound", "on");
         }
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.setAttribute("data-look", "chocco_3d");
         document.documentElement.setAttribute("lang", "uz");
         document.documentElement.setAttribute("data-lang", "uz");
-        document.documentElement.setAttribute("data-palette", "rose_pearl");
       }
     })();
   </script>
   <style>
     :root {
-      --bg: #181312;
-      --surface: #231c1a;
-      --surface-2: #2e2421;
-      --text: #fff9f5;
-      --muted: #d6c5bc;
-      --accent: #e06d53;
-      --accent-2: #f4b6c2;
+      --bg: #160e0b;
+      --surface: #231611;
+      --surface-2: #311f18;
+      --text: #fff8f2;
+      --muted: #dfc3ae;
+      --accent: #c86428;
+      --accent-2: #f3b26b;
       --ok: #34d399;
       --warn: #fbbf24;
       --danger: #fb7185;
-      --border: rgba(255, 249, 245, 0.14);
-      --panel-bg: rgba(34, 26, 25, 0.96);
-      --radius: 16px;
-      --rail-w: 236px;
+      --border: rgba(243, 178, 107, 0.24);
+      --panel-bg: rgba(31, 19, 15, 0.96);
+      --glow: rgba(200, 100, 40, 0.34);
+      --shadow-3d: 0 18px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 244, 232, 0.14);
+      --radius: 18px;
+      --rail-w: 244px;
     }
 
-    html[data-theme="light"] {
-      --bg: #fdf8fa;
+    html[data-look="pearl_blue"] {
+      --bg: #0b1924;
+      --surface: #122534;
+      --surface-2: #1a3347;
+      --text: #f2faff;
+      --muted: #b8d8ec;
+      --accent: #38bdf8;
+      --accent-2: #bae6fd;
+      --border: rgba(125, 211, 252, 0.3);
+      --panel-bg: rgba(14, 29, 42, 0.96);
+      --glow: rgba(56, 189, 248, 0.34);
+      --shadow-3d: 0 18px 36px rgba(3, 16, 28, 0.42), inset 0 1px 0 rgba(224, 242, 254, 0.22);
+    }
+
+    html[data-look="rose_bloom"] {
+      --bg: #1d0d16;
+      --surface: #2c1421;
+      --surface-2: #3b1b2d;
+      --text: #fff5fa;
+      --muted: #f0bfd4;
+      --accent: #ff5ca2;
+      --accent-2: #ffc2dc;
+      --border: rgba(255, 138, 186, 0.3);
+      --panel-bg: rgba(36, 16, 27, 0.96);
+      --glow: rgba(255, 92, 162, 0.34);
+      --shadow-3d: 0 18px 36px rgba(24, 5, 15, 0.42), inset 0 1px 0 rgba(255, 228, 240, 0.2);
+    }
+
+    html[data-theme="light"][data-look="chocco_3d"] {
+      --bg: #fbf4ee;
       --surface: #ffffff;
-      --surface-2: #f7eef2;
-      --text: #24191e;
-      --muted: #6f5b64;
-      --accent: #d9487d;
-      --accent-2: #0284c7;
-      --ok: #059669;
-      --warn: #d97706;
-      --danger: #e11d48;
-      --border: rgba(36, 25, 30, 0.12);
-      --panel-bg: rgba(255, 250, 252, 0.97);
+      --surface-2: #f4e5d8;
+      --text: #26150e;
+      --muted: #755242;
+      --accent: #9c4215;
+      --accent-2: #d97736;
+      --border: rgba(156, 66, 21, 0.2);
+      --panel-bg: rgba(255, 250, 246, 0.98);
+      --glow: rgba(156, 66, 21, 0.18);
+      --shadow-3d: 0 14px 28px rgba(72, 34, 16, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    html[data-theme="light"][data-look="pearl_blue"] {
+      --bg: #f0f9ff;
+      --surface: #ffffff;
+      --surface-2: #e0f2fe;
+      --text: #0f2537;
+      --muted: #496c85;
+      --accent: #0284c7;
+      --accent-2: #0369a1;
+      --border: rgba(2, 132, 199, 0.2);
+      --panel-bg: rgba(247, 252, 255, 0.98);
+      --glow: rgba(2, 132, 199, 0.18);
+      --shadow-3d: 0 14px 28px rgba(14, 72, 110, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    html[data-theme="light"][data-look="rose_bloom"] {
+      --bg: #fff5f9;
+      --surface: #ffffff;
+      --surface-2: #ffe4f0;
+      --text: #2b1120;
+      --muted: #7d4b65;
+      --accent: #db2777;
+      --accent-2: #be185d;
+      --border: rgba(219, 39, 119, 0.2);
+      --panel-bg: rgba(255, 249, 252, 0.98);
+      --glow: rgba(219, 39, 119, 0.18);
+      --shadow-3d: 0 14px 28px rgba(131, 24, 67, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     *, *::before, *::after {
@@ -72,11 +130,14 @@
       margin: 0;
       padding: 0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 86% 12%, var(--glow), transparent 44%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       max-width: 100%;
       overflow-x: clip;
+      transition: background 0.3s ease, color 0.25s ease;
     }
 
     a {
@@ -94,13 +155,13 @@
       z-index: 40;
       background: var(--panel-bg);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px 12px;
+      border-radius: 22px;
+      padding: 16px 13px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 14px 34px rgba(30, 14, 22, 0.24);
+      box-shadow: var(--shadow-3d), 0 0 26px var(--glow);
       overflow-y: auto;
     }
 
@@ -114,29 +175,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 6px;
+      padding: 4px 6px 12px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
     }
 
     .rail-title {
       font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.02em;
-      color: var(--text);
+      font-size: 1.14rem;
+      letter-spacing: 0.03em;
+      background: linear-gradient(135deg, var(--text), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .role-badge {
       padding: 6px 10px;
-      border-radius: 10px;
-      background: rgba(244, 182, 194, 0.16);
-      border: 1px solid rgba(244, 182, 194, 0.32);
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--accent-2);
       font-size: 0.76rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .rail-nav {
@@ -150,8 +214,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 11px;
-      border-radius: 11px;
+      padding: 9px 12px;
+      border-radius: 12px;
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--muted);
@@ -160,20 +224,22 @@
       cursor: pointer;
       width: 100%;
       text-align: left;
-      transition: transform 0.16s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .rail-link:hover {
       color: var(--text);
       background: var(--surface-2);
       border-color: var(--border);
+      transform: translateX(3px);
     }
 
     .rail-link.active {
-      color: var(--text);
-      background: linear-gradient(135deg, rgba(217, 72, 125, 0.24), rgba(56, 189, 248, 0.18));
-      border-color: rgba(244, 182, 194, 0.45);
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: rgba(255, 255, 255, 0.25);
       font-weight: 700;
+      box-shadow: 0 10px 22px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .lang-current-tag {
@@ -181,7 +247,7 @@
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 7px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: var(--text);
     }
 
@@ -190,7 +256,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 5px;
       padding: 6px;
-      border-radius: 11px;
+      border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
     }
@@ -211,8 +277,41 @@
     }
 
     .lang-opt.active {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #ffffff;
+    }
+
+    .look-switch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .look-pill-btn {
+      padding: 6px 5px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .look-pill-btn:hover {
+      transform: translateY(-1px);
+      color: var(--text);
+    }
+
+    .look-pill-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 14px var(--glow);
     }
 
     .rail-bottom {
@@ -238,22 +337,28 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .rail-btn:hover {
+      transform: translateY(-1px);
     }
 
     .rail-logout {
       grid-column: span 2;
-      background: linear-gradient(135deg, #db2777, #0284c7);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #ffffff;
       border: 0;
+      box-shadow: 0 8px 18px var(--glow);
     }
 
     .rail-author {
-      padding: 8px 9px;
-      border-radius: 11px;
+      padding: 8px 10px;
+      border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       font-size: 0.73rem;
@@ -262,10 +367,10 @@
     }
 
     .rail-author strong {
-      color: var(--text);
+      color: var(--accent-2);
     }
 
-    /* Noutbukda ortiqcha takroriy bo'lim chiziqlarini yashirish */
+    /* Noutbuk asosiy ish maydoni */
     .workspace-shell {
       margin-left: calc(var(--rail-w) + 28px);
       padding: 18px 22px 28px;
@@ -319,6 +424,13 @@
       border-radius: var(--radius);
       padding: 16px;
       min-width: 0;
+      box-shadow: var(--shadow-3d);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.34), 0 0 22px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .badge {
@@ -327,33 +439,46 @@
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 700;
-      background: rgba(244, 182, 194, 0.16);
+      background: var(--surface-2);
       color: var(--accent-2);
+      border: 1px solid var(--border);
     }
 
-    .badge.ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
-    .badge.warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
-    .badge.danger { background: rgba(251, 113, 133, 0.16); color: var(--danger); }
+    .badge.ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); border-color: transparent; }
+    .badge.warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); border-color: transparent; }
+    .badge.danger { background: rgba(251, 113, 133, 0.16); color: var(--danger); border-color: transparent; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 9px 15px;
+      border-radius: 11px;
       border: 0;
       font-weight: 700;
       font-size: 0.86rem;
       cursor: pointer;
-      background: linear-gradient(135deg, #db2777, #0284c7);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #ffffff;
+      box-shadow: 0 10px 22px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
     }
 
     .btn.secondary {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
+      box-shadow: none;
     }
 
     table {
@@ -380,71 +505,53 @@
       display: none;
     }
 
-    @keyframes pearlFlowerBreath {
+    @keyframes grandFlowerPulse {
       0%, 100% {
-        transform: scale(0.97) rotate(-1.5deg);
+        transform: scale(0.97) rotate(-2deg);
       }
       50% {
-        transform: scale(1.04) rotate(1.8deg);
+        transform: scale(1.04) rotate(2.2deg);
       }
     }
 
-    @keyframes petalFloatGentle {
-      0%, 100% {
-        transform: translateY(0px) rotate(-0.8deg);
+    @keyframes haloSpinSlow {
+      0% {
+        transform: rotate(0deg) scale(0.98);
       }
       50% {
-        transform: translateY(-2px) rotate(0.9deg);
+        transform: rotate(180deg) scale(1.04);
+      }
+      100% {
+        transform: rotate(360deg) scale(0.98);
       }
     }
 
-    @keyframes petalDropAway {
+    @keyframes petalSway {
+      0%, 100% {
+        transform: translateY(0px) rotate(-1deg);
+      }
+      50% {
+        transform: translateY(-2.5px) rotate(1.1deg);
+      }
+    }
+
+    @keyframes petalFallDown {
       0% {
         opacity: 1;
         transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
       }
       45% {
-        opacity: 0.85;
-        transform: translate3d(10px, 46px, 0) rotate(16deg) scale(0.95);
+        opacity: 0.88;
+        transform: translate3d(12px, 50px, 0) rotate(18deg) scale(0.94);
       }
       100% {
         opacity: 0;
-        transform: translate3d(22px, 128px, 0) rotate(32deg) scale(0.78);
+        transform: translate3d(24px, 136px, 0) rotate(36deg) scale(0.75);
       }
     }
 
-    @keyframes ambientPearlDrift {
-      0%, 100% {
-        background-position: 0% 0%, 100% 100%, 50% 50%;
-      }
-      50% {
-        background-position: 100% 15%, 0% 85%, 50% 50%;
-      }
-    }
-
-    /* TELEFON KO'RINISHI (qora rang aralashmagan, pushti + marvarid moviy) */
+    /* TELEFON KO'RINISHI */
     @media (max-width: 820px) {
-      html, body {
-        background-size: 160% 160% !important;
-        animation: ambientPearlDrift 11s ease-in-out infinite;
-      }
-
-      html[data-palette="rose_pearl"] body {
-        background:
-          radial-gradient(circle at 18% 16%, rgba(255, 182, 213, 0.42), transparent 48%),
-          radial-gradient(circle at 84% 24%, rgba(165, 243, 252, 0.38), transparent 46%),
-          linear-gradient(160deg, #ffeef6 0%, #f4e8ff 52%, #e6f6ff 100%) !important;
-        color: #2c1624;
-      }
-
-      html[data-palette="pearl_blue"] body {
-        background:
-          radial-gradient(circle at 20% 18%, rgba(125, 211, 252, 0.46), transparent 48%),
-          radial-gradient(circle at 82% 76%, rgba(251, 207, 232, 0.42), transparent 50%),
-          linear-gradient(160deg, #e8f7ff 0%, #eef4ff 52%, #fff0f7 100%) !important;
-        color: #162333;
-      }
-
       .mobile-top-bar {
         position: fixed;
         top: 8px;
@@ -456,23 +563,19 @@
         justify-content: space-between;
         gap: 6px;
         padding: 7px 10px;
-        border-radius: 15px;
-        background: rgba(255, 255, 255, 0.84);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(236, 72, 153, 0.28);
-        box-shadow: 0 8px 22px rgba(219, 39, 119, 0.14);
+        border-radius: 16px;
+        background: var(--panel-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-3d);
       }
 
       .mobile-top-brand {
         font-weight: 800;
-        font-size: 0.92rem;
-        color: #be185d;
+        font-size: 0.94rem;
+        color: var(--accent-2);
         white-space: nowrap;
-      }
-
-      html[data-palette="pearl_blue"] .mobile-top-brand {
-        color: #0369a1;
       }
 
       .mobile-top-actions {
@@ -481,21 +584,29 @@
         gap: 4px;
       }
 
-      .m-btn {
-        padding: 5px 7px;
-        border-radius: 9px;
-        border: 1px solid rgba(219, 39, 119, 0.24);
-        background: rgba(255, 255, 255, 0.9);
-        color: #3b1d2e;
+      .m-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-width: 30px;
+        height: 30px;
+        padding: 0 7px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
         font-size: 0.7rem;
-        font-weight: 700;
+        font-weight: 800;
         cursor: pointer;
         white-space: nowrap;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       }
 
-      html[data-palette="pearl_blue"] .m-btn {
-        border-color: rgba(2, 132, 199, 0.28);
-        color: #162a3d;
+      .m-icon-btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
       }
 
       .mobile-menu-fab {
@@ -506,16 +617,19 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 50px;
-        height: 50px;
+        width: 52px;
+        height: 52px;
         border-radius: 999px;
-        border: 1.5px solid rgba(255, 255, 255, 0.85);
-        background: linear-gradient(135deg, #f472b6, #38bdf8);
+        border: 1.5px solid rgba(255, 255, 255, 0.65);
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
         color: #ffffff;
-        font-size: 1.1rem;
-        font-weight: 800;
-        box-shadow: 0 10px 24px rgba(236, 72, 153, 0.34);
+        box-shadow: 0 14px 28px var(--glow), inset 0 2px 5px rgba(255, 255, 255, 0.45);
         cursor: pointer;
+      }
+
+      .mobile-menu-fab svg {
+        width: 22px;
+        height: 22px;
       }
 
       .mobile-backdrop {
@@ -523,28 +637,23 @@
         position: fixed;
         inset: 0;
         z-index: 50;
-        background: rgba(255, 240, 247, 0.45);
-        backdrop-filter: blur(3px);
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(2px);
       }
 
       .mobile-backdrop.is-open {
         display: block;
       }
 
-      /* Chap menyu: nafis gul barglari ustida bo'limlar */
       .side-rail {
         top: 10px;
         left: 8px;
         bottom: 10px;
-        width: 236px;
-        max-width: 78vw;
-        border-radius: 22px;
+        width: 242px;
+        max-width: 80vw;
+        border-radius: 24px;
         z-index: 60;
-        background: linear-gradient(165deg, rgba(255, 228, 240, 0.96), rgba(224, 242, 254, 0.96));
-        border: 1px solid rgba(244, 114, 182, 0.38);
-        box-shadow: 12px 0 30px rgba(236, 72, 153, 0.2);
-        color: #2d1826;
-        transform: translateX(-112%);
+        transform: translateX(-114%);
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
@@ -552,53 +661,33 @@
         transform: translateX(0);
       }
 
-      .side-rail .rail-title,
-      .side-rail .rail-author strong {
-        color: #9d174d;
-      }
-
-      html[data-palette="pearl_blue"] .side-rail .rail-title,
-      html[data-palette="pearl_blue"] .side-rail .rail-author strong {
-        color: #075985;
-      }
-
       .side-rail .rail-link {
         padding: 10px 14px;
-        border-radius: 4px 24px 8px 24px;
-        background: linear-gradient(135deg, rgba(255, 182, 213, 0.78), rgba(186, 230, 253, 0.78));
-        border: 1px solid rgba(255, 255, 255, 0.88);
-        color: #2b1422;
+        border-radius: 4px 26px 9px 26px;
+        background: linear-gradient(135deg, var(--surface-2), rgba(255, 255, 255, 0.08));
+        border: 1px solid var(--border);
+        color: var(--text);
         font-weight: 700;
-        box-shadow: 0 6px 14px rgba(236, 72, 153, 0.16);
-        animation: petalFloatGentle 4.2s ease-in-out infinite;
+        box-shadow: 0 8px 18px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        animation: petalSway 4.2s ease-in-out infinite;
       }
 
       .side-rail .rail-link:nth-child(even) {
-        border-radius: 24px 4px 24px 8px;
-        background: linear-gradient(135deg, rgba(186, 230, 253, 0.82), rgba(251, 207, 232, 0.82));
-        animation-delay: 0.3s;
+        border-radius: 26px 4px 26px 9px;
+        animation-delay: 0.35s;
       }
 
       .side-rail .rail-link.active {
-        background: linear-gradient(135deg, #f472b6, #38bdf8);
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
         color: #ffffff;
-        border-color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.65);
       }
 
       .side-rail .rail-link.is-petal-shedding {
-        animation: petalDropAway 0.52s cubic-bezier(0.32, 0, 0.67, 1) forwards !important;
+        animation: petalFallDown 0.54s cubic-bezier(0.32, 0, 0.67, 1) forwards !important;
         pointer-events: none;
       }
 
-      .side-rail .rail-btn,
-      .side-rail .rail-author,
-      .side-rail .lang-box {
-        background: rgba(255, 255, 255, 0.76);
-        border-color: rgba(244, 114, 182, 0.28);
-        color: #2d1826;
-      }
-
-      /* Rolga kirgach o'rtada mukammal gul ustida faqat Aurelia so'zi */
       body.is-role-home-mobile .container > *:not(.mobile-center-flower) {
         display: none !important;
       }
@@ -608,51 +697,55 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        min-height: calc(100vh - 110px);
+        min-height: calc(100vh - 104px);
       }
 
       .mobile-center-flower {
         display: none;
       }
 
-      .flower-medallion {
+      .grand-flower-stage {
         position: relative;
-        width: 246px;
-        height: 246px;
+        width: 286px;
+        height: 286px;
         display: grid;
         place-items: center;
-        animation: pearlFlowerBreath 5s ease-in-out infinite;
+        animation: grandFlowerPulse 5.2s ease-in-out infinite;
       }
 
-      .flower-svg {
+      .grand-flower-halo {
+        position: absolute;
+        inset: 6px;
+        border-radius: 999px;
+        background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+        animation: haloSpinSlow 14s linear infinite;
+        pointer-events: none;
+      }
+
+      .grand-flower-svg {
+        position: relative;
+        z-index: 1;
         width: 100%;
         height: 100%;
-        filter: drop-shadow(0 14px 28px rgba(236, 72, 153, 0.28));
+        filter: drop-shadow(0 18px 34px var(--glow));
       }
 
-      .flower-word-only {
+      .grand-flower-title {
         position: relative;
         z-index: 2;
         font-family: Georgia, "Times New Roman", serif;
         font-style: italic;
         font-weight: 700;
-        font-size: 2rem;
-        letter-spacing: 0.03em;
+        font-size: 2.25rem;
+        letter-spacing: 0.04em;
         color: #ffffff;
-        text-shadow: 0 2px 12px rgba(219, 39, 119, 0.65), 0 0 18px rgba(56, 189, 248, 0.55);
+        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45), 0 0 22px var(--glow);
       }
 
       .workspace-shell {
         margin-left: 0;
         width: 100%;
-        padding: 58px 12px 82px;
-      }
-
-      .card {
-        background: rgba(255, 255, 255, 0.86);
-        color: #24191e;
-        border: 1px solid rgba(236, 72, 153, 0.22);
-        box-shadow: 0 8px 22px rgba(236, 72, 153, 0.08);
+        padding: 58px 12px 84px;
       }
 
       .grid {
@@ -666,17 +759,43 @@
   <header class="mobile-top-bar" aria-label="Aurelia">
     <span class="mobile-top-brand">Aurelia</span>
     <div class="mobile-top-actions">
-      <button type="button" class="m-btn" id="mobileSoundBtn">♪</button>
-      <button type="button" class="m-btn" id="mobileThemeBtn">☀/☾</button>
-      <button type="button" class="m-btn" id="mobilePaletteBtn">✿/❄</button>
-      <button type="button" class="m-btn" id="mobileLangBtn">UZ</button>
+      <button type="button" class="m-icon-btn" id="mobileSoundBtn" title="Ovoz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+      </button>
+      <button type="button" class="m-icon-btn" id="mobileThemeBtn" title="Rejim">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
+        </svg>
+      </button>
+      <button type="button" class="m-icon-btn" id="mobileLookBtn" title="Ko'rinish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+      <button type="button" class="m-icon-btn" id="mobileLangBtn" title="Til">UZ</button>
       {% if current_role_key %}
-        <a href="/role-logout/" class="m-btn" id="mobileExitBtn">↩</a>
+        <a href="/role-logout/" class="m-icon-btn" id="mobileExitBtn" title="Chiqish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </a>
       {% endif %}
     </div>
   </header>
 
-  <button type="button" class="mobile-menu-fab" id="mobileMenuBtn" aria-label="Aurelia">☰</button>
+  <button type="button" class="mobile-menu-fab" id="mobileMenuBtn" aria-label="Aurelia">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <line x1="4" y1="7" x2="20" y2="7"/>
+      <line x1="4" y1="12" x2="20" y2="12"/>
+      <line x1="4" y1="17" x2="20" y2="17"/>
+    </svg>
+  </button>
+
   <div class="mobile-backdrop" id="mobileBackdrop"></div>
 
   <aside class="side-rail" id="sideRail" aria-label="Aurelia">
@@ -722,13 +841,18 @@
           <button type="button" class="lang-opt" data-lang-choice="en">EN</button>
         </div>
       </nav>
+
+      <div class="look-switch-grid" aria-label="Ko'rinishlar">
+        <button type="button" class="look-pill-btn" data-look-choice="chocco_3d" id="lookChoccoBtn">Chocco 3D</button>
+        <button type="button" class="look-pill-btn" data-look-choice="pearl_blue" id="lookBlueBtn">Marvarid</button>
+        <button type="button" class="look-pill-btn" data-look-choice="rose_bloom" id="lookRoseBtn">Pushti</button>
+      </div>
     </div>
 
     <div class="rail-bottom">
       <div class="rail-controls">
         <button type="button" class="rail-btn" id="railSoundBtn">Ovoz: Yon</button>
         <button type="button" class="rail-btn" id="railThemeBtn">Kunduzgi</button>
-        <button type="button" class="rail-btn" style="grid-column: span 2;" id="railPaletteBtn">Pushti / Marvarid moviy</button>
         {% if current_role_key %}
           <a href="/role-logout/" class="rail-logout" id="railLogoutBtn">Chiqish</a>
         {% endif %}
@@ -743,38 +867,48 @@
   <div class="workspace-shell">
     <main class="container" id="appContainer">
       <div class="mobile-center-flower" aria-hidden="true">
-        <div class="flower-medallion">
-          <svg class="flower-svg" viewBox="0 0 240 240">
+        <div class="grand-flower-stage">
+          <div class="grand-flower-halo"></div>
+          <svg class="grand-flower-svg" viewBox="0 0 280 280">
             <defs>
-              <linearGradient id="aureliaPetalGradA" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff9ec7" />
-                <stop offset="55%" stop-color="#f472b6" />
-                <stop offset="100%" stop-color="#bae6fd" />
+              <linearGradient id="grandPetalOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="100%" stop-color="var(--accent-2)" />
               </linearGradient>
-              <linearGradient id="aureliaPetalGradB" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#e0f2fe" />
-                <stop offset="55%" stop-color="#7dd3fc" />
-                <stop offset="100%" stop-color="#fbcfe8" />
+              <linearGradient id="grandPetalInner" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-2)" />
+                <stop offset="100%" stop-color="#ffffff" />
               </linearGradient>
-              <radialGradient id="aureliaCoreGrad" cx="50%" cy="50%" r="55%">
+              <radialGradient id="grandCore" cx="50%" cy="50%" r="55%">
                 <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="65%" stop-color="#fbcfe8" />
-                <stop offset="100%" stop-color="#f472b6" />
+                <stop offset="65%" stop-color="var(--accent-2)" />
+                <stop offset="100%" stop-color="var(--accent)" />
               </radialGradient>
             </defs>
-            <g transform="translate(120,120)">
-              <ellipse cx="0" cy="-64" rx="28" ry="44" fill="url(#aureliaPetalGradA)" />
-              <ellipse cx="0" cy="64" rx="28" ry="44" fill="url(#aureliaPetalGradA)" />
-              <ellipse cx="-64" cy="0" rx="44" ry="28" fill="url(#aureliaPetalGradB)" />
-              <ellipse cx="64" cy="0" rx="44" ry="28" fill="url(#aureliaPetalGradB)" />
-              <ellipse cx="-45" cy="-45" rx="26" ry="42" transform="rotate(-45 -45 -45)" fill="url(#aureliaPetalGradB)" />
-              <ellipse cx="45" cy="-45" rx="26" ry="42" transform="rotate(45 45 -45)" fill="url(#aureliaPetalGradA)" />
-              <ellipse cx="-45" cy="45" rx="26" ry="42" transform="rotate(45 -45 45)" fill="url(#aureliaPetalGradA)" />
-              <ellipse cx="45" cy="45" rx="26" ry="42" transform="rotate(-45 45 45)" fill="url(#aureliaPetalGradB)" />
-              <circle cx="0" cy="0" r="46" fill="url(#aureliaCoreGrad)" />
+            <g transform="translate(140,140)">
+              <ellipse cx="0" cy="-78" rx="30" ry="48" fill="url(#grandPetalOuter)" opacity="0.92" />
+              <ellipse cx="0" cy="78" rx="30" ry="48" fill="url(#grandPetalOuter)" opacity="0.92" />
+              <ellipse cx="-78" cy="0" rx="48" ry="30" fill="url(#grandPetalOuter)" opacity="0.92" />
+              <ellipse cx="78" cy="0" rx="48" ry="30" fill="url(#grandPetalOuter)" opacity="0.92" />
+              <ellipse cx="-55" cy="-55" rx="28" ry="46" transform="rotate(-45 -55 -55)" fill="url(#grandPetalOuter)" opacity="0.88" />
+              <ellipse cx="55" cy="-55" rx="28" ry="46" transform="rotate(45 55 -55)" fill="url(#grandPetalOuter)" opacity="0.88" />
+              <ellipse cx="-55" cy="55" rx="28" ry="46" transform="rotate(45 -55 55)" fill="url(#grandPetalOuter)" opacity="0.88" />
+              <ellipse cx="55" cy="55" rx="28" ry="46" transform="rotate(-45 55 55)" fill="url(#grandPetalOuter)" opacity="0.88" />
+
+              <ellipse cx="0" cy="-48" rx="22" ry="34" fill="url(#grandPetalInner)" />
+              <ellipse cx="0" cy="48" rx="22" ry="34" fill="url(#grandPetalInner)" />
+              <ellipse cx="-48" cy="0" rx="34" ry="22" fill="url(#grandPetalInner)" />
+              <ellipse cx="48" cy="0" rx="34" ry="22" fill="url(#grandPetalInner)" />
+              <ellipse cx="-34" cy="-34" rx="20" ry="32" transform="rotate(-45 -34 -34)" fill="url(#grandPetalInner)" />
+              <ellipse cx="34" cy="-34" rx="20" ry="32" transform="rotate(45 34 -34)" fill="url(#grandPetalInner)" />
+              <ellipse cx="-34" cy="34" rx="20" ry="32" transform="rotate(45 -34 34)" fill="url(#grandPetalInner)" />
+              <ellipse cx="34" cy="34" rx="20" ry="32" transform="rotate(-45 34 34)" fill="url(#grandPetalInner)" />
+
+              <circle cx="0" cy="0" r="52" fill="url(#grandCore)" />
+              <circle cx="0" cy="0" r="46" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" stroke-dasharray="4 4" />
             </g>
           </svg>
-          <span class="flower-word-only">Aurelia</span>
+          <span class="grand-flower-title">Aurelia</span>
         </div>
       </div>
 
@@ -791,8 +925,7 @@
       var railSoundBtn = document.getElementById("railSoundBtn");
       var mobileThemeBtn = document.getElementById("mobileThemeBtn");
       var railThemeBtn = document.getElementById("railThemeBtn");
-      var mobilePaletteBtn = document.getElementById("mobilePaletteBtn");
-      var railPaletteBtn = document.getElementById("railPaletteBtn");
+      var mobileLookBtn = document.getElementById("mobileLookBtn");
       var mobileLangBtn = document.getElementById("mobileLangBtn");
       var mobileExitBtn = document.getElementById("mobileExitBtn");
       var railLogoutBtn = document.getElementById("railLogoutBtn");
@@ -801,6 +934,8 @@
       var railLangTag = document.getElementById("railLangTag");
       var authorNote = document.getElementById("authorNote");
       var appContainer = document.getElementById("appContainer");
+
+      var LOOK_ORDER = ["chocco_3d", "pearl_blue", "rose_bloom"];
 
       var UI_TEXT = {
         uz: {
@@ -814,7 +949,9 @@
           sound_off: "Ovoz: O‘ch",
           theme_to_light: "Kunduzgi",
           theme_to_dark: "Tungi",
-          palette_label: "Pushti / Marvarid moviy",
+          look_chocco: "Chocco 3D",
+          look_blue: "Marvarid",
+          look_rose: "Pushti",
           logout: "Chiqish",
           author: "<strong>Aurelia:</strong> Muallif tomonidan yaratilgan."
         },
@@ -829,7 +966,9 @@
           sound_off: "Звук: Выкл",
           theme_to_light: "Дневной",
           theme_to_dark: "Ночной",
-          palette_label: "Розовый / Жемчужный",
+          look_chocco: "Шоко 3D",
+          look_blue: "Жемчуг",
+          look_rose: "Розовый",
           logout: "Выход",
           author: "<strong>Aurelia:</strong> Создано автором проекта."
         },
@@ -844,7 +983,9 @@
           sound_off: "Sound: Off",
           theme_to_light: "Light",
           theme_to_dark: "Dark",
-          palette_label: "Rose / Pearl Blue",
+          look_chocco: "Chocco 3D",
+          look_blue: "Pearl Blue",
+          look_rose: "Rose Bloom",
           logout: "Exit",
           author: "<strong>Aurelia:</strong> Created by the project author."
         }
@@ -889,8 +1030,9 @@
         return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
       }
 
-      function getPalette() {
-        return document.documentElement.getAttribute("data-palette") === "pearl_blue" ? "pearl_blue" : "rose_pearl";
+      function getLook() {
+        var cur = document.documentElement.getAttribute("data-look");
+        return LOOK_ORDER.indexOf(cur) !== -1 ? cur : "chocco_3d";
       }
 
       function isSoundOn() {
@@ -910,9 +1052,9 @@
           var osc = ctx.createOscillator();
           var gain = ctx.createGain();
           osc.type = "triangle";
-          var f = freq || 680;
+          var f = freq || 700;
           osc.frequency.setValueAtTime(f, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(f * 1.22, ctx.currentTime + 0.09);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.24, ctx.currentTime + 0.09);
           gain.gain.setValueAtTime(0.06, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 0.14);
           osc.connect(gain);
@@ -954,17 +1096,25 @@
       function renderAll() {
         var lang = getLang();
         var theme = getTheme();
+        var look = getLook();
         var sound = isSoundOn();
         var dict = UI_TEXT[lang] || UI_TEXT.uz;
 
         document.documentElement.setAttribute("lang", lang);
         document.documentElement.setAttribute("data-lang", lang);
+        document.documentElement.setAttribute("data-look", look);
 
         if (railLangTag) railLangTag.textContent = lang.toUpperCase();
         if (mobileLangBtn) mobileLangBtn.textContent = lang.toUpperCase();
         if (authorNote) authorNote.innerHTML = dict.author;
         if (railLogoutBtn) railLogoutBtn.textContent = dict.logout;
-        if (railPaletteBtn) railPaletteBtn.textContent = dict.palette_label;
+
+        var choccoBtn = document.getElementById("lookChoccoBtn");
+        var blueBtn = document.getElementById("lookBlueBtn");
+        var roseBtn = document.getElementById("lookRoseBtn");
+        if (choccoBtn) choccoBtn.textContent = dict.look_chocco;
+        if (blueBtn) blueBtn.textContent = dict.look_blue;
+        if (roseBtn) roseBtn.textContent = dict.look_rose;
 
         var themeTxt = theme === "light" ? dict.theme_to_dark : dict.theme_to_light;
         if (railThemeBtn) railThemeBtn.textContent = themeTxt;
@@ -979,6 +1129,10 @@
 
         document.querySelectorAll("[data-lang-choice]").forEach(function (btn) {
           btn.classList.toggle("active", btn.getAttribute("data-lang-choice") === lang);
+        });
+
+        document.querySelectorAll("[data-look-choice]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-look-choice") === look);
         });
 
         translatePageContent(lang);
@@ -999,12 +1153,17 @@
         renderAll();
       }
 
-      function togglePalette() {
-        var next = getPalette() === "pearl_blue" ? "rose_pearl" : "pearl_blue";
-        document.documentElement.setAttribute("data-palette", next);
-        try { localStorage.setItem("aurelia_palette", next); } catch (e) {}
-        playPleasantSound(820);
+      function setLook(nextLook) {
+        if (LOOK_ORDER.indexOf(nextLook) === -1) nextLook = "chocco_3d";
+        document.documentElement.setAttribute("data-look", nextLook);
+        try { localStorage.setItem("aurelia_look", nextLook); } catch (e) {}
+        playPleasantSound(800);
         renderAll();
+      }
+
+      function cycleLook() {
+        var idx = LOOK_ORDER.indexOf(getLook());
+        setLook(LOOK_ORDER[(idx + 1) % LOOK_ORDER.length]);
       }
 
       function setLanguage(nextLang) {
@@ -1032,8 +1191,13 @@
       if (railSoundBtn) railSoundBtn.addEventListener("click", toggleSound);
       if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
       if (railThemeBtn) railThemeBtn.addEventListener("click", toggleTheme);
-      if (mobilePaletteBtn) mobilePaletteBtn.addEventListener("click", togglePalette);
-      if (railPaletteBtn) railPaletteBtn.addEventListener("click", togglePalette);
+      if (mobileLookBtn) mobileLookBtn.addEventListener("click", cycleLook);
+
+      document.querySelectorAll("[data-look-choice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLook(btn.getAttribute("data-look-choice"));
+        });
+      });
 
       if (langToggleBtn && langBox) {
         langToggleBtn.addEventListener("click", function () {
@@ -1056,7 +1220,6 @@
         });
       });
 
-      /* Telefonda bo'lim bosilganda barg tushib ketadi, keyin sahifaga o'tadi */
       document.querySelectorAll(".side-rail .rail-link[href]").forEach(function (link) {
         link.addEventListener("click", function (ev) {
           var href = link.getAttribute("href");
@@ -1067,7 +1230,7 @@
             link.classList.add("is-petal-shedding");
             setTimeout(function () {
               window.location.href = href;
-            }, 460);
+            }, 480);
           } else {
             playPleasantSound(660);
           }
@@ -1075,7 +1238,7 @@
       });
 
       document.addEventListener("pointerdown", function (ev) {
-        var target = ev.target.closest("button, a.btn, .rail-btn, .m-btn, .mobile-menu-fab");
+        var target = ev.target.closest("button, a.btn, .rail-btn, .m-icon-btn, .mobile-menu-fab, .look-pill-btn");
         if (target && !target.classList.contains("rail-link")) {
           playPleasantSound(700);
         }
