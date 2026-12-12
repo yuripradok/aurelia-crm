@@ -49,6 +49,7 @@
       --muted: #d6b8a4;
       --accent: #d97736;
       --accent-2: #f7be83;
+      --btn-text: #ffffff;
       --ok: #38c17d;
       --warn: #ebb03e;
       --danger: #e85d75;
@@ -68,6 +69,7 @@
       --muted: #b5d6ee;
       --accent: #36aee3;
       --accent-2: #a5e3ff;
+      --btn-text: #ffffff;
       --border: rgba(165, 227, 255, 0.25);
       --panel-bg: rgba(14, 31, 47, 0.96);
       --glow: rgba(54, 174, 227, 0.3);
@@ -82,6 +84,7 @@
       --muted: #e4bad0;
       --accent: #e06397;
       --accent-2: #f9bdd6;
+      --btn-text: #ffffff;
       --border: rgba(249, 189, 214, 0.25);
       --panel-bg: rgba(38, 17, 28, 0.96);
       --glow: rgba(224, 99, 151, 0.3);
@@ -94,11 +97,12 @@
       --surface-2: #e8d5c5;
       --text: #29170f;
       --muted: #6e4e3e;
-      --accent: #a64f1d;
-      --accent-2: #d37c3f;
-      --border: rgba(166, 79, 29, 0.2);
+      --accent: #8f3e12;
+      --accent-2: #b85822;
+      --btn-text: #ffffff;
+      --border: rgba(143, 62, 18, 0.24);
       --panel-bg: rgba(250, 243, 236, 0.98);
-      --glow: rgba(166, 79, 29, 0.16);
+      --glow: rgba(143, 62, 18, 0.16);
       --shadow-soft: 0 10px 24px rgba(58, 30, 14, 0.1), inset 0 1px 0 rgba(255, 252, 248, 0.8);
     }
 
@@ -108,11 +112,12 @@
       --surface-2: #d0e5f2;
       --text: #102536;
       --muted: #42637c;
-      --accent: #1b79ad;
-      --accent-2: #4ca9da;
-      --border: rgba(27, 121, 173, 0.2);
+      --accent: #145f8a;
+      --accent-2: #247fb3;
+      --btn-text: #ffffff;
+      --border: rgba(20, 95, 138, 0.24);
       --panel-bg: rgba(242, 249, 254, 0.98);
-      --glow: rgba(27, 121, 173, 0.16);
+      --glow: rgba(20, 95, 138, 0.16);
       --shadow-soft: 0 10px 24px rgba(16, 48, 72, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
@@ -122,11 +127,12 @@
       --surface-2: #ebd0e1;
       --text: #2c1320;
       --muted: #70475c;
-      --accent: #bd4376;
-      --accent-2: #e27da9;
-      --border: rgba(189, 67, 118, 0.2);
+      --accent: #9e2d5c;
+      --accent-2: #c44579;
+      --btn-text: #ffffff;
+      --border: rgba(158, 45, 92, 0.24);
       --panel-bg: rgba(252, 243, 248, 0.98);
-      --glow: rgba(189, 67, 118, 0.16);
+      --glow: rgba(158, 45, 92, 0.16);
       --shadow-soft: 0 10px 24px rgba(66, 22, 43, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
@@ -441,11 +447,12 @@
 
     .rail-author strong { color: var(--accent-2); }
 
+    /* Yozuv va oynalarni yuqoriga ko'tarish */
     .workspace-shell {
       position: relative;
       z-index: 2;
       margin-left: calc(var(--rail-w) + 28px);
-      padding: 18px 22px 36px;
+      padding: 8px 22px 28px;
       min-height: 100vh;
       isolation: isolate;
     }
@@ -463,13 +470,47 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 12px;
     }
 
     .section-frame {
       clear: both;
       position: relative;
       z-index: 1;
+    }
+
+    .page-content-slot > *:first-child {
+      margin-top: 0 !important;
+    }
+
+    /* Tugmalar: oq fon ustida oq yozuv bo'lmasligi uchun aniq kontrast */
+    .btn,
+    button[type="submit"].btn,
+    .workspace-shell .btn,
+    .workspace-shell button[type="submit"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text) !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px var(--glow);
+    }
+
+    .btn.secondary,
+    .workspace-shell .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text) !important;
+      text-shadow: none;
+      border: 1px solid var(--border);
+      box-shadow: none;
     }
 
     .diagram-rating-section {
@@ -840,20 +881,20 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 6px 0 8px;
+        padding: 2px 0 4px;
       }
 
       .botanical-canvas-box {
         position: relative;
-        width: 300px;
-        height: 300px;
+        width: 260px;
+        height: 260px;
         display: grid;
         place-items: center;
       }
 
       #aureliaBotanicalCanvas {
-        width: 300px;
-        height: 300px;
+        width: 260px;
+        height: 260px;
         display: block;
       }
 
@@ -862,7 +903,7 @@
         font-family: Georgia, "Times New Roman", serif;
         font-style: italic;
         font-weight: 700;
-        font-size: 1.7rem;
+        font-size: 1.55rem;
         letter-spacing: 0.04em;
         color: #ffffff;
         text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65), 0 0 18px var(--glow);
@@ -933,7 +974,7 @@
       .workspace-shell {
         margin-left: 0;
         width: 100%;
-        padding: 58px 12px 84px;
+        padding: 48px 12px 76px;
       }
 
       .analytics-top-grid {
@@ -1082,7 +1123,7 @@
     <main class="container" id="appContainer">
       <div class="section-frame botanical-flower-wrap" aria-hidden="true">
         <div class="botanical-canvas-box">
-          <canvas id="aureliaBotanicalCanvas" width="300" height="300"></canvas>
+          <canvas id="aureliaBotanicalCanvas" width="260" height="260"></canvas>
           <span class="botanical-emblem-label">Aurelia</span>
         </div>
       </div>
@@ -1816,26 +1857,26 @@
         for (var o = 0; o < 7; o++) {
           var baseO = (o * Math.PI * 2) / 7 + Math.sin(timeSec * 0.65) * 0.06;
           var swayO = Math.sin(timeSec * 1.6 + o * 1.1) * 0.045;
-          var lenO = 114 + Math.sin(timeSec * 1.3 + o * 1.7) * 5;
-          drawOrganicPetal(baseO, lenO, 39, swayO, 0.42, 0.52);
+          var lenO = 98 + Math.sin(timeSec * 1.3 + o * 1.7) * 4;
+          drawOrganicPetal(baseO, lenO, 34, swayO, 0.42, 0.52);
         }
 
         for (var m = 0; m < 7; m++) {
           var baseM = (m * Math.PI * 2) / 7 + Math.PI / 7 - Math.sin(timeSec * 0.65) * 0.05;
           var swayM = Math.cos(timeSec * 1.9 + m * 1.3) * 0.04;
-          var lenM = 88 + Math.cos(timeSec * 1.5 + m * 1.4) * 4;
-          drawOrganicPetal(baseM, lenM, 31, swayM, 0.56, 0.64);
+          var lenM = 76 + Math.cos(timeSec * 1.5 + m * 1.4) * 3.5;
+          drawOrganicPetal(baseM, lenM, 27, swayM, 0.56, 0.64);
         }
 
         for (var k = 0; k < 5; k++) {
           var baseK = (k * Math.PI * 2) / 5 + 0.3;
           var swayK = Math.sin(timeSec * 2.2 + k) * 0.035;
-          drawOrganicPetal(baseK, 60, 22, swayK, 0.68, 0.75);
+          drawOrganicPetal(baseK, 52, 19, swayK, 0.68, 0.75);
         }
 
         ctx.save();
         ctx.translate(cx, cy);
-        var corePulse = 27 + Math.sin(timeSec * 2.1) * 1.6;
+        var corePulse = 23 + Math.sin(timeSec * 2.1) * 1.5;
         var coreGrad = ctx.createRadialGradient(-3, -3, 2, 0, 0, corePulse);
         coreGrad.addColorStop(0, "rgba(255,255,255,0.88)");
         coreGrad.addColorStop(0.6, accent2);
@@ -1849,7 +1890,7 @@
 
         for (var s = 0; s < 14; s++) {
           var sAng = (s * Math.PI * 2) / 14 + Math.sin(timeSec * 2.4 + s) * 0.06;
-          var dist = 20 + ((s * 7) % 10) + Math.sin(timeSec * 3 + s) * 1.5;
+          var dist = 17 + ((s * 6) % 9) + Math.sin(timeSec * 3 + s) * 1.3;
           var px = Math.cos(sAng) * dist;
           var py = Math.sin(sAng) * dist;
 
@@ -1863,7 +1904,7 @@
 
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.arc(px, py, 2, 0, Math.PI * 2);
+          ctx.arc(px, py, 1.8, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
