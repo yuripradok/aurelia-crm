@@ -86,7 +86,6 @@
       opacity: 0;
     }
 
-    /* Noutbuk: chap yon panel */
     .side-rail {
       position: fixed;
       top: 14px;
@@ -205,120 +204,6 @@
       border-color: rgba(242, 184, 75, 0.35);
       font-weight: 700;
     }
-    .rail-link.active svg {
-      opacity: 1;
-    }
-    .lang-pill-tag {
-      font-size: 0.66rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(242, 184, 75, 0.16);
-      color: var(--accent-2);
-    }
-
-    .lang-drawer-panel {
-      display: none;
-      margin: 2px 0 4px 28px;
-      padding: 5px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-    }
-    .lang-drawer-panel.is-open {
-      display: grid;
-    }
-    .lang-choice-btn {
-      padding: 5px 4px;
-      border-radius: 7px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .lang-choice-btn.active {
-      background: rgba(242, 184, 75, 0.2);
-      border-color: rgba(242, 184, 75, 0.55);
-      color: var(--accent-2);
-    }
-
-    .rail-bottom-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-top: 7px;
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .rail-footer-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-    .rail-chip, .rail-exit {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .rail-chip svg, .rail-exit svg {
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-    }
-    .rail-exit {
-      grid-column: span 2;
-      background: linear-gradient(135deg, var(--accent), #c85519);
-      color: #fff;
-      border: 0;
-    }
-
-    .rail-creator-box {
-      padding: 7px 8px;
-      border-radius: 11px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .rail-creator-head {
-      font-size: 0.68rem;
-      color: var(--muted);
-      line-height: 1.25;
-    }
-    .rail-creator-head strong {
-      color: var(--text);
-    }
-    .rail-creator-links {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .rail-creator-pill {
-      padding: 3px 7px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.66rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
 
     .mobile-top-bar,
     .mobile-bottom-menu-btn,
@@ -335,19 +220,7 @@
     .container {
       max-width: 1240px;
       margin: 0 auto;
-      animation: pageGlideIn 0.24s ease-out both;
     }
-    @keyframes pageGlideIn {
-      0% { opacity: 0; transform: translateY(6px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .active-table-variant {
-      border-color: var(--accent-2) !important;
-      background: rgba(224, 109, 43, 0.2) !important;
-      box-shadow: 0 0 0 2px rgba(242, 184, 75, 0.25);
-    }
-
     .hero {
       display: flex;
       flex-wrap: wrap;
@@ -391,8 +264,6 @@
     .badge.ok { background: rgba(56, 183, 120, 0.16); color: var(--ok); }
     .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
     .badge.danger { background: rgba(239, 68, 68, 0.16); color: var(--danger); }
-    .text-ok { color: var(--ok); }
-    .text-warn { color: var(--warn); }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -423,476 +294,88 @@
       border-bottom: 1px solid var(--border);
     }
     th { color: var(--muted); font-weight: 600; }
-    .messages { display: grid; gap: 8px; margin-bottom: 14px; }
-    .msg {
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border-left: 4px solid var(--accent-2);
-      font-size: 0.88rem;
-    }
-    .msg.error { border-left-color: var(--danger); }
-    .msg.success { border-left-color: var(--ok); }
-
-    .fireworks-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      background: rgba(12, 9, 8, 0.72);
-      opacity: 1;
-      transition: opacity 0.4s ease;
-    }
-    .fireworks-overlay.is-hiding {
-      opacity: 0;
-      pointer-events: none;
-    }
-    #fireworksCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-    .welcome-hero-card {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 26px 24px;
-      border-radius: 20px;
-      background: var(--surface);
-      border: 1px solid rgba(242, 184, 75, 0.45);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      width: 100%;
-      max-width: 440px;
-    }
-    .welcome-role-tag {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(242, 184, 75, 0.15);
-      color: var(--accent-2);
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .welcome-main-title {
-      margin: 0;
-      font-size: clamp(1.5rem, 6vw, 2.2rem);
-      font-weight: 800;
-      color: var(--accent-2);
-    }
-    .welcome-sub-text {
-      margin: 8px 0 18px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    @keyframes roseBloomPulse {
-      0%, 100% {
-        transform: scale(0.98) rotate(-1.5deg);
-      }
-      50% {
-        transform: scale(1.03) rotate(1.8deg);
-      }
-    }
-
-    @keyframes naturalPetalBreeze {
-      0%, 100% {
-        transform: perspective(700px) rotateZ(-1.4deg) rotateY(3deg);
-      }
-      50% {
-        transform: perspective(700px) rotateZ(1.6deg) rotateY(-3deg) translateY(-1.5px);
-      }
-    }
-
-    @keyframes naturalPetalFall {
-      0% {
-        opacity: 1;
-        transform: perspective(700px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translate3d(0, 0, 0) scale(1);
-      }
-      30% {
-        opacity: 0.94;
-        transform: perspective(700px) rotateX(24deg) rotateY(-24deg) rotateZ(12deg) translate3d(12px, 32px, 20px) scale(0.96);
-      }
-      68% {
-        opacity: 0.52;
-        transform: perspective(700px) rotateX(58deg) rotateY(28deg) rotateZ(26deg) translate3d(-10px, 88px, -8px) scale(0.86);
-      }
-      100% {
-        opacity: 0;
-        transform: perspective(700px) rotateX(78deg) rotateY(-36deg) rotateZ(38deg) translate3d(18px, 152px, -24px) scale(0.72);
-      }
-    }
 
     @media (max-width: 820px) {
-      #bookPageMain nav,
-      #bookPageMain .nav,
-      #bookPageMain .top-nav,
-      #bookPageMain .subnav,
-      #bookPageMain .module-tabs,
-      #bookPageMain .quick-nav {
-        display: none !important;
-      }
-
-      body.mobile-rose-active {
-        background:
-          radial-gradient(circle at 82% 16%, rgba(255, 138, 186, 0.22), transparent 44%),
-          radial-gradient(circle at 20% 85%, rgba(219, 39, 119, 0.2), transparent 48%),
-          linear-gradient(180deg, #1f0c16 0%, #14080e 100%);
-      }
-      html[data-theme="light"] body.mobile-rose-active {
-        background:
-          radial-gradient(circle at 82% 16%, rgba(244, 114, 182, 0.24), transparent 45%),
-          radial-gradient(circle at 20% 85%, rgba(251, 207, 232, 0.55), transparent 50%),
-          linear-gradient(180deg, #fff5f9 0%, #fce7f3 100%);
-      }
-
-      body.mobile-rose-active .card {
-        background: rgba(44, 15, 30, 0.72);
-        border: 1px solid rgba(255, 158, 198, 0.28);
-        border-radius: 20px;
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-      }
-      html[data-theme="light"] body.mobile-rose-active .card {
-        background: rgba(255, 255, 255, 0.86);
-        border: 1px solid rgba(219, 39, 119, 0.2);
-        box-shadow: 0 10px 24px rgba(190, 24, 93, 0.08);
-      }
-      body.mobile-rose-active .hero h1 {
-        font-family: Georgia, "Times New Roman", serif;
-        color: #ffadd0;
-      }
-      html[data-theme="light"] body.mobile-rose-active .hero h1 {
-        color: #9d174d;
-      }
-      body.mobile-rose-active .btn {
-        background: linear-gradient(135deg, #ff69a8, #be185d);
-        box-shadow: 0 6px 16px rgba(219, 39, 119, 0.35);
-      }
-      body.mobile-rose-active .badge {
-        background: rgba(255, 126, 179, 0.2);
-        color: #ffb8d6;
-      }
-      html[data-theme="light"] body.mobile-rose-active .badge {
-        background: rgba(219, 39, 119, 0.14);
-        color: #9d174d;
-      }
-
-      body.mobile-rose-active.is-rose-showcase-mode .workspace-shell > main > *:not(.mobile-hero-rose-stage) {
-        display: none !important;
-      }
-      .mobile-hero-rose-stage {
-        display: none;
-      }
-      body.mobile-rose-active.is-rose-showcase-mode .mobile-hero-rose-stage {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: calc(100vh - 140px);
-        padding: 16px 8px 24px;
-        text-align: center;
-      }
-      .rose-centerpiece-wrap {
-        position: relative;
-        width: 256px;
-        height: 256px;
-        display: grid;
-        place-items: center;
-        animation: roseBloomPulse 5.5s ease-in-out infinite;
-      }
-      .rose-centerpiece-svg {
-        width: 100%;
-        height: 100%;
-        filter: drop-shadow(0 18px 34px rgba(219, 39, 119, 0.45));
-      }
-      .rose-centerpiece-word {
-        position: relative;
-        z-index: 3;
-        font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-        font-style: italic;
-        font-weight: 700;
-        font-size: 2.05rem;
-        letter-spacing: 0.04em;
-        color: #fff9fc;
-        text-shadow: 0 3px 14px rgba(131, 11, 63, 0.85), 0 0 22px rgba(255, 182, 213, 0.45);
-        padding: 4px 12px;
-        border-radius: 999px;
-      }
-      .rose-centerpiece-hint {
-        margin-top: 12px;
-        font-size: 0.82rem;
-        color: #f7bfd6;
-        opacity: 0.9;
-      }
-      html[data-theme="light"] .rose-centerpiece-hint {
-        color: #9d174d;
-      }
-
-      .mobile-top-bar {
-        position: fixed;
-        top: 10px;
-        left: 12px;
-        right: 12px;
-        z-index: 45;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 7px 10px;
-        border-radius: 16px;
-        background: rgba(34, 12, 24, 0.78);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border: 1px solid rgba(255, 143, 184, 0.45);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-      }
-      html[data-theme="light"] .mobile-top-bar {
-        background: rgba(255, 244, 249, 0.86);
-        border-color: rgba(219, 39, 119, 0.34);
-      }
-      .mobile-top-title {
-        font-family: Georgia, "Times New Roman", serif;
-        font-style: italic;
-        font-size: 0.88rem;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        color: #ff9ec4;
-        white-space: nowrap;
-      }
-      html[data-theme="light"] .mobile-top-title {
-        color: #be185d;
-      }
-      .mobile-top-row {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 6px;
-        flex-shrink: 0;
-      }
-      .top-ctrl-btn {
-        height: 32px;
-        padding: 0 9px;
-        border-radius: 10px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        font-size: 0.72rem;
-        font-weight: 700;
-        background: rgba(255, 130, 178, 0.14);
-        border: 1px solid rgba(255, 158, 196, 0.38);
-        color: #ffc2da;
-        cursor: pointer;
-        white-space: nowrap;
-      }
-      html[data-theme="light"] .top-ctrl-btn {
-        background: rgba(244, 114, 182, 0.14);
-        border-color: rgba(219, 39, 119, 0.3);
-        color: #9d174d;
-      }
-      .top-ctrl-btn svg {
-        width: 14px;
-        height: 14px;
-        flex-shrink: 0;
-      }
-      .top-ctrl-btn.is-exit {
-        background: linear-gradient(135deg, rgba(219, 39, 119, 0.9), rgba(157, 23, 77, 0.95));
-        border-color: rgba(251, 207, 232, 0.5);
-        color: #fff;
-      }
-
-      .mobile-bottom-menu-btn.is-visible-logged-in {
-        position: fixed;
-        right: 14px;
-        left: auto;
-        bottom: 16px;
-        z-index: 65;
-        width: 52px;
-        height: 52px;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: radial-gradient(circle at 30% 25%, #ff94c2, #db2777 72%, #9d174d);
-        border: 1.5px solid rgba(255, 224, 238, 0.85);
-        color: #fff;
-        box-shadow: 0 12px 28px rgba(219, 39, 119, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.5);
-        cursor: pointer;
-      }
-      .mobile-bottom-menu-btn svg {
-        width: 22px;
-        height: 22px;
-      }
-
-      .mobile-half-backdrop {
-        display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 52;
-        background: rgba(16, 5, 11, 0.56);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.25s ease;
-      }
-      .mobile-half-backdrop.is-open {
-        opacity: 1;
-        pointer-events: auto;
-      }
-
       .side-rail {
-        top: 10px;
-        left: 4px;
-        bottom: 10px;
-        width: 56vw;
-        min-width: 206px;
-        max-width: 266px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 240px;
+        border-radius: 0 18px 18px 0;
+        transform: translateX(-105%);
+        transition: transform 0.24s ease;
         z-index: 60;
-        padding: 24px 12px 24px 16px;
-        border: 0;
-        border-radius: 0;
-        clip-path: path("M 10 18 C 52 -12, 168 -10, 232 48 C 264 82, 260 210, 216 385 C 176 538, 108 648, 14 734 C -6 635, -4 395, 10 18 Z");
-        background:
-          linear-gradient(90deg, rgba(255, 240, 247, 0.42) 0px, rgba(255, 240, 247, 0.14) 3px, transparent 9px),
-          radial-gradient(circle at 28% 18%, rgba(255, 224, 238, 0.48), transparent 52%),
-          linear-gradient(165deg, #ff85b8 0%, #ec4899 54%, #be185d 100%);
-        box-shadow: 18px 0 38px rgba(190, 24, 93, 0.48);
-        transform: translateX(-114%);
-        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .side-rail.is-open-mobile {
         transform: translateX(0);
       }
-      .rail-footer-actions {
-        display: none;
-      }
-      .rail-brand {
-        padding-bottom: 6px;
-        border-bottom: 1px solid rgba(255, 242, 248, 0.36);
-      }
-      .rail-title {
-        font-family: Georgia, "Times New Roman", serif;
-        font-style: italic;
-        color: #fff;
-        font-size: 0.98rem;
-        text-shadow: 0 1px 4px rgba(110, 8, 52, 0.48);
-      }
-      .rail-sub {
-        color: rgba(255, 244, 249, 0.9);
-      }
-      .role-pill {
-        font-size: 0.68rem;
-        padding: 4px 8px;
-        background: rgba(255, 255, 255, 0.22);
-        border-color: rgba(255, 255, 255, 0.45);
-        color: #fff;
-      }
-
-      .rail-nav {
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-        padding: 6px 2px;
-      }
-
-      .side-rail .rail-link {
-        position: relative;
+      .mobile-top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 6px;
-        padding: 8px 13px;
-        min-height: 36px;
-        border-radius: 3px 26px 8px 26px;
-        background:
-          radial-gradient(circle at 20% 22%, rgba(255, 255, 255, 0.45), transparent 56%),
-          linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(136, 19, 55, 0.34));
-        border: 1px solid rgba(255, 235, 244, 0.72);
-        color: #fff;
-        font-size: 0.78rem;
-        font-weight: 700;
-        text-shadow: 0 1px 3px rgba(105, 9, 50, 0.55);
-        box-shadow: 0 6px 14px rgba(110, 8, 52, 0.28), inset 0 1px 4px rgba(255, 255, 255, 0.48);
-        animation: naturalPetalBreeze 4.4s ease-in-out infinite;
+        padding: 10px 14px;
+        background: var(--panel-bg);
+        border-bottom: 1px solid var(--border);
       }
-      .side-rail .rail-link:nth-child(even) {
-        margin-left: 8px;
-        border-radius: 26px 4px 26px 8px;
-        animation-delay: 0.25s;
+      .mobile-top-title {
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: var(--accent-2);
       }
-      .side-rail .rail-link-icon {
-        width: 21px;
-        height: 21px;
+      .mobile-top-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .top-ctrl-btn {
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .mobile-bottom-menu-btn {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        z-index: 55;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.26);
-        border: 1px solid rgba(255, 255, 255, 0.45);
+        border: 0;
+        background: var(--accent);
         color: #fff;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        cursor: pointer;
       }
-      .side-rail .rail-link.active {
-        background:
-          radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.58), transparent 60%),
-          linear-gradient(135deg, #fff2f7, #fbcfe8);
-        color: #9d174d;
-        text-shadow: none;
-        border-color: #fff;
+      .mobile-half-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(0, 0, 0, 0.5);
       }
-      .side-rail .rail-link.active .rail-link-icon {
-        background: #be185d;
-        color: #fff;
-        border-color: #be185d;
+      .mobile-half-backdrop.is-open {
+        display: block;
       }
-      .side-rail .rail-link.is-petal-shedding {
-        animation: naturalPetalFall 0.64s cubic-bezier(0.32, 0, 0.67, 1) forwards !important;
-        pointer-events: none;
-      }
-
-      .side-rail .lang-pill-tag {
-        background: rgba(255, 255, 255, 0.26);
-        color: #fff;
-        border: 1px solid rgba(255, 255, 255, 0.38);
-      }
-      .side-rail .lang-drawer-panel {
-        background: rgba(255, 255, 255, 0.18);
-        border-color: rgba(255, 255, 255, 0.38);
-      }
-      .side-rail .lang-choice-btn {
-        color: #fff;
-      }
-      .side-rail .lang-choice-btn.active {
-        background: #fff;
-        color: #be185d;
-      }
-      .side-rail .rail-creator-box {
-        background: rgba(255, 255, 255, 0.18);
-        border-color: rgba(255, 255, 255, 0.38);
-      }
-      .side-rail .rail-creator-head,
-      .side-rail .rail-creator-head strong {
-        color: #fff;
-      }
-      .side-rail .rail-creator-pill {
-        background: rgba(136, 19, 55, 0.38);
-        border-color: rgba(255, 255, 255, 0.42);
-        color: #fff;
-      }
-
       .workspace-shell {
         margin-left: 0;
-        padding: 58px 12px 76px;
+        padding: 62px 12px 76px;
       }
       .grid {
         grid-template-columns: 1fr;
-      }
-      table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
       }
     }
   </style>
@@ -901,77 +384,28 @@
 <body>
   <div class="nav-progress" id="navProgressBar" aria-hidden="true"></div>
 
-  {% if welcome_banner %}
-    <div class="fireworks-overlay" id="welcomeFireworksOverlay">
-      <canvas id="fireworksCanvas"></canvas>
-      <div class="welcome-hero-card">
-        <div class="welcome-role-tag">{{ welcome_banner.role_label }}</div>
-        <h2 class="welcome-main-title">Xush kelibsiz, {{ welcome_banner.staff_name }}!</h2>
-        <p class="welcome-sub-text">Smena oynasi tayyor.</p>
-        <button type="button" class="btn" id="closeWelcomeBtn">Kirish</button>
-      </div>
-    </div>
-  {% endif %}
-
   <header class="mobile-top-bar" aria-label="Yuqori boshqaruv">
-    <span class="mobile-top-title">Aurelia</span>
+    <span class="mobile-top-title">Aurelia CRM</span>
     <div class="mobile-top-row">
-      <button type="button" class="top-ctrl-btn" id="mobileSoundBtn" title="Ovoz">
-        <svg id="mobileSoundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-        </svg>
-        <span id="mobileSoundText">Ovoz</span>
-      </button>
-      <button type="button" class="top-ctrl-btn" id="mobileThemeBtn" title="Rejim">
-        <svg id="mobileThemeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
-        </svg>
-        <span id="mobileThemeText">Rejim</span>
-      </button>
+      <button type="button" class="top-ctrl-btn" id="mobileThemeBtn">Rejim</button>
       {% if current_role_key %}
-        <a href="/role-logout/" class="top-ctrl-btn is-exit" id="mobileExitLink" title="Chiqish">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-            <polyline points="16 17 21 12 16 7"/>
-            <line x1="21" y1="12" x2="9" y2="12"/>
-          </svg>
-          <span id="mobileExitText">Chiqish</span>
-        </a>
+        <a href="/role-logout/" class="top-ctrl-btn" id="mobileExitLink">Chiqish</a>
       {% endif %}
     </div>
   </header>
 
   {% if current_role_key %}
-    <button type="button" class="mobile-bottom-menu-btn is-visible-logged-in" id="mobileMenuOpenBtn" aria-label="Menyu" title="Menyu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <line x1="4" y1="7" x2="20" y2="7"/>
-        <line x1="4" y1="12" x2="20" y2="12"/>
-        <line x1="4" y1="17" x2="20" y2="17"/>
-      </svg>
-    </button>
+    <button type="button" class="mobile-bottom-menu-btn" id="mobileMenuOpenBtn" aria-label="Menyu">☰</button>
   {% endif %}
 
   <div class="mobile-half-backdrop" id="mobileHalfBackdrop"></div>
 
   <aside class="side-rail" id="sideRailPanel" aria-label="Bo'limlar paneli">
     <div class="rail-top-group">
-      <a class="rail-brand" href="/" title="Aurelia">
-        <svg class="rail-logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="restSymbolGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#e06d2b"/>
-              <stop offset="100%" stop-color="#f2b84b"/>
-            </linearGradient>
-          </defs>
-          <rect width="48" height="48" rx="13" fill="url(#restSymbolGrad)"/>
-          <path d="M13 21H33V25C33 29.9706 28.9706 34 24 34H22C17.0294 34 13 29.9706 13 25V21Z" fill="#14100e"/>
-          <path d="M33 23H35.5C37.433 23 39 24.567 39 26.5C39 28.433 37.433 30 35.5 30H33" stroke="#14100e" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M23 11L24.4 14.2L27.6 15.6L24.4 17L23 20.2L21.6 17L18.4 15.6L21.6 14.2L23 11Z" fill="#fbf6f0"/>
-        </svg>
+      <a class="rail-brand" href="/">
         <div>
           <span class="rail-title">Aurelia</span>
-          <span class="rail-sub" id="railSubLabel">Restoran tizimi</span>
+          <span class="rail-sub">Restoran tizimi</span>
         </div>
       </a>
 
@@ -986,1057 +420,60 @@
 
       <nav class="rail-nav">
         {% if "dashboard" in allowed_nav %}
-          <a href="/" class="rail-link {% if active_nav == 'dashboard' %}active{% endif %}">
-            <span class="rail-link-left">
-              <span class="rail-link-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
-              </span>
-              <span class="nav-label-text" data-i18n="nav_dashboard">Asosiy</span>
-            </span>
-          </a>
+          <a href="/" class="rail-link {% if active_nav == 'dashboard' %}active{% endif %}">Asosiy</a>
         {% endif %}
-
         {% if "waiter" in allowed_nav %}
-          <a href="/orders/waiter/" class="rail-link {% if active_nav == 'waiter' %}active{% endif %}">
-            <span class="rail-link-left">
-              <span class="rail-link-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><line x1="12" y1="8" x2="12" y2="11"/></svg>
-              </span>
-              <span class="nav-label-text" data-i18n="nav_waiter">Ofitsiant</span>
-            </span>
-          </a>
+          <a href="/orders/waiter/" class="rail-link {% if active_nav == 'waiter' %}active{% endif %}">Ofitsiant</a>
         {% endif %}
-
         {% if "billing" in allowed_nav %}
-          <a href="/billing/" class="rail-link {% if active_nav == 'billing' %}active{% endif %}">
-            <span class="rail-link-left">
-              <span class="rail-link-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-              </span>
-              <span class="nav-label-text" data-i18n="nav_billing">Kassa</span>
-            </span>
-          </a>
+          <a href="/billing/" class="rail-link {% if active_nav == 'billing' %}active{% endif %}">Kassa</a>
         {% endif %}
-
         {% if "kitchen" in allowed_nav %}
-          <a href="/orders/kitchen/" class="rail-link {% if active_nav == 'kitchen' %}active{% endif %}">
-            <span class="rail-link-left">
-              <span class="rail-link-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.8 2.6 4.5 4.2 4.5 7.5a4.5 4.5 0 0 1-9 0C7.5 6.2 10.2 4.6 12 2z"/><path d="M5 19h14"/></svg>
-              </span>
-              <span class="nav-label-text" data-i18n="nav_kitchen">Oshxona</span>
-            </span>
-          </a>
+          <a href="/orders/kitchen/" class="rail-link {% if active_nav == 'kitchen' %}active{% endif %}">Oshxona</a>
         {% endif %}
-
         {% if "hall" in allowed_nav %}
-          <a href="/hall/" class="rail-link {% if active_nav == 'hall' %}active{% endif %}">
-            <span class="rail-link-left">
-              <span class="rail-link-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16"/><path d="M6 10v9"/><path d="M18 10v9"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
-              </span>
-              <span class="nav-label-text" data-i18n="nav_hall">Zal &amp; Bron</span>
-            </span>
-          </a>
+          <a href="/hall/" class="rail-link {% if active_nav == 'hall' %}active{% endif %}">Zal</a>
         {% endif %}
-
-        {% if "menu" in allowed_nav %}
-          <a href="/menu/" class="rail-link {% if active_nav == 'menu' %}active{% endif %}">
-            <span class="rail-link-left">
-              <span class="rail-link-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 0-3 3V4z"/><line x1="9" y1="9" x2="14" y2="9"/><line x1="9" y1="13" x2="14" y2="13"/></svg>
-              </span>
-              <span class="nav-label-text" data-i18n="nav_menu">Menyu</span>
-            </span>
-          </a>
-        {% endif %}
-
-        {% if "team" in allowed_nav %}
-          <a href="/team/" class="rail-link {% if active_nav == 'team' %}active{% endif %}">
-            <span class="rail-link-left">
-              <span class="rail-link-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="9" r="3"/></svg>
-              </span>
-              <span class="nav-label-text" data-i18n="nav_team">Jamoa</span>
-            </span>
-          </a>
-        {% endif %}
-
-        {% if current_role_key == "manager" %}
-          <a href="/admin/" class="rail-link">
-            <span class="rail-link-left">
-              <span class="rail-link-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              </span>
-              <span class="nav-label-text" data-i18n="nav_admin">Admin</span>
-            </span>
-          </a>
-        {% endif %}
-
-        <button type="button" class="rail-link" id="langSectionToggleBtn" aria-expanded="false">
-          <span class="rail-link-left">
-            <span class="rail-link-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </span>
-            <span class="nav-label-text" data-i18n="nav_lang">Til</span>
-          </span>
-          <span class="lang-pill-tag" id="langCurrentPill">UZ</span>
-        </button>
-
-        <div class="lang-drawer-panel" id="langDrawerPanel">
-          <button type="button" class="lang-choice-btn" data-lang-code="uz">O‘zbek</button>
-          <button type="button" class="lang-choice-btn" data-lang-code="en">English</button>
-          <button type="button" class="lang-choice-btn" data-lang-code="ru">Русский</button>
-        </div>
       </nav>
-    </div>
-
-    <div class="rail-bottom-stack">
-      <div class="rail-footer-actions">
-        <button type="button" class="rail-chip" id="themeToggleBtn" title="Tungi / Kunduzgi">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
-          <span class="nav-label-text" id="themeToggleLabel">Kunduzgi</span>
-        </button>
-        <button type="button" class="rail-chip" id="soundToggleBtn" title="Ovoz">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-          <span class="nav-label-text" id="soundToggleLabel">Ovoz: Yoqik</span>
-        </button>
-        {% if current_role_key %}
-          <a href="/role-logout/" class="rail-exit" title="Chiqish">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            <span class="nav-label-text" data-i18n="exit_label">Chiqish</span>
-          </a>
-        {% endif %}
-      </div>
-
-      <div class="rail-creator-box">
-        <div class="rail-creator-head">
-          <span data-i18n="creator_label">Yaratuvchi</span>: <strong>Aurelia</strong>
-        </div>
-        <div class="rail-creator-links">
-          <a class="rail-creator-pill" href="https://instagram.com/your_instagram" target="_blank" rel="noopener noreferrer">
-            Instagram
-          </a>
-          <a class="rail-creator-pill" href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer">
-            Telegram
-          </a>
-        </div>
-      </div>
     </div>
   </aside>
 
   <div class="workspace-shell">
-    <main class="container" id="bookPageMain">
-      {% if messages %}
-        <div class="messages">
-          {% for message in messages %}
-            <div class="msg {{ message.tags }}">{{ message }}</div>
-          {% endfor %}
-        </div>
-      {% endif %}
+    <main class="container">
       {% block content %}{% endblock %}
     </main>
   </div>
 
   <script>
     (function () {
-      const htmlEl = document.documentElement;
-      const themeBtn = document.getElementById("themeToggleBtn");
-      const themeLabel = document.getElementById("themeToggleLabel");
-      const soundBtn = document.getElementById("soundToggleBtn");
-      const soundLabel = document.getElementById("soundToggleLabel");
+      var rail = document.getElementById("sideRailPanel");
+      var openBtn = document.getElementById("mobileMenuOpenBtn");
+      var backdrop = document.getElementById("mobileHalfBackdrop");
+      var themeBtn = document.getElementById("mobileThemeBtn");
 
-      const mobileThemeBtn = document.getElementById("mobileThemeBtn");
-      const mobileSoundBtn = document.getElementById("mobileSoundBtn");
-      const mobileSoundIcon = document.getElementById("mobileSoundIcon");
-      const mobileThemeIcon = document.getElementById("mobileThemeIcon");
-      const mobileThemeText = document.getElementById("mobileThemeText");
-      const mobileSoundText = document.getElementById("mobileSoundText");
-      const mobileExitText = document.getElementById("mobileExitText");
-      const railSubLabel = document.getElementById("railSubLabel");
-      const progressBar = document.getElementById("navProgressBar");
+      function closeMenu() {
+        if (rail) rail.classList.remove("is-open-mobile");
+        if (backdrop) backdrop.classList.remove("is-open");
+      }
 
-      const langSectionToggleBtn = document.getElementById("langSectionToggleBtn");
-      const langDrawerPanel = document.getElementById("langDrawerPanel");
-      const langCurrentPill = document.getElementById("langCurrentPill");
-
-      const mobileOpenBtn = document.getElementById("mobileMenuOpenBtn");
-      const sideRail = document.getElementById("sideRailPanel");
-      const halfBackdrop = document.getElementById("mobileHalfBackdrop");
-      const mainContainerEl = document.getElementById("bookPageMain");
-
-      const I18N = {
-        uz: {
-          sub: "Restoran tizimi",
-          nav_dashboard: "Asosiy",
-          nav_waiter: "Ofitsiant",
-          nav_billing: "Kassa",
-          nav_kitchen: "Oshxona",
-          nav_hall: "Zal & Bron",
-          nav_menu: "Menyu",
-          nav_team: "Jamoa",
-          nav_admin: "Admin",
-          nav_lang: "Til",
-          theme_to_light: "Kunduzgi",
-          theme_to_dark: "Tungi",
-          sound_on: "Ovoz: Yoqik",
-          sound_off: "Ovoz: O‘chiq",
-          m_sound_on: "Ovoz",
-          m_sound_off: "Jim",
-          m_theme_light: "Kunduz",
-          m_theme_dark: "Tungi",
-          exit_label: "Chiqish",
-          creator_label: "Yaratuvchi",
-          rose_hint: "Bo‘lim tanlash uchun ☰ tugmasini bosing"
-        },
-        en: {
-          sub: "Restaurant suite",
-          nav_dashboard: "Dashboard",
-          nav_waiter: "Waiter",
-          nav_billing: "Billing",
-          nav_kitchen: "Kitchen",
-          nav_hall: "Hall & Booking",
-          nav_menu: "Menu",
-          nav_team: "Team",
-          nav_admin: "Admin",
-          nav_lang: "Language",
-          theme_to_light: "Light",
-          theme_to_dark: "Dark",
-          sound_on: "Sound: On",
-          sound_off: "Sound: Off",
-          m_sound_on: "Sound",
-          m_sound_off: "Mute",
-          m_theme_light: "Light",
-          m_theme_dark: "Dark",
-          exit_label: "Logout",
-          creator_label: "Creator",
-          rose_hint: "Tap ☰ to choose a section"
-        },
-        ru: {
-          sub: "Система ресторана",
-          nav_dashboard: "Главная",
-          nav_waiter: "Официант",
-          nav_billing: "Касса",
-          nav_kitchen: "Кухня",
-          nav_hall: "Зал и бронь",
-          nav_menu: "Меню",
-          nav_team: "Команда",
-          nav_admin: "Админ",
-          nav_lang: "Язык",
-          theme_to_light: "День",
-          theme_to_dark: "Ночь",
-          sound_on: "Звук: Вкл",
-          sound_off: "Звук: Выкл",
-          m_sound_on: "Звук",
-          m_sound_off: "Тихо",
-          m_theme_light: "День",
-          m_theme_dark: "Ночь",
-          exit_label: "Выход",
-          creator_label: "Создатель",
-          rose_hint: "Нажмите ☰, чтобы выбрать раздел"
-        }
-      };
-
-      const EXACT_PHRASES = {
-        en: {
-          "(bron + band)": "(booked + occupied)",
-          "(o‘rindiq)": "(seats)",
-          "(o'rindiq)": "(seats)",
-          "(qolib ketmasligi uchun)": "(to prevent missed bills)",
-          "(ixtiyoriy)": "(optional)",
-          "(majburiy)": "(required)",
-          "(bepul)": "(free)",
-          "(ochiq)": "(open)",
-          "(yopiq)": "(closed)",
-          "(faol)": "(active)",
-          "(bo‘sh)": "(available)",
-          "(bo'sh)": "(available)",
-          "(band)": "(occupied)",
-          "Xush kelibsiz": "Welcome",
-          "Smena oynasi tayyor.": "Shift workspace is ready.",
-          "Smena oynasi tayyor": "Shift workspace is ready",
-          "Kirish": "Enter",
-          "Boshqaruv markazi": "Management Center",
-          "Tezkor Hisob-Kitob": "Quick Ledger",
-          "Boshqaruv va bitta tugmali hisoblagich": "Management and one-click counter",
-          "Nechta odam kirdi, nechta joy ortib qoldi va nechta ovqat buyurtma qilindi — barchasi bitta tugmada.": "How many guests entered, how many seats remain, and how many dishes were ordered — all in one click.",
-          "Hisobni yangilash": "Refresh report",
-          "Zal va bron kalendari": "Hall & booking calendar",
-          "Menyu va tavsiyalar": "Menu & recommendations",
-          "Ofitsiant buyurtmalari": "Waiter orders",
-          "Oshxona KDS": "Kitchen KDS",
-          "Kassa & Smena": "Billing & shift",
-          "Kirgan odamlar (bron + band)": "Guests entered (booked + occupied)",
-          "Ortib qolgan joylar (o‘rindiq)": "Remaining seats",
-          "Zakaz tushgan ovqatlar": "Ordered dishes",
-          "Bugungi sof tushum": "Today's net revenue",
-          "Zakaz qilingan ovqatlar tafsiloti": "Ordered dishes breakdown",
-          "To‘lov nazorati (qolib ketmasligi uchun)": "Payment control (to prevent missed bills)",
-          "Tanlangan sana uchun hali ovqat buyurtmalari tushmagan.": "No food orders placed yet for the selected date.",
-          "To‘lovsiz osilib qolgan buyurtmalar yo‘q — hammasi nazoratda.": "No unpaid pending orders — everything is under control.",
-          "Kassa smenasi yopiq": "Cash register shift closed",
-          "Kassa smenasi ochiq": "Cash register shift open",
-          "Jami zal sig‘imi:": "Total hall capacity:",
-          "stol bo‘sh": "tables free",
-          "Jami buyurtmalar:": "Total orders:",
-          "Xavfsiz kirish": "Secure login",
-          "Navbatchi rol va kirish kodi": "Shift role and access code",
-          "Smena boshlash va faoliyat darajangizga mos ishchi oynani ochish uchun rolni belgilang hamda shaxsiy PIN-kodni kiriting.": "Select your role and enter your personal PIN code to start the shift and open your workspace.",
-          "Smena roli": "Shift role",
-          "Xodim ismi": "Staff name",
-          "Xodimlar ismi": "Staff name",
-          "Kirish kodi (PIN)": "Access code (PIN)",
-          "Smena oynasini ochish": "Open shift window",
-          "4 xonali PIN-kod": "4-digit PIN code",
-          "Boshqaruvchi": "Manager",
-          "Ofitsiant": "Waiter",
-          "Kassir": "Cashier",
-          "Oshpaz": "Chef",
-          "Zal & Bron": "Hall & Booking",
-          "Ma'lumot topilmadi": "No data found",
-          "Hozircha ma'lumot yo‘q": "No records yet",
-          "Hozircha ma'lumot yo'q": "No records yet",
-          "Ovqat": "Dish",
-          "Miqdor": "Quantity",
-          "Summa": "Amount",
-          "Stol": "Table",
-          "Buyurtma": "Order",
-          "Holat": "Status",
-          "Vaqt": "Time",
-          "Sana": "Date",
-          "To‘langan": "Paid",
-          "To'langan": "Paid",
-          "To‘lanmagan": "Unpaid",
-          "To'lanmagan": "Unpaid",
-          "Kutilmoqda": "Pending",
-          "Tayyorlanmoqda": "Preparing",
-          "Tayyor": "Ready",
-          "Topshirildi": "Served",
-          "Bekor qilindi": "Cancelled",
-          "Saqlash": "Save",
-          "Bekor qilish": "Cancel",
-          "O‘chirish": "Delete",
-          "O'chirish": "Delete",
-          "Tahrirlash": "Edit",
-          "Qo‘shish": "Add",
-          "Qo'shish": "Add",
-          "Yangi": "New",
-          "Barchasi": "All",
-          "Bugun": "Today",
-          "Kecha": "Yesterday",
-          "Sabab": "Reason",
-          "Izoh": "Note",
-          "Telefon": "Phone",
-          "Mehmon": "Guest",
-          "Mehmonlar": "Guests",
-          "Xodim": "Staff",
-          "Xodimlar": "Staff",
-          "Narx": "Price",
-          "Kategoriya": "Category",
-          "Tavsif": "Description"
-        },
-        ru: {
-          "(bron + band)": "(бронь + занято)",
-          "(o‘rindiq)": "(мест)",
-          "(o'rindiq)": "(мест)",
-          "(qolib ketmasligi uchun)": "(чтобы не забыть)",
-          "(ixtiyoriy)": "(необязательно)",
-          "(majburiy)": "(обязательно)",
-          "(bepul)": "(бесплатно)",
-          "(ochiq)": "(открыто)",
-          "(yopiq)": "(закрыто)",
-          "(faol)": "(активно)",
-          "(bo‘sh)": "(свободно)",
-          "(bo'sh)": "(свободно)",
-          "(band)": "(занято)",
-          "Xush kelibsiz": "Добро пожаловать",
-          "Smena oynasi tayyor.": "Окно смены готово.",
-          "Smena oynasi tayyor": "Окно смены готово",
-          "Kirish": "Войти",
-          "Boshqaruv markazi": "Центр управления",
-          "Tezkor Hisob-Kitob": "Быстрый учёт",
-          "Boshqaruv va bitta tugmali hisoblagich": "Управление и счётчик в один клик",
-          "Nechta odam kirdi, nechta joy ortib qoldi va nechta ovqat buyurtma qilindi — barchasi bitta tugmada.": "Сколько гостей вошло, сколько мест осталось и сколько блюд заказано — всё в один клик.",
-          "Hisobni yangilash": "Обновить отчёт",
-          "Zal va bron kalendari": "Календарь зала и брони",
-          "Menyu va tavsiyalar": "Меню и рекомендации",
-          "Ofitsiant buyurtmalari": "Заказы официанта",
-          "Oshxona KDS": "Кухня KDS",
-          "Kassa & Smena": "Касса и смена",
-          "Kirgan odamlar (bron + band)": "Вошедшие гости (бронь + занято)",
-          "Ortib qolgan joylar (o‘rindiq)": "Свободные места",
-          "Zakaz tushgan ovqatlar": "Заказанные блюда",
-          "Bugungi sof tushum": "Чистая выручка за сегодня",
-          "Zakaz qilingan ovqatlar tafsiloti": "Детализация заказанных блюд",
-          "To‘lov nazorati (qolib ketmasligi uchun)": "Контроль оплат (чтобы не забыть)",
-          "Tanlangan sana uchun hali ovqat buyurtmalari tushmagan.": "За выбранную дату заказы на блюда ещё не поступали.",
-          "To‘lovsiz osilib qolgan buyurtmalar yo‘q — hammasi nazoratda.": "Неоплаченных зависших заказов нет — всё под контролем.",
-          "Kassa smenasi yopiq": "Кассовая смена закрыта",
-          "Kassa smenasi ochiq": "Кассовая смена открыта",
-          "Jami zal sig‘imi:": "Общая вместимость зала:",
-          "stol bo‘sh": "столов свободно",
-          "Jami buyurtmalar:": "Всего заказов:",
-          "Xavfsiz kirish": "Безопасный вход",
-          "Navbatchi rol va kirish kodi": "Роль смены и код доступа",
-          "Smena boshlash va faoliyat darajangizga mos ishchi oynani ochish uchun rolni belgilang hamda shaxsiy PIN-kodni kiriting.": "Выберите роль и введите личный PIN-код, чтобы начать смену и открыть рабочее окно.",
-          "Smena roli": "Роль смены",
-          "Xodim ismi": "Имя сотрудника",
-          "Xodimlar ismi": "Имя сотрудника",
-          "Kirish kodi (PIN)": "Код доступа (PIN)",
-          "Smena oynasini ochish": "Открыть окно смены",
-          "4 xonali PIN-kod": "4-значный PIN-код",
-          "Boshqaruvchi": "Управляющий",
-          "Ofitsiant": "Официант",
-          "Kassir": "Кассир",
-          "Oshpaz": "Повар",
-          "Zal & Bron": "Зал и бронь",
-          "Ma'lumot topilmadi": "Данные не найдены",
-          "Hozircha ma'lumot yo‘q": "Данных пока нет",
-          "Hozircha ma'lumot yo'q": "Данных пока нет",
-          "Ovqat": "Блюдо",
-          "Miqdor": "Количество",
-          "Summa": "Сумма",
-          "Stol": "Стол",
-          "Buyurtma": "Заказ",
-          "Holat": "Статус",
-          "Vaqt": "Время",
-          "Sana": "Дата",
-          "To‘langan": "Оплачено",
-          "To'langan": "Оплачено",
-          "To‘lanmagan": "Не оплачено",
-          "To'lanmagan": "Не оплачено",
-          "Kutilmoqda": "Ожидает",
-          "Tayyorlanmoqda": "Готовится",
-          "Tayyor": "Готово",
-          "Topshirildi": "Подано",
-          "Bekor qilindi": "Отменено",
-          "Saqlash": "Сохранить",
-          "Bekor qilish": "Отмена",
-          "O‘chirish": "Удалить",
-          "O'chirish": "Удалить",
-          "Tahrirlash": "Изменить",
-          "Qo‘shish": "Добавить",
-          "Qo'shish": "Добавить",
-          "Yangi": "Новый",
-          "Barchasi": "Все",
-          "Bugun": "Сегодня",
-          "Kecha": "Вчера",
-          "Sabab": "Причина",
-          "Izoh": "Примечание",
-          "Telefon": "Телефон",
-          "Mehmon": "Гость",
-          "Mehmonlar": "Гости",
-          "Xodim": "Сотрудник",
-          "Xodimlar": "Сотрудники",
-          "Narx": "Цена",
-          "Kategoriya": "Категория",
-          "Tavsif": "Описание"
-        }
-      };
-
-      const TOKEN_MAP = {
-        en: {
-          "kishi": "guests",
-          "o‘rindiq": "seats",
-          "o'rindiq": "seats",
-          "o‘rin": "seats",
-          "porsiya": "portions",
-          "so‘m": "UZS",
-          "so'm": "UZS",
-          "ta": "items",
-          "bron": "booked",
-          "band": "occupied",
-          "bo‘sh": "free",
-          "bo'sh": "free",
-          "stol": "table",
-          "smena": "shift",
-          "zakaz": "order",
-          "ovqat": "dish",
-          "jami": "total",
-          "holat": "status",
-          "sana": "date"
-        },
-        ru: {
-          "kishi": "чел.",
-          "o‘rindiq": "мест",
-          "o'rindiq": "мест",
-          "o‘rin": "мест",
-          "porsiya": "порций",
-          "so‘m": "сум",
-          "so'm": "сум",
-          "ta": "шт.",
-          "bron": "бронь",
-          "band": "занято",
-          "bo‘sh": "свободно",
-          "bo'sh": "свободно",
-          "stol": "стол",
-          "smena": "смена",
-          "zakaz": "заказ",
-          "ovqat": "блюд",
-          "jami": "итого",
-          "holat": "статус",
-          "sana": "дата"
-        }
-      };
-
-      function translateParentheticalParts(text, targetLang) {
-        const phraseDict = EXACT_PHRASES[targetLang] || {};
-        const tokenDict = TOKEN_MAP[targetLang] || {};
-        return text.replace(/\(([^()]*)\)/g, (fullMatch, inner) => {
-          const cleanInner = inner.trim();
-          const lowerInner = cleanInner.toLowerCase();
-          if (phraseDict[fullMatch]) return phraseDict[fullMatch];
-          if (phraseDict[cleanInner]) return `(${phraseDict[cleanInner]})`;
-          if (tokenDict[lowerInner]) return `(${tokenDict[lowerInner]})`;
-          let updated = cleanInner;
-          Object.entries(phraseDict).forEach(([k, v]) => {
-            if (updated.includes(k)) updated = updated.split(k).join(v);
-          });
-          Object.entries(tokenDict).forEach(([k, v]) => {
-            const re = new RegExp(`(^|[\\s/+])(${k})([\\s/+.,-]|$)`, "gi");
-            updated = updated.replace(re, (_, a, _b, c) => `${a}${v}${c}`);
-          });
-          return `(${updated})`;
+      if (openBtn && rail && backdrop) {
+        openBtn.addEventListener("click", function () {
+          rail.classList.toggle("is-open-mobile");
+          backdrop.classList.toggle("is-open");
         });
+        backdrop.addEventListener("click", closeMenu);
       }
 
-      function translateTextString(rawText, targetLang) {
-        if (!rawText || !rawText.trim()) return rawText;
-        const trimmed = rawText.trim();
-        const leading = rawText.slice(0, rawText.indexOf(trimmed));
-        const trailing = rawText.slice(rawText.indexOf(trimmed) + trimmed.length);
-
-        let core = trimmed;
-        if (targetLang === "en" || targetLang === "ru") {
-          const phraseDict = EXACT_PHRASES[targetLang];
-          if (phraseDict[core]) {
-            core = phraseDict[core];
-          } else {
-            core = translateParentheticalParts(core, targetLang);
-            Object.entries(phraseDict).forEach(([uzPhrase, trPhrase]) => {
-              if (core.includes(uzPhrase)) {
-                core = core.split(uzPhrase).join(trPhrase);
-              }
-            });
-            const tokens = TOKEN_MAP[targetLang];
-            Object.entries(tokens).forEach(([uzWord, trWord]) => {
-              const re = new RegExp(`(^|[\\s/(+])(${uzWord})([\\s)/+.,!?:;-]|$)`, "gi");
-              core = core.replace(re, (_, p1, _p2, p3) => `${p1}${trWord}${p3}`);
-            });
-          }
-        }
-        return `${leading}${core}${trailing}`;
-      }
-
-      const textNodeOriginals = new WeakMap();
-      const attrOriginals = new WeakMap();
-      let originalDocTitle = null;
-      let isTranslatingDom = false;
-
-      function translatePageContent(targetLang) {
-        const rootScope = document.body;
-        if (!rootScope || isTranslatingDom) return;
-        isTranslatingDom = true;
-        try {
-          if (originalDocTitle === null) {
-            originalDocTitle = document.title;
-          }
-          document.title = translateTextString(originalDocTitle, targetLang);
-
-          const walker = document.createTreeWalker(rootScope, NodeFilter.SHOW_TEXT, null, false);
-          let node;
-          while ((node = walker.nextNode())) {
-            const parentEl = node.parentElement;
-            const parentTag = parentEl && parentEl.tagName;
-            if (!parentTag || parentTag === "SCRIPT" || parentTag === "STYLE") continue;
-            if (parentEl.closest("#sideRailPanel, .mobile-top-bar, .rose-centerpiece-wrap")) continue;
-            if (!textNodeOriginals.has(node)) {
-              textNodeOriginals.set(node, node.nodeValue);
-            }
-            const baseVal = textNodeOriginals.get(node);
-            const nextVal = translateTextString(baseVal, targetLang);
-            if (nextVal !== node.nodeValue) {
-              node.nodeValue = nextVal;
-            }
-          }
-
-          rootScope.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((field) => {
-            if (!attrOriginals.has(field)) {
-              attrOriginals.set(field, field.getAttribute("placeholder") || "");
-            }
-            const basePh = attrOriginals.get(field);
-            const nextPh = translateTextString(basePh, targetLang);
-            if (nextPh !== field.getAttribute("placeholder")) {
-              field.setAttribute("placeholder", nextPh);
-            }
-          });
-        } finally {
-          isTranslatingDom = false;
-        }
-      }
-
-      function ensureMobileRoseStage() {
-        if (!mainContainerEl) return;
-        let stage = document.getElementById("mobileHeroRoseStage");
-        if (!stage) {
-          stage = document.createElement("section");
-          stage.className = "mobile-hero-rose-stage";
-          stage.id = "mobileHeroRoseStage";
-          stage.innerHTML = `
-            <div class="rose-centerpiece-wrap">
-              <svg class="rose-centerpiece-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="petOuterGrad" cx="35%" cy="22%" r="78%">
-                    <stop offset="0%" stop-color="#ffe0ed"/>
-                    <stop offset="52%" stop-color="#ff69a8"/>
-                    <stop offset="100%" stop-color="#be185d"/>
-                  </radialGradient>
-                  <radialGradient id="petMidGrad" cx="35%" cy="25%" r="75%">
-                    <stop offset="0%" stop-color="#ffedf4"/>
-                    <stop offset="58%" stop-color="#f43f8e"/>
-                    <stop offset="100%" stop-color="#9d174d"/>
-                  </radialGradient>
-                  <radialGradient id="petCoreGrad" cx="38%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#ffb3d1"/>
-                    <stop offset="68%" stop-color="#db2777"/>
-                    <stop offset="100%" stop-color="#831843"/>
-                  </radialGradient>
-                </defs>
-                <g transform="translate(130,130)">
-                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6"/>
-                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(51.4)"/>
-                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(102.8)"/>
-                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(154.2)"/>
-                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(205.6)"/>
-                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(257)"/>
-                  <path d="M0,-12 C34,-52 46,-106 0,-122 C-46,-106 -34,-52 0,-12 Z" fill="url(#petOuterGrad)" stroke="rgba(255,244,249,0.75)" stroke-width="1.6" transform="rotate(308.4)"/>
-
-                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(25)"/>
-                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(85)"/>
-                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(145)"/>
-                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(205)"/>
-                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(265)"/>
-                  <path d="M0,-8 C26,-38 35,-78 0,-92 C-35,-78 -26,-38 0,-8 Z" fill="url(#petMidGrad)" stroke="rgba(255,250,252,0.8)" stroke-width="1.4" transform="rotate(325)"/>
-
-                  <circle cx="0" cy="0" r="46" fill="url(#petCoreGrad)" stroke="rgba(255,238,246,0.9)" stroke-width="2"/>
-                </g>
-              </svg>
-              <span class="rose-centerpiece-word">Aurelia</span>
-            </div>
-            <p class="rose-centerpiece-hint" id="roseCenterHintText"></p>
-          `;
-          mainContainerEl.prepend(stage);
-        }
-        const dict = I18N[currentLang] || I18N.uz;
-        const hintEl = document.getElementById("roseCenterHintText");
-        if (hintEl) hintEl.textContent = dict.rose_hint;
-      }
-
-      const SHOWCASE_STORAGE_KEY = "aurelia_mobile_section_chosen";
-
-      function syncMobileRoseMode() {
-        const isMobile = window.innerWidth <= 820;
-        const hasSession = Boolean(mobileOpenBtn);
-        if (!isMobile || !hasSession) {
-          document.body.classList.remove("mobile-rose-active", "is-rose-showcase-mode");
-          return;
-        }
-        document.body.classList.add("mobile-rose-active");
-        ensureMobileRoseStage();
-
-        const chosen = sessionStorage.getItem(SHOWCASE_STORAGE_KEY) === "1";
-        if (chosen) {
-          document.body.classList.remove("is-rose-showcase-mode");
-        } else {
-          document.body.classList.add("is-rose-showcase-mode");
-        }
-      }
-
-      let currentLang = (htmlEl.getAttribute("data-lang") || "uz");
-      if (!I18N[currentLang]) currentLang = "uz";
-      let soundEnabled = localStorage.getItem("aurelia_sound") !== "off";
-      let audioCtx = null;
-
-      function applyLanguage(lang) {
-        currentLang = I18N[lang] ? lang : "uz";
-        htmlEl.setAttribute("lang", currentLang);
-        htmlEl.setAttribute("data-lang", currentLang);
-        try {
-          localStorage.setItem("aurelia_lang", currentLang);
-        } catch (e) {}
-
-        const dict = I18N[currentLang];
-        if (railSubLabel) railSubLabel.textContent = dict.sub;
-        if (mobileExitText) mobileExitText.textContent = dict.exit_label;
-        if (langCurrentPill) langCurrentPill.textContent = currentLang.toUpperCase();
-
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const key = el.getAttribute("data-i18n");
-          if (dict[key]) el.textContent = dict[key];
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+          var next = current === "light" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("aurelia_theme", next); } catch (e) {}
         });
-
-        document.querySelectorAll(".lang-choice-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-lang-code") === currentLang);
-        });
-
-        applyTheme(htmlEl.getAttribute("data-theme") || "dark");
-        applySoundState();
-        translatePageContent(currentLang);
-        syncMobileRoseMode();
-      }
-
-      if (langSectionToggleBtn && langDrawerPanel) {
-        langSectionToggleBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const willOpen = !langDrawerPanel.classList.contains("is-open");
-          langDrawerPanel.classList.toggle("is-open", willOpen);
-          langSectionToggleBtn.setAttribute("aria-expanded", String(willOpen));
-          playTapSound();
-        });
-      }
-
-      document.querySelectorAll(".lang-choice-btn").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          applyLanguage(btn.getAttribute("data-lang-code"));
-          playTapSound();
-        });
-      });
-
-      function setHalfDrawer(open) {
-        if (!sideRail || !halfBackdrop) return;
-        if (open) {
-          sideRail.querySelectorAll("a.rail-link.is-petal-shedding").forEach((el) => {
-            el.classList.remove("is-petal-shedding");
-          });
-          sideRail.classList.add("is-open-mobile");
-          halfBackdrop.classList.add("is-open");
-        } else {
-          sideRail.classList.remove("is-open-mobile");
-          halfBackdrop.classList.remove("is-open");
-        }
-      }
-
-      if (mobileOpenBtn && sideRail && halfBackdrop) {
-        mobileOpenBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          setHalfDrawer(!sideRail.classList.contains("is-open-mobile"));
-        });
-
-        halfBackdrop.addEventListener("click", () => {
-          setHalfDrawer(false);
-        });
-
-        sideRail.querySelectorAll("a.rail-link").forEach((link) => {
-          link.addEventListener("click", (e) => {
-            if (window.innerWidth > 820) return;
-            const href = link.getAttribute("href");
-            if (!href || href.startsWith("#") || link.target === "_blank" || e.ctrlKey || e.metaKey) return;
-            if (link.dataset.petalNavigating === "1") return;
-
-            e.preventDefault();
-            link.dataset.petalNavigating = "1";
-            sessionStorage.setItem(SHOWCASE_STORAGE_KEY, "1");
-            link.classList.add("is-petal-shedding");
-            if (progressBar) {
-              progressBar.classList.remove("done");
-              progressBar.classList.add("active");
-            }
-            setTimeout(() => {
-              setHalfDrawer(false);
-              window.location.href = href;
-            }, 540);
-          });
-        });
-      }
-
-      const mobileExitLink = document.getElementById("mobileExitLink");
-      if (mobileExitLink) {
-        mobileExitLink.addEventListener("click", () => {
-          sessionStorage.removeItem(SHOWCASE_STORAGE_KEY);
-        });
-      }
-
-      window.addEventListener("resize", syncMobileRoseMode);
-
-      function ensureAudioContext() {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return null;
-        if (!audioCtx) {
-          audioCtx = new Ctx();
-        }
-        return audioCtx;
-      }
-
-      function triggerSoftClick() {
-        if (!soundEnabled || !audioCtx || audioCtx.state !== "running") return;
-        try {
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(620, now);
-          osc.frequency.exponentialRampToValueAtTime(740, now + 0.032);
-
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.008);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.042);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.045);
-        } catch (e) {}
-      }
-
-      function triggerWelcomeFanfare() {
-        if (!soundEnabled) return;
-        const ctx = ensureAudioContext();
-        if (!ctx) return;
-
-        const playChord = () => {
-          if (!soundEnabled || !ctx || ctx.state !== "running") return;
-          try {
-            const now = ctx.currentTime;
-            const chord = [523.25, 659.25, 783.99, 1046.5];
-            chord.forEach((freq, idx) => {
-              const osc = ctx.createOscillator();
-              const gain = audioCtx.createGain();
-              const t0 = now + idx * 0.08;
-              osc.type = "triangle";
-              osc.frequency.setValueAtTime(freq, t0);
-
-              gain.gain.setValueAtTime(0.0001, t0);
-              gain.gain.exponentialRampToValueAtTime(0.075, t0 + 0.025);
-              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.36);
-
-              osc.connect(gain);
-              gain.connect(audioCtx.destination);
-              osc.start(t0);
-              osc.stop(t0 + 0.38);
-            });
-          } catch (e) {}
-        };
-
-        if (ctx.state === "suspended") {
-          ctx.resume().then(playChord).catch(() => {});
-        } else {
-          playChord();
-        }
-      }
-
-      function playTapSound() {
-        if (!soundEnabled) return;
-        const ctx = ensureAudioContext();
-        if (!ctx) return;
-
-        if (ctx.state === "suspended") {
-          ctx.resume().then(triggerSoftClick).catch(() => {});
-        } else {
-          triggerSoftClick();
-        }
-      }
-
-      function applyTheme(mode) {
-        const next = mode === "light" ? "light" : "dark";
-        const dict = I18N[currentLang] || I18N.uz;
-        htmlEl.setAttribute("data-theme", next);
-        try {
-          localStorage.setItem("aurelia_theme", next);
-        } catch (e) {}
-        if (themeLabel) {
-          themeLabel.textContent = next === "dark" ? dict.theme_to_light : dict.theme_to_dark;
-        }
-        if (mobileThemeText) {
-          mobileThemeText.textContent = next === "dark" ? dict.m_theme_light : dict.m_theme_dark;
-        }
-        if (mobileThemeIcon) {
-          mobileThemeIcon.innerHTML = next === "dark"
-            ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>'
-            : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-        }
-      }
-
-      function applySoundState() {
-        const dict = I18N[currentLang] || I18N.uz;
-        try {
-          localStorage.setItem("aurelia_sound", soundEnabled ? "on" : "off");
-        } catch (e) {}
-        if (soundLabel) {
-          soundLabel.textContent = soundEnabled ? dict.sound_on : dict.sound_off;
-        }
-        if (mobileSoundText) {
-          mobileSoundText.textContent = soundEnabled ? dict.m_sound_on : dict.m_sound_off;
-        }
-        if (mobileSoundIcon) {
-          mobileSoundIcon.innerHTML = soundEnabled
-            ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'
-            : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
-        }
-      }
-
-      applyLanguage(currentLang);
-
-      if (document.body && window.MutationObserver) {
-        const observer = new MutationObserver(() => {
-          translatePageContent(currentLang);
-          ensureMobileRoseStage();
-        });
-        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-      }
-
-      window.addEventListener("pointerdown", () => {
-        if (!soundEnabled) return;
-        const ctx = ensureAudioContext();
-        if (ctx && ctx.state === "suspended") {
-          ctx.resume().catch(() => {});
-        }
-      }, { passive: true });
-
-      function toggleThemeAction() {
-        const current = htmlEl.getAttribute("data-theme");
-        applyTheme(current === "dark" ? "light" : "dark");
-        playTapSound();
-      }
-
-      function toggleSoundAction() {
-        soundEnabled = !soundEnabled;
-        applySoundState();
-        if (soundEnabled) playTapSound();
-      }
-
-      if (themeBtn) themeBtn.addEventListener("click", toggleThemeAction);
-      if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleThemeAction);
-      if (soundBtn) soundBtn.addEventListener("click", toggleSoundAction);
-      if (mobileSoundBtn) mobileSoundBtn.addEventListener("click", toggleSoundAction);
-
-      document.addEventListener("click", (event) => {
-        const variantCard = event.target.closest(".table-option-card, .waiter-table-card");
-        if (variantCard) {
-          const group = variantCard.parentElement;
-          if (group) {
-            group.querySelectorAll(".table-option-card, .waiter-table-card").forEach((el) => {
-              el.classList.remove("active-table-variant");
-            });
-          }
-          variantCard.classList.add("active-table-variant");
-        }
-
-        const interactive = event.target.closest("button, a.rail-link, .rail-chip, .rail-exit, .top-ctrl-btn, .mobile-bottom-menu-btn, .table-option-card, .waiter-table-card, .variant-preset-chip");
-        if (interactive) {
-          playTapSound();
-        }
-
-        const link = event.target.closest("a[href]");
-        if (
-          link &&
-          link.getAttribute("href") &&
-          !link.getAttribute("href").startsWith("#") &&
-          link.target !== "_blank" &&
-          !event.ctrlKey &&
-          !event.metaKey &&
-          progressBar
-        ) {
-          progressBar.classList.remove("done");
-          progressBar.classList.add("active");
-        }
-      });
-
-      window.addEventListener("pageshow", () => {
-        if (progressBar) {
-          progressBar.classList.remove("active");
-          progressBar.classList.add("done");
-        }
-        document.querySelectorAll("a.rail-link.is-petal-shedding").forEach((el) => {
-          el.classList.remove("is-petal-shedding");
-          delete el.dataset.petalNavigating;
-        });
-        syncMobileRoseMode();
-      });
-
-      const overlay = document.getElementById("welcomeFireworksOverlay");
-      const closeWelcomeBtn = document.getElementById("closeWelcomeBtn");
-      const canvas = document.getElementById("fireworksCanvas");
-
-      if (overlay && canvas) {
-        triggerWelcomeFanfare();
-
-        const ctx = canvas.getContext("2d");
-        let particles = [];
-        let animId = null;
-
-        function resizeCanvas() {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener("resize", resizeCanvas);
-
-        const colors = ["#f2b84b", "#e06d2b", "#38b778", "#60a5fa", "#f472b6", "#fef08a"];
-
-        function spawnBurst(x, y) {
-          for (let i = 0; i < 32; i++) {
-            const angle = (Math.PI * 2 * i) / 32;
-            const speed = 2.0 + Math.random() * 4.5;
-            particles.push({
-              x,
-              y,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed - 1.0,
-              alpha: 1,
-              radius: 2.2 + Math.random() * 2.0,
-              color: colors[Math.floor(Math.random() * colors.length)],
-            });
-          }
-        }
-
-        function tickFireworks() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          for (let i = particles.length - 1; i >= 0; i--) {
-            const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.08;
-            p.alpha -= 0.022;
-            if (p.alpha <= 0) {
-              particles.splice(i, 1);
-              continue;
-            }
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.alpha);
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-          if (particles.length > 0 || !overlay.classList.contains("is-hiding")) {
-            animId = requestAnimationFrame(tickFireworks);
-          }
-        }
-
-        spawnBurst(canvas.width * 0.25, canvas.height * 0.32);
-        spawnBurst(canvas.width * 0.75, canvas.height * 0.28);
-        setTimeout(() => spawnBurst(canvas.width * 0.5, canvas.height * 0.25), 240);
-        tickFireworks();
-
-        function hideWelcome() {
-          overlay.classList.add("is-hiding");
-          setTimeout(() => {
-            if (animId) cancelAnimationFrame(animId);
-            overlay.remove();
-          }, 420);
-        }
-
-        if (closeWelcomeBtn) {
-          closeWelcomeBtn.addEventListener("click", hideWelcome);
-        }
-        setTimeout(hideWelcome, 2600);
       }
     })();
   </script>
-
-  {% block extra_js %}{% endblock %}
+  {% block extra_scripts %}{% endblock %}
 </body>
 </html>
