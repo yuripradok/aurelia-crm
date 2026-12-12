@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Aurelia CRM — restoran boshqaruv tizimi." />
-  <title>{% block title %}Aurelia CRM{% endblock %}</title>
+  <title>{% block title %}Aurelia{% endblock %}</title>
   <script>
     (function () {
       try {
@@ -17,9 +16,9 @@
         document.documentElement.setAttribute("lang", lang);
         document.documentElement.setAttribute("data-lang", lang);
 
-        var savedFlower = localStorage.getItem("aurelia_mobile_flower");
-        var flower = savedFlower === "pearl_blue" ? "pearl_blue" : "pink";
-        document.documentElement.setAttribute("data-flower", flower);
+        var savedPalette = localStorage.getItem("aurelia_palette");
+        var palette = savedPalette === "pearl_blue" ? "pearl_blue" : "rose_pearl";
+        document.documentElement.setAttribute("data-palette", palette);
 
         if (localStorage.getItem("aurelia_sound") === null) {
           localStorage.setItem("aurelia_sound", "on");
@@ -28,43 +27,47 @@
         document.documentElement.setAttribute("data-theme", "dark");
         document.documentElement.setAttribute("lang", "uz");
         document.documentElement.setAttribute("data-lang", "uz");
-        document.documentElement.setAttribute("data-flower", "pink");
+        document.documentElement.setAttribute("data-palette", "rose_pearl");
       }
     })();
   </script>
   <style>
     :root {
-      --bg: #14100e;
-      --surface: #1e1815;
-      --surface-2: #28201c;
-      --text: #fbf6f0;
-      --muted: #cbbca9;
-      --accent: #e06d2b;
-      --accent-2: #f2b84b;
-      --ok: #38b778;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(251, 246, 240, 0.14);
-      --panel-bg: rgba(24, 19, 16, 0.97);
+      --bg: #181312;
+      --surface: #231c1a;
+      --surface-2: #2e2421;
+      --text: #fff9f5;
+      --muted: #d6c5bc;
+      --accent: #e06d53;
+      --accent-2: #f4b6c2;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+      --border: rgba(255, 249, 245, 0.14);
+      --panel-bg: rgba(34, 26, 25, 0.96);
       --radius: 16px;
-      --rail-w: 242px;
-    }
-    html[data-theme="light"] {
-      --bg: #f6f1ea;
-      --surface: #ffffff;
-      --surface-2: #efe7dc;
-      --text: #1c1613;
-      --muted: #66584c;
-      --accent: #d45b19;
-      --accent-2: #b9770e;
-      --ok: #1f9259;
-      --warn: #c77700;
-      --danger: #dc2626;
-      --border: rgba(28, 22, 19, 0.14);
-      --panel-bg: rgba(252, 249, 244, 0.98);
+      --rail-w: 236px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    html[data-theme="light"] {
+      --bg: #fdf8fa;
+      --surface: #ffffff;
+      --surface-2: #f7eef2;
+      --text: #24191e;
+      --muted: #6f5b64;
+      --accent: #d9487d;
+      --accent-2: #0284c7;
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #e11d48;
+      --border: rgba(36, 25, 30, 0.12);
+      --panel-bg: rgba(255, 250, 252, 0.97);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -75,8 +78,13 @@
       max-width: 100%;
       overflow-x: clip;
     }
-    a { color: inherit; text-decoration: none; }
 
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Noutbuk chap yon panel */
     .side-rail {
       position: fixed;
       top: 14px;
@@ -87,48 +95,45 @@
       background: var(--panel-bg);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 14px 12px 12px;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 14px 34px rgba(30, 14, 22, 0.24);
       overflow-y: auto;
     }
-    .rail-top-group {
+
+    .rail-top {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
+
     .rail-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 2px 4px;
+      justify-content: space-between;
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
     }
+
     .rail-title {
       font-weight: 800;
-      font-size: 1rem;
-      line-height: 1.15;
-      display: block;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
     }
-    .rail-sub {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .role-pill {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 9px;
+
+    .role-badge {
+      padding: 6px 10px;
       border-radius: 10px;
-      background: rgba(242, 184, 75, 0.15);
-      border: 1px solid rgba(242, 184, 75, 0.3);
+      background: rgba(244, 182, 194, 0.16);
+      border: 1px solid rgba(244, 182, 194, 0.32);
       color: var(--accent-2);
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -137,133 +142,149 @@
     .rail-nav {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
+
     .rail-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 500;
+      padding: 9px 11px;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--muted);
       background: transparent;
       border: 1px solid transparent;
       cursor: pointer;
       width: 100%;
       text-align: left;
+      transition: transform 0.16s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
-    .rail-link:hover, .rail-link.active {
+
+    .rail-link:hover {
       color: var(--text);
       background: var(--surface-2);
       border-color: var(--border);
     }
+
     .rail-link.active {
-      color: var(--accent-2);
-      border-color: rgba(242, 184, 75, 0.38);
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(217, 72, 125, 0.24), rgba(56, 189, 248, 0.18));
+      border-color: rgba(244, 182, 194, 0.45);
       font-weight: 700;
     }
-    .lang-pill-tag {
-      font-size: 0.68rem;
+
+    .lang-current-tag {
+      font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(242, 184, 75, 0.18);
-      color: var(--accent-2);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
     }
 
-    .lang-drawer-panel {
+    .lang-box {
       display: none;
-      margin: 2px 0 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       padding: 6px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
     }
-    .lang-drawer-panel.is-open {
+
+    .lang-box.is-open {
       display: grid;
     }
-    .lang-choice-btn {
+
+    .lang-opt {
       padding: 6px 4px;
-      border-radius: 7px;
+      border-radius: 8px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .lang-choice-btn.active {
-      background: rgba(242, 184, 75, 0.22);
-      border-color: rgba(242, 184, 75, 0.55);
-      color: var(--accent-2);
+
+    .lang-opt.active {
+      background: var(--accent);
+      color: #ffffff;
     }
 
-    .rail-bottom-stack {
+    .rail-bottom {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-top: 8px;
+      gap: 7px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
     }
-    .rail-footer-actions {
+
+    .rail-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
     }
-    .rail-chip, .rail-exit {
+
+    .rail-btn, .rail-logout {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
       padding: 7px 8px;
       border-radius: 10px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .rail-exit {
+
+    .rail-logout {
       grid-column: span 2;
-      background: linear-gradient(135deg, var(--accent), #c85519);
-      color: #fff;
+      background: linear-gradient(135deg, #db2777, #0284c7);
+      color: #ffffff;
       border: 0;
     }
-    .rail-creator-box {
+
+    .rail-author {
       padding: 8px 9px;
       border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--muted);
       line-height: 1.35;
     }
-    .rail-creator-box strong {
+
+    .rail-author strong {
       color: var(--text);
     }
 
-    .mobile-top-bar,
-    .mobile-bottom-menu-btn,
-    .mobile-half-backdrop,
-    .mobile-flower-banner {
-      display: none;
-    }
-
+    /* Noutbukda ortiqcha takroriy bo'lim chiziqlarini yashirish */
     .workspace-shell {
       margin-left: calc(var(--rail-w) + 28px);
-      padding: 18px 20px 28px;
+      padding: 18px 22px 28px;
       min-height: 100vh;
     }
+
+    .workspace-shell nav,
+    .workspace-shell .subnav,
+    .workspace-shell .module-tabs,
+    .workspace-shell .quick-nav,
+    .workspace-shell .quick-actions-row {
+      display: none !important;
+    }
+
     .container {
       max-width: 1240px;
       margin: 0 auto;
     }
+
     .hero {
       display: flex;
       flex-wrap: wrap;
@@ -272,22 +293,26 @@
       gap: 12px;
       margin-bottom: 18px;
     }
+
     .hero h1 {
       margin: 0 0 4px;
-      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+      font-size: clamp(1.35rem, 2.6vw, 1.9rem);
       line-height: 1.2;
     }
+
     .hero p {
       margin: 0;
       color: var(--muted);
       font-size: 0.9rem;
     }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 16px;
       align-items: start;
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -295,18 +320,21 @@
       padding: 16px;
       min-width: 0;
     }
+
     .badge {
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.74rem;
-      font-weight: 600;
-      background: rgba(242, 184, 75, 0.15);
+      font-weight: 700;
+      background: rgba(244, 182, 194, 0.16);
       color: var(--accent-2);
     }
-    .badge.ok { background: rgba(56, 183, 120, 0.16); color: var(--ok); }
-    .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
-    .badge.danger { background: rgba(239, 68, 68, 0.16); color: var(--danger); }
+
+    .badge.ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+    .badge.warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
+    .badge.danger { background: rgba(251, 113, 133, 0.16); color: var(--danger); }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -315,185 +343,162 @@
       padding: 9px 14px;
       border-radius: 10px;
       border: 0;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.86rem;
       cursor: pointer;
-      background: linear-gradient(135deg, var(--accent), #c85519);
-      color: #fff;
+      background: linear-gradient(135deg, #db2777, #0284c7);
+      color: #ffffff;
     }
+
     .btn.secondary {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.88rem;
     }
+
     th, td {
       padding: 10px 8px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
-    th { color: var(--muted); font-weight: 600; }
 
-    .welcome-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      background: rgba(12, 9, 8, 0.72);
+    th {
+      color: var(--muted);
+      font-weight: 600;
     }
-    .welcome-overlay.is-hidden {
+
+    .mobile-top-bar,
+    .mobile-menu-fab,
+    .mobile-backdrop,
+    .mobile-center-flower {
       display: none;
     }
-    .welcome-card {
-      text-align: center;
-      padding: 24px 20px;
-      border-radius: 20px;
-      background: var(--surface);
-      border: 1px solid rgba(242, 184, 75, 0.45);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      width: 100%;
-      max-width: 420px;
-    }
-    .welcome-title {
-      margin: 8px 0;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--accent-2);
-    }
-    .welcome-text {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 0.9rem;
+
+    @keyframes pearlFlowerBreath {
+      0%, 100% {
+        transform: scale(0.97) rotate(-1.5deg);
+      }
+      50% {
+        transform: scale(1.04) rotate(1.8deg);
+      }
     }
 
-    @media (max-width: 820px) {
-      html[data-flower="pink"] body {
-        background:
-          radial-gradient(circle at 85% 12%, rgba(244, 114, 182, 0.22), transparent 45%),
-          radial-gradient(circle at 15% 88%, rgba(236, 72, 153, 0.16), transparent 50%),
-          var(--bg);
+    @keyframes petalFloatGentle {
+      0%, 100% {
+        transform: translateY(0px) rotate(-0.8deg);
       }
-      html[data-flower="pearl_blue"] body {
+      50% {
+        transform: translateY(-2px) rotate(0.9deg);
+      }
+    }
+
+    @keyframes petalDropAway {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+      45% {
+        opacity: 0.85;
+        transform: translate3d(10px, 46px, 0) rotate(16deg) scale(0.95);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(22px, 128px, 0) rotate(32deg) scale(0.78);
+      }
+    }
+
+    @keyframes ambientPearlDrift {
+      0%, 100% {
+        background-position: 0% 0%, 100% 100%, 50% 50%;
+      }
+      50% {
+        background-position: 100% 15%, 0% 85%, 50% 50%;
+      }
+    }
+
+    /* TELEFON KO'RINISHI (qora rang aralashmagan, pushti + marvarid moviy) */
+    @media (max-width: 820px) {
+      html, body {
+        background-size: 160% 160% !important;
+        animation: ambientPearlDrift 11s ease-in-out infinite;
+      }
+
+      html[data-palette="rose_pearl"] body {
         background:
-          radial-gradient(circle at 85% 12%, rgba(125, 211, 252, 0.26), transparent 45%),
-          radial-gradient(circle at 15% 88%, rgba(56, 189, 248, 0.18), transparent 50%),
-          var(--bg);
+          radial-gradient(circle at 18% 16%, rgba(255, 182, 213, 0.42), transparent 48%),
+          radial-gradient(circle at 84% 24%, rgba(165, 243, 252, 0.38), transparent 46%),
+          linear-gradient(160deg, #ffeef6 0%, #f4e8ff 52%, #e6f6ff 100%) !important;
+        color: #2c1624;
+      }
+
+      html[data-palette="pearl_blue"] body {
+        background:
+          radial-gradient(circle at 20% 18%, rgba(125, 211, 252, 0.46), transparent 48%),
+          radial-gradient(circle at 82% 76%, rgba(251, 207, 232, 0.42), transparent 50%),
+          linear-gradient(160deg, #e8f7ff 0%, #eef4ff 52%, #fff0f7 100%) !important;
+        color: #162333;
       }
 
       .mobile-top-bar {
         position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
+        top: 8px;
+        left: 10px;
+        right: 10px;
         z-index: 45;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 6px;
-        padding: 8px 10px;
-        background: var(--panel-bg);
-        border-bottom: 1px solid var(--border);
+        padding: 7px 10px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.84);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(236, 72, 153, 0.28);
+        box-shadow: 0 8px 22px rgba(219, 39, 119, 0.14);
       }
-      .mobile-top-title {
+
+      .mobile-top-brand {
         font-weight: 800;
-        font-size: 0.88rem;
-        color: var(--accent-2);
+        font-size: 0.92rem;
+        color: #be185d;
         white-space: nowrap;
       }
-      .mobile-top-row {
+
+      html[data-palette="pearl_blue"] .mobile-top-brand {
+        color: #0369a1;
+      }
+
+      .mobile-top-actions {
         display: flex;
         align-items: center;
         gap: 4px;
-        flex-wrap: nowrap;
       }
-      .top-ctrl-btn {
+
+      .m-btn {
         padding: 5px 7px;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-        background: var(--surface-2);
-        color: var(--text);
-        font-size: 0.7rem;
-        font-weight: 700;
-        cursor: pointer;
-        white-space: nowrap;
-      }
-
-      .mobile-flower-banner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 10px 12px;
-        margin-bottom: 14px;
-        border-radius: 14px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-      }
-      html[data-flower="pink"] .mobile-flower-banner {
-        border-color: rgba(244, 114, 182, 0.45);
-        background: linear-gradient(135deg, rgba(244, 114, 182, 0.16), var(--surface));
-      }
-      html[data-flower="pearl_blue"] .mobile-flower-banner {
-        border-color: rgba(125, 211, 252, 0.55);
-        background: linear-gradient(135deg, rgba(125, 211, 252, 0.18), var(--surface));
-      }
-      .mobile-flower-left {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        min-width: 0;
-      }
-      .mobile-flower-svg {
-        width: 38px;
-        height: 38px;
-        flex-shrink: 0;
-      }
-      .petal-main {
-        fill: #f472b6;
-        transition: fill 0.25s ease;
-      }
-      .petal-soft {
-        fill: #fbcfe8;
-        transition: fill 0.25s ease;
-      }
-      .petal-center {
-        fill: #fef08a;
-        transition: fill 0.25s ease;
-      }
-      html[data-flower="pearl_blue"] .petal-main {
-        fill: #38bdf8;
-      }
-      html[data-flower="pearl_blue"] .petal-soft {
-        fill: #e0f2fe;
-      }
-      html[data-flower="pearl_blue"] .petal-center {
-        fill: #f8fafc;
-      }
-      .mobile-flower-label {
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: var(--text);
-        line-height: 1.25;
-      }
-      .mobile-flower-switch {
-        padding: 6px 9px;
         border-radius: 9px;
-        border: 1px solid var(--border);
-        background: var(--surface-2);
-        color: var(--text);
+        border: 1px solid rgba(219, 39, 119, 0.24);
+        background: rgba(255, 255, 255, 0.9);
+        color: #3b1d2e;
         font-size: 0.7rem;
         font-weight: 700;
         cursor: pointer;
         white-space: nowrap;
       }
 
-      .mobile-bottom-menu-btn {
+      html[data-palette="pearl_blue"] .m-btn {
+        border-color: rgba(2, 132, 199, 0.28);
+        color: #162a3d;
+      }
+
+      .mobile-menu-fab {
         position: fixed;
         right: 14px;
         bottom: 14px;
@@ -501,101 +506,187 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 48px;
-        height: 48px;
+        width: 50px;
+        height: 50px;
         border-radius: 999px;
-        border: 0;
-        background: var(--accent);
-        color: #fff;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        border: 1.5px solid rgba(255, 255, 255, 0.85);
+        background: linear-gradient(135deg, #f472b6, #38bdf8);
+        color: #ffffff;
+        font-size: 1.1rem;
+        font-weight: 800;
+        box-shadow: 0 10px 24px rgba(236, 72, 153, 0.34);
         cursor: pointer;
       }
 
-      .mobile-half-backdrop {
+      .mobile-backdrop {
         display: none;
         position: fixed;
         inset: 0;
         z-index: 50;
-        background: rgba(0, 0, 0, 0.52);
+        background: rgba(255, 240, 247, 0.45);
+        backdrop-filter: blur(3px);
       }
-      .mobile-half-backdrop.is-open {
+
+      .mobile-backdrop.is-open {
         display: block;
       }
 
+      /* Chap menyu: nafis gul barglari ustida bo'limlar */
       .side-rail {
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: 248px;
-        max-width: 82vw;
-        border-radius: 0 18px 18px 0;
+        top: 10px;
+        left: 8px;
+        bottom: 10px;
+        width: 236px;
+        max-width: 78vw;
+        border-radius: 22px;
         z-index: 60;
-        transform: translateX(-105%);
-        transition: transform 0.24s ease;
+        background: linear-gradient(165deg, rgba(255, 228, 240, 0.96), rgba(224, 242, 254, 0.96));
+        border: 1px solid rgba(244, 114, 182, 0.38);
+        box-shadow: 12px 0 30px rgba(236, 72, 153, 0.2);
+        color: #2d1826;
+        transform: translateX(-112%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
+
       .side-rail.is-open-mobile {
         transform: translateX(0);
+      }
+
+      .side-rail .rail-title,
+      .side-rail .rail-author strong {
+        color: #9d174d;
+      }
+
+      html[data-palette="pearl_blue"] .side-rail .rail-title,
+      html[data-palette="pearl_blue"] .side-rail .rail-author strong {
+        color: #075985;
+      }
+
+      .side-rail .rail-link {
+        padding: 10px 14px;
+        border-radius: 4px 24px 8px 24px;
+        background: linear-gradient(135deg, rgba(255, 182, 213, 0.78), rgba(186, 230, 253, 0.78));
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        color: #2b1422;
+        font-weight: 700;
+        box-shadow: 0 6px 14px rgba(236, 72, 153, 0.16);
+        animation: petalFloatGentle 4.2s ease-in-out infinite;
+      }
+
+      .side-rail .rail-link:nth-child(even) {
+        border-radius: 24px 4px 24px 8px;
+        background: linear-gradient(135deg, rgba(186, 230, 253, 0.82), rgba(251, 207, 232, 0.82));
+        animation-delay: 0.3s;
+      }
+
+      .side-rail .rail-link.active {
+        background: linear-gradient(135deg, #f472b6, #38bdf8);
+        color: #ffffff;
+        border-color: #ffffff;
+      }
+
+      .side-rail .rail-link.is-petal-shedding {
+        animation: petalDropAway 0.52s cubic-bezier(0.32, 0, 0.67, 1) forwards !important;
+        pointer-events: none;
+      }
+
+      .side-rail .rail-btn,
+      .side-rail .rail-author,
+      .side-rail .lang-box {
+        background: rgba(255, 255, 255, 0.76);
+        border-color: rgba(244, 114, 182, 0.28);
+        color: #2d1826;
+      }
+
+      /* Rolga kirgach o'rtada mukammal gul ustida faqat Aurelia so'zi */
+      body.is-role-home-mobile .container > *:not(.mobile-center-flower) {
+        display: none !important;
+      }
+
+      body.is-role-home-mobile .mobile-center-flower {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 110px);
+      }
+
+      .mobile-center-flower {
+        display: none;
+      }
+
+      .flower-medallion {
+        position: relative;
+        width: 246px;
+        height: 246px;
+        display: grid;
+        place-items: center;
+        animation: pearlFlowerBreath 5s ease-in-out infinite;
+      }
+
+      .flower-svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 14px 28px rgba(236, 72, 153, 0.28));
+      }
+
+      .flower-word-only {
+        position: relative;
+        z-index: 2;
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 2rem;
+        letter-spacing: 0.03em;
+        color: #ffffff;
+        text-shadow: 0 2px 12px rgba(219, 39, 119, 0.65), 0 0 18px rgba(56, 189, 248, 0.55);
       }
 
       .workspace-shell {
         margin-left: 0;
         width: 100%;
-        padding: 56px 12px 84px;
+        padding: 58px 12px 82px;
       }
+
+      .card {
+        background: rgba(255, 255, 255, 0.86);
+        color: #24191e;
+        border: 1px solid rgba(236, 72, 153, 0.22);
+        box-shadow: 0 8px 22px rgba(236, 72, 153, 0.08);
+      }
+
       .grid {
         grid-template-columns: 1fr;
-      }
-      .card {
-        padding: 14px;
-      }
-      table {
-        display: block;
-        overflow-x: auto;
-        max-width: 100%;
-        white-space: nowrap;
       }
     }
   </style>
   {% block extra_head %}{% endblock %}
 </head>
-<body>
-  {% if welcome_banner %}
-    <div class="welcome-overlay" id="welcomeOverlay">
-      <div class="welcome-card">
-        <span class="badge">{{ welcome_banner.role_label }}</span>
-        <h2 class="welcome-title" id="welcomeGreetingTitle">Xush kelibsiz, {{ welcome_banner.staff_name }}!</h2>
-        <p class="welcome-text" id="welcomeSubText">Smena oynasi tayyor.</p>
-        <button type="button" class="btn" id="closeWelcomeBtn">Kirish</button>
-      </div>
-    </div>
-  {% endif %}
-
-  <header class="mobile-top-bar" aria-label="Yuqori boshqaruv">
-    <span class="mobile-top-title">Aurelia CRM</span>
-    <div class="mobile-top-row">
-      <button type="button" class="top-ctrl-btn" id="mobileSoundBtn">Ovoz: Yon</button>
-      <button type="button" class="top-ctrl-btn" id="mobileThemeBtn">Kunduzgi</button>
-      <button type="button" class="top-ctrl-btn" id="mobileLangBtn">UZ</button>
+<body class="{% if active_nav == 'dashboard' and current_role_key %}is-role-home-mobile{% endif %}">
+  <header class="mobile-top-bar" aria-label="Aurelia">
+    <span class="mobile-top-brand">Aurelia</span>
+    <div class="mobile-top-actions">
+      <button type="button" class="m-btn" id="mobileSoundBtn">♪</button>
+      <button type="button" class="m-btn" id="mobileThemeBtn">☀/☾</button>
+      <button type="button" class="m-btn" id="mobilePaletteBtn">✿/❄</button>
+      <button type="button" class="m-btn" id="mobileLangBtn">UZ</button>
       {% if current_role_key %}
-        <a href="/role-logout/" class="top-ctrl-btn" id="mobileExitLink">Chiqish</a>
+        <a href="/role-logout/" class="m-btn" id="mobileExitBtn">↩</a>
       {% endif %}
     </div>
   </header>
 
-  <button type="button" class="mobile-bottom-menu-btn" id="mobileMenuOpenBtn" aria-label="Menyu">☰</button>
-  <div class="mobile-half-backdrop" id="mobileHalfBackdrop"></div>
+  <button type="button" class="mobile-menu-fab" id="mobileMenuBtn" aria-label="Aurelia">☰</button>
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
 
-  <aside class="side-rail" id="sideRailPanel" aria-label="Bo'limlar paneli">
-    <div class="rail-top-group">
+  <aside class="side-rail" id="sideRail" aria-label="Aurelia">
+    <div class="rail-top">
       <a class="rail-brand" href="/">
-        <div>
-          <span class="rail-title">Aurelia CRM</span>
-          <span class="rail-sub" id="railSubLabel">Restoran boshqaruv tizimi</span>
-        </div>
+        <span class="rail-title">Aurelia</span>
       </a>
 
       {% if current_role_label %}
-        <div class="role-pill">
+        <div class="role-badge">
           <span>{{ current_role_label }}</span>
           {% if current_staff_name and current_staff_name != current_role_label %}
             <span>· {{ current_staff_name }}</span>
@@ -620,149 +711,146 @@
           <a href="/hall/" class="rail-link {% if active_nav == 'hall' %}active{% endif %}" data-i18n="nav_hall">Zal</a>
         {% endif %}
 
-        <button type="button" class="rail-link" id="langDrawerToggleBtn">
-          <span data-i18n="lang_menu">Til / Язык / Lang</span>
-          <span class="lang-pill-tag" id="currentLangBadge">UZ</span>
+        <button type="button" class="rail-link" id="langToggleBtn">
+          <span data-i18n="lang_label">Til</span>
+          <span class="lang-current-tag" id="railLangTag">UZ</span>
         </button>
 
-        <div class="lang-drawer-panel" id="langDrawerPanel">
-          <button type="button" class="lang-choice-btn" data-set-lang="uz">UZ</button>
-          <button type="button" class="lang-choice-btn" data-set-lang="ru">RU</button>
-          <button type="button" class="lang-choice-btn" data-set-lang="en">EN</button>
+        <div class="lang-box" id="langBox">
+          <button type="button" class="lang-opt" data-lang-choice="uz">UZ</button>
+          <button type="button" class="lang-opt" data-lang-choice="ru">RU</button>
+          <button type="button" class="lang-opt" data-lang-choice="en">EN</button>
         </div>
       </nav>
     </div>
 
-    <div class="rail-bottom-stack">
-      <div class="rail-footer-actions">
-        <button type="button" class="rail-chip" id="railSoundBtn">Ovoz: Yon</button>
-        <button type="button" class="rail-chip" id="railThemeBtn">Kunduzgi</button>
+    <div class="rail-bottom">
+      <div class="rail-controls">
+        <button type="button" class="rail-btn" id="railSoundBtn">Ovoz: Yon</button>
+        <button type="button" class="rail-btn" id="railThemeBtn">Kunduzgi</button>
+        <button type="button" class="rail-btn" style="grid-column: span 2;" id="railPaletteBtn">Pushti / Marvarid moviy</button>
         {% if current_role_key %}
-          <a href="/role-logout/" class="rail-exit" id="railExitLink">Chiqish</a>
+          <a href="/role-logout/" class="rail-logout" id="railLogoutBtn">Chiqish</a>
         {% endif %}
       </div>
 
-      <div class="rail-creator-box" id="creatorInfoBox">
-        <strong>Yaratuvchi haqida:</strong> Aurelia CRM restoran boshqaruv tizimi loyihasi muallifi tomonidan ishlab chiqilgan.
+      <div class="rail-author" id="authorNote">
+        <strong>Aurelia:</strong> Muallif tomonidan yaratilgan.
       </div>
     </div>
   </aside>
 
   <div class="workspace-shell">
-    <div class="mobile-flower-banner" id="mobileFlowerBanner">
-      <div class="mobile-flower-left">
-        <svg class="mobile-flower-svg" viewBox="0 0 48 48" aria-hidden="true">
-          <ellipse class="petal-main" cx="24" cy="11" rx="6.5" ry="9" />
-          <ellipse class="petal-main" cx="24" cy="37" rx="6.5" ry="9" />
-          <ellipse class="petal-main" cx="11" cy="24" rx="9" ry="6.5" />
-          <ellipse class="petal-main" cx="37" cy="24" rx="9" ry="6.5" />
-          <ellipse class="petal-soft" cx="15" cy="15" rx="6" ry="8" transform="rotate(-45 15 15)" />
-          <ellipse class="petal-soft" cx="33" cy="15" rx="6" ry="8" transform="rotate(45 33 15)" />
-          <ellipse class="petal-soft" cx="15" cy="33" rx="6" ry="8" transform="rotate(45 15 33)" />
-          <ellipse class="petal-soft" cx="33" cy="33" rx="6" ry="8" transform="rotate(-45 33 33)" />
-          <circle class="petal-center" cx="24" cy="24" r="5.5" />
-        </svg>
-        <span class="mobile-flower-label" id="mobileFlowerLabel">Pushti gul</span>
+    <main class="container" id="appContainer">
+      <div class="mobile-center-flower" aria-hidden="true">
+        <div class="flower-medallion">
+          <svg class="flower-svg" viewBox="0 0 240 240">
+            <defs>
+              <linearGradient id="aureliaPetalGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9ec7" />
+                <stop offset="55%" stop-color="#f472b6" />
+                <stop offset="100%" stop-color="#bae6fd" />
+              </linearGradient>
+              <linearGradient id="aureliaPetalGradB" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e0f2fe" />
+                <stop offset="55%" stop-color="#7dd3fc" />
+                <stop offset="100%" stop-color="#fbcfe8" />
+              </linearGradient>
+              <radialGradient id="aureliaCoreGrad" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="65%" stop-color="#fbcfe8" />
+                <stop offset="100%" stop-color="#f472b6" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(120,120)">
+              <ellipse cx="0" cy="-64" rx="28" ry="44" fill="url(#aureliaPetalGradA)" />
+              <ellipse cx="0" cy="64" rx="28" ry="44" fill="url(#aureliaPetalGradA)" />
+              <ellipse cx="-64" cy="0" rx="44" ry="28" fill="url(#aureliaPetalGradB)" />
+              <ellipse cx="64" cy="0" rx="44" ry="28" fill="url(#aureliaPetalGradB)" />
+              <ellipse cx="-45" cy="-45" rx="26" ry="42" transform="rotate(-45 -45 -45)" fill="url(#aureliaPetalGradB)" />
+              <ellipse cx="45" cy="-45" rx="26" ry="42" transform="rotate(45 45 -45)" fill="url(#aureliaPetalGradA)" />
+              <ellipse cx="-45" cy="45" rx="26" ry="42" transform="rotate(45 -45 45)" fill="url(#aureliaPetalGradA)" />
+              <ellipse cx="45" cy="45" rx="26" ry="42" transform="rotate(-45 45 45)" fill="url(#aureliaPetalGradB)" />
+              <circle cx="0" cy="0" r="46" fill="url(#aureliaCoreGrad)" />
+            </g>
+          </svg>
+          <span class="flower-word-only">Aurelia</span>
+        </div>
       </div>
-      <button type="button" class="mobile-flower-switch" id="mobileFlowerSwitchBtn">Marvarid moviy</button>
-    </div>
 
-    <main class="container" id="mainContentContainer">
       {% block content %}{% endblock %}
     </main>
   </div>
 
   <script>
     (function () {
-      var rail = document.getElementById("sideRailPanel");
-      var openBtn = document.getElementById("mobileMenuOpenBtn");
-      var backdrop = document.getElementById("mobileHalfBackdrop");
-      var mobileThemeBtn = document.getElementById("mobileThemeBtn");
-      var railThemeBtn = document.getElementById("railThemeBtn");
+      var rail = document.getElementById("sideRail");
+      var menuBtn = document.getElementById("mobileMenuBtn");
+      var backdrop = document.getElementById("mobileBackdrop");
       var mobileSoundBtn = document.getElementById("mobileSoundBtn");
       var railSoundBtn = document.getElementById("railSoundBtn");
+      var mobileThemeBtn = document.getElementById("mobileThemeBtn");
+      var railThemeBtn = document.getElementById("railThemeBtn");
+      var mobilePaletteBtn = document.getElementById("mobilePaletteBtn");
+      var railPaletteBtn = document.getElementById("railPaletteBtn");
       var mobileLangBtn = document.getElementById("mobileLangBtn");
-      var mobileExitLink = document.getElementById("mobileExitLink");
-      var railExitLink = document.getElementById("railExitLink");
-      var langDrawerToggleBtn = document.getElementById("langDrawerToggleBtn");
-      var langDrawerPanel = document.getElementById("langDrawerPanel");
-      var currentLangBadge = document.getElementById("currentLangBadge");
-      var creatorInfoBox = document.getElementById("creatorInfoBox");
-      var railSubLabel = document.getElementById("railSubLabel");
-      var welcomeOverlay = document.getElementById("welcomeOverlay");
-      var closeWelcomeBtn = document.getElementById("closeWelcomeBtn");
-      var welcomeSubText = document.getElementById("welcomeSubText");
-      var mobileFlowerLabel = document.getElementById("mobileFlowerLabel");
-      var mobileFlowerSwitchBtn = document.getElementById("mobileFlowerSwitchBtn");
-      var mainContainer = document.getElementById("mainContentContainer");
+      var mobileExitBtn = document.getElementById("mobileExitBtn");
+      var railLogoutBtn = document.getElementById("railLogoutBtn");
+      var langToggleBtn = document.getElementById("langToggleBtn");
+      var langBox = document.getElementById("langBox");
+      var railLangTag = document.getElementById("railLangTag");
+      var authorNote = document.getElementById("authorNote");
+      var appContainer = document.getElementById("appContainer");
 
-      var i18nMap = {
+      var UI_TEXT = {
         uz: {
-          sub: "Restoran boshqaruv tizimi",
-          dark: "Tungi rejim",
-          light: "Kunduzgi rejim",
-          soundOn: "Ovoz: Yon",
-          soundOff: "Ovoz: O‘ch",
-          exit: "Chiqish",
-          enter: "Kirish",
-          langMenu: "Til / Язык / Lang",
           nav_dashboard: "Asosiy",
           nav_waiter: "Ofitsiant",
           nav_billing: "Kassa",
           nav_kitchen: "Oshxona",
           nav_hall: "Zal",
-          creator: "<strong>Yaratuvchi haqida:</strong> Aurelia CRM restoran boshqaruv tizimi loyihasi muallifi tomonidan ishlab chiqilgan.",
-          welcomeSub: "Smena oynasi tayyor.",
-          pinkFlower: "Pushti gul",
-          pearlBlueFlower: "Marvarid moviy gul",
-          switchToPearlBlue: "Marvarid moviy",
-          switchToPink: "Pushti gul"
+          lang_label: "Til",
+          sound_on: "Ovoz: Yon",
+          sound_off: "Ovoz: O‘ch",
+          theme_to_light: "Kunduzgi",
+          theme_to_dark: "Tungi",
+          palette_label: "Pushti / Marvarid moviy",
+          logout: "Chiqish",
+          author: "<strong>Aurelia:</strong> Muallif tomonidan yaratilgan."
         },
         ru: {
-          sub: "Система управления рестораном",
-          dark: "Ночной режим",
-          light: "Дневной режим",
-          soundOn: "Звук: Вкл",
-          soundOff: "Звук: Выкл",
-          exit: "Выход",
-          enter: "Войти",
-          langMenu: "Язык / Til / Lang",
           nav_dashboard: "Главная",
           nav_waiter: "Официант",
           nav_billing: "Касса",
           nav_kitchen: "Кухня",
           nav_hall: "Зал",
-          creator: "<strong>О создателе:</strong> Система управления рестораном Aurelia CRM разработана автором проекта.",
-          welcomeSub: "Окно смены готово.",
-          pinkFlower: "Розовый цветок",
-          pearlBlueFlower: "Жемчужно-голубой цветок",
-          switchToPearlBlue: "Жемчужно-голубой",
-          switchToPink: "Розовый цветок"
+          lang_label: "Язык",
+          sound_on: "Звук: Вкл",
+          sound_off: "Звук: Выкл",
+          theme_to_light: "Дневной",
+          theme_to_dark: "Ночной",
+          palette_label: "Розовый / Жемчужный",
+          logout: "Выход",
+          author: "<strong>Aurelia:</strong> Создано автором проекта."
         },
         en: {
-          sub: "Restaurant management system",
-          dark: "Dark mode",
-          light: "Light mode",
-          soundOn: "Sound: On",
-          soundOff: "Sound: Off",
-          exit: "Exit",
-          enter: "Enter",
-          langMenu: "Lang / Til / Язык",
-          nav_dashboard: "Dashboard",
+          nav_dashboard: "Home",
           nav_waiter: "Waiter",
           nav_billing: "Billing",
           nav_kitchen: "Kitchen",
           nav_hall: "Hall",
-          creator: "<strong>About creator:</strong> Aurelia CRM restaurant management system built by the project creator.",
-          welcomeSub: "Shift workspace is ready.",
-          pinkFlower: "Pink flower",
-          pearlBlueFlower: "Pearl blue flower",
-          switchToPearlBlue: "Pearl blue",
-          switchToPink: "Pink flower"
+          lang_label: "Language",
+          sound_on: "Sound: On",
+          sound_off: "Sound: Off",
+          theme_to_light: "Light",
+          theme_to_dark: "Dark",
+          palette_label: "Rose / Pearl Blue",
+          logout: "Exit",
+          author: "<strong>Aurelia:</strong> Created by the project author."
         }
       };
 
-      var phraseReplacements = {
+      var WORD_MAP = {
         ru: {
           "Xodimlar Terminali": "Терминал сотрудников",
           "Navbatchi rol va kirish kodi": "Роль смены и код доступа",
@@ -772,8 +860,8 @@
           "Kirish kodi (PIN)": "Код доступа (PIN)",
           "Smena oynasini ochish": "Открыть окно смены",
           "Boshqaruv markazi": "Центр управления",
-          "Hisobni yangilash": "Обновить расчёт",
-          "Menyu": "Меню"
+          "Boshqaruv va bitta tugmali hisoblagich": "Управление и быстрый подсчёт",
+          "Hisobni yangilash": "Обновить расчёт"
         },
         en: {
           "Xodimlar Terminali": "Staff Terminal",
@@ -784,8 +872,8 @@
           "Kirish kodi (PIN)": "Access code (PIN)",
           "Smena oynasini ochish": "Open shift window",
           "Boshqaruv markazi": "Control center",
-          "Hisobni yangilash": "Refresh summary",
-          "Menyu": "Menu"
+          "Boshqaruv va bitta tugmali hisoblagich": "Control and quick counter",
+          "Hisobni yangilash": "Refresh summary"
         }
       };
 
@@ -801,8 +889,8 @@
         return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
       }
 
-      function getFlower() {
-        return document.documentElement.getAttribute("data-flower") === "pearl_blue" ? "pearl_blue" : "pink";
+      function getPalette() {
+        return document.documentElement.getAttribute("data-palette") === "pearl_blue" ? "pearl_blue" : "rose_pearl";
       }
 
       function isSoundOn() {
@@ -813,7 +901,7 @@
         }
       }
 
-      function playChime() {
+      function playPleasantSound(freq) {
         if (!isSoundOn()) return;
         try {
           var AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -821,187 +909,185 @@
           var ctx = new AudioCtx();
           var osc = ctx.createOscillator();
           var gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(740, ctx.currentTime);
-          gain.gain.setValueAtTime(0.05, ctx.currentTime);
+          osc.type = "triangle";
+          var f = freq || 680;
+          osc.frequency.setValueAtTime(f, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.22, ctx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 0.14);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
-          osc.stop(ctx.currentTime + 0.11);
+          osc.stop(ctx.currentTime + 0.15);
         } catch (e) {}
       }
 
-      function translateContent(lang) {
-        if (!mainContainer) return;
-        var dict = i18nMap[lang] || i18nMap.uz;
-
-        if (!mainContainer.dataset.uzSnapshot) {
-          mainContainer.dataset.uzSnapshot = mainContainer.innerHTML;
+      function translatePageContent(lang) {
+        if (!appContainer) return;
+        if (!appContainer.dataset.originalHtml) {
+          appContainer.dataset.originalHtml = appContainer.innerHTML;
         }
+        appContainer.innerHTML = appContainer.dataset.originalHtml;
 
-        if (lang === "uz") {
-          mainContainer.innerHTML = mainContainer.dataset.uzSnapshot;
-          return;
-        }
-
-        mainContainer.innerHTML = mainContainer.dataset.uzSnapshot;
-        var map = phraseReplacements[lang];
+        if (lang === "uz") return;
+        var map = WORD_MAP[lang];
         if (!map) return;
 
-        var walker = document.createTreeWalker(mainContainer, NodeFilter.SHOW_TEXT, null, false);
-        var node;
-        while ((node = walker.nextNode())) {
-          var raw = node.nodeValue;
-          if (!raw) continue;
-          var trimmed = raw.trim();
-          if (trimmed && map[trimmed]) {
-            node.nodeValue = raw.replace(trimmed, map[trimmed]);
+        var walker = document.createTreeWalker(appContainer, NodeFilter.SHOW_TEXT, null, false);
+        var current;
+        while ((current = walker.nextNode())) {
+          if (!current.nodeValue) continue;
+          var text = current.nodeValue.trim();
+          if (text && map[text]) {
+            current.nodeValue = current.nodeValue.replace(text, map[text]);
           }
         }
 
-        mainContainer.querySelectorAll("[placeholder]").forEach(function (el) {
+        appContainer.querySelectorAll("[placeholder]").forEach(function (el) {
           var ph = el.getAttribute("placeholder");
           if (ph && map[ph]) {
             el.setAttribute("placeholder", map[ph]);
           }
         });
-
-        mainContainer.querySelectorAll("[data-i18n]").forEach(function (el) {
-          var key = el.getAttribute("data-i18n");
-          if (key && dict[key]) {
-            el.textContent = dict[key];
-          }
-        });
       }
 
-      function syncUI() {
+      function renderAll() {
         var lang = getLang();
         var theme = getTheme();
-        var flower = getFlower();
         var sound = isSoundOn();
-        var dict = i18nMap[lang] || i18nMap.uz;
+        var dict = UI_TEXT[lang] || UI_TEXT.uz;
 
         document.documentElement.setAttribute("lang", lang);
         document.documentElement.setAttribute("data-lang", lang);
 
-        if (currentLangBadge) currentLangBadge.textContent = lang.toUpperCase();
+        if (railLangTag) railLangTag.textContent = lang.toUpperCase();
         if (mobileLangBtn) mobileLangBtn.textContent = lang.toUpperCase();
-        if (railSubLabel) railSubLabel.textContent = dict.sub;
-        if (creatorInfoBox) creatorInfoBox.innerHTML = dict.creator;
-        if (welcomeSubText) welcomeSubText.textContent = dict.welcomeSub;
-        if (closeWelcomeBtn) closeWelcomeBtn.textContent = dict.enter;
-        if (mobileExitLink) mobileExitLink.textContent = dict.exit;
-        if (railExitLink) railExitLink.textContent = dict.exit;
-        if (openBtn) openBtn.setAttribute("aria-label", dict.nav_dashboard);
+        if (authorNote) authorNote.innerHTML = dict.author;
+        if (railLogoutBtn) railLogoutBtn.textContent = dict.logout;
+        if (railPaletteBtn) railPaletteBtn.textContent = dict.palette_label;
+
+        var themeTxt = theme === "light" ? dict.theme_to_dark : dict.theme_to_light;
+        if (railThemeBtn) railThemeBtn.textContent = themeTxt;
+
+        var soundTxt = sound ? dict.sound_on : dict.sound_off;
+        if (railSoundBtn) railSoundBtn.textContent = soundTxt;
 
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
-          var key = el.getAttribute("data-i18n");
-          if (key && dict[key]) {
-            el.textContent = dict[key];
-          }
+          var k = el.getAttribute("data-i18n");
+          if (k && dict[k]) el.textContent = dict[k];
         });
 
-        var themeLabel = theme === "light" ? dict.dark : dict.light;
-        if (mobileThemeBtn) mobileThemeBtn.textContent = themeLabel;
-        if (railThemeBtn) railThemeBtn.textContent = themeLabel;
-
-        var soundLabel = sound ? dict.soundOn : dict.soundOff;
-        if (mobileSoundBtn) mobileSoundBtn.textContent = soundLabel;
-        if (railSoundBtn) railSoundBtn.textContent = soundLabel;
-
-        if (mobileFlowerLabel) {
-          mobileFlowerLabel.textContent = flower === "pearl_blue" ? dict.pearlBlueFlower : dict.pinkFlower;
-        }
-        if (mobileFlowerSwitchBtn) {
-          mobileFlowerSwitchBtn.textContent = flower === "pearl_blue" ? dict.switchToPink : dict.switchToPearlBlue;
-        }
-
-        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+        document.querySelectorAll("[data-lang-choice]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang-choice") === lang);
         });
 
-        translateContent(lang);
+        translatePageContent(lang);
+      }
+
+      function toggleSound() {
+        var next = isSoundOn() ? "off" : "on";
+        try { localStorage.setItem("aurelia_sound", next); } catch (e) {}
+        renderAll();
+        if (next === "on") playPleasantSound(760);
       }
 
       function toggleTheme() {
         var next = getTheme() === "light" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", next);
         try { localStorage.setItem("aurelia_theme", next); } catch (e) {}
-        playChime();
-        syncUI();
+        playPleasantSound(640);
+        renderAll();
       }
 
-      function toggleSound() {
-        var next = isSoundOn() ? "off" : "on";
-        try { localStorage.setItem("aurelia_sound", next); } catch (e) {}
-        syncUI();
-        if (next === "on") playChime();
+      function togglePalette() {
+        var next = getPalette() === "pearl_blue" ? "rose_pearl" : "pearl_blue";
+        document.documentElement.setAttribute("data-palette", next);
+        try { localStorage.setItem("aurelia_palette", next); } catch (e) {}
+        playPleasantSound(820);
+        renderAll();
       }
 
-      function setLang(nextLang) {
+      function setLanguage(nextLang) {
         if (nextLang !== "uz" && nextLang !== "ru" && nextLang !== "en") nextLang = "uz";
         try { localStorage.setItem("aurelia_lang", nextLang); } catch (e) {}
-        syncUI();
-        playChime();
+        renderAll();
+        playPleasantSound(720);
       }
 
-      function toggleFlower() {
-        var next = getFlower() === "pearl_blue" ? "pink" : "pearl_blue";
-        document.documentElement.setAttribute("data-flower", next);
-        try { localStorage.setItem("aurelia_mobile_flower", next); } catch (e) {}
-        playChime();
-        syncUI();
-      }
-
-      function closeMenu() {
+      function closeMobileRail() {
         if (rail) rail.classList.remove("is-open-mobile");
         if (backdrop) backdrop.classList.remove("is-open");
       }
 
-      if (openBtn && rail && backdrop) {
-        openBtn.addEventListener("click", function () {
+      if (menuBtn && rail && backdrop) {
+        menuBtn.addEventListener("click", function () {
           rail.classList.toggle("is-open-mobile");
           backdrop.classList.toggle("is-open");
-          playChime();
+          playPleasantSound(620);
         });
-        backdrop.addEventListener("click", closeMenu);
+        backdrop.addEventListener("click", closeMobileRail);
       }
 
-      if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
-      if (railThemeBtn) railThemeBtn.addEventListener("click", toggleTheme);
       if (mobileSoundBtn) mobileSoundBtn.addEventListener("click", toggleSound);
       if (railSoundBtn) railSoundBtn.addEventListener("click", toggleSound);
-      if (mobileFlowerSwitchBtn) mobileFlowerSwitchBtn.addEventListener("click", toggleFlower);
+      if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
+      if (railThemeBtn) railThemeBtn.addEventListener("click", toggleTheme);
+      if (mobilePaletteBtn) mobilePaletteBtn.addEventListener("click", togglePalette);
+      if (railPaletteBtn) railPaletteBtn.addEventListener("click", togglePalette);
 
-      if (langDrawerToggleBtn && langDrawerPanel) {
-        langDrawerToggleBtn.addEventListener("click", function () {
-          langDrawerPanel.classList.toggle("is-open");
+      if (langToggleBtn && langBox) {
+        langToggleBtn.addEventListener("click", function () {
+          langBox.classList.toggle("is-open");
+          playPleasantSound(680);
         });
       }
 
       if (mobileLangBtn) {
         mobileLangBtn.addEventListener("click", function () {
           var cur = getLang();
-          var next = cur === "uz" ? "ru" : (cur === "ru" ? "en" : "uz");
-          setLang(next);
+          setLanguage(cur === "uz" ? "ru" : (cur === "ru" ? "en" : "uz"));
         });
       }
 
-      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      document.querySelectorAll("[data-lang-choice]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          setLang(btn.getAttribute("data-set-lang"));
-          if (langDrawerPanel) langDrawerPanel.classList.remove("is-open");
+          setLanguage(btn.getAttribute("data-lang-choice"));
+          if (langBox) langBox.classList.remove("is-open");
         });
       });
 
-      if (closeWelcomeBtn && welcomeOverlay) {
-        closeWelcomeBtn.addEventListener("click", function () {
-          welcomeOverlay.classList.add("is-hidden");
-          playChime();
+      /* Telefonda bo'lim bosilganda barg tushib ketadi, keyin sahifaga o'tadi */
+      document.querySelectorAll(".side-rail .rail-link[href]").forEach(function (link) {
+        link.addEventListener("click", function (ev) {
+          var href = link.getAttribute("href");
+          if (!href || href.startsWith("#")) return;
+          if (window.innerWidth <= 820) {
+            ev.preventDefault();
+            playPleasantSound(590);
+            link.classList.add("is-petal-shedding");
+            setTimeout(function () {
+              window.location.href = href;
+            }, 460);
+          } else {
+            playPleasantSound(660);
+          }
+        });
+      });
+
+      document.addEventListener("pointerdown", function (ev) {
+        var target = ev.target.closest("button, a.btn, .rail-btn, .m-btn, .mobile-menu-fab");
+        if (target && !target.classList.contains("rail-link")) {
+          playPleasantSound(700);
+        }
+      });
+
+      if (mobileExitBtn) {
+        mobileExitBtn.addEventListener("click", function () {
+          playPleasantSound(520);
         });
       }
 
-      syncUI();
+      renderAll();
     })();
   </script>
   {% block extra_scripts %}{% endblock %}
