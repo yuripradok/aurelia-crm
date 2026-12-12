@@ -472,7 +472,6 @@
       z-index: 1;
     }
 
-    /* Diagramma va reyting bo'limi — faqat "Diagramma & Reyting" bo'limida ko'rinadi */
     .diagram-rating-section {
       display: none;
     }
@@ -570,7 +569,6 @@
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
     }
 
-    /* Diagrammadagi "Biz" ustuni va boshqa ustunlar bosiladigan ko'rinishda */
     .chart-bars-wrap {
       display: flex;
       align-items: flex-end;
@@ -633,7 +631,6 @@
       max-width: 100%;
     }
 
-    /* "Biz haqimizda" va Raqobatchilar ma'lumot kartasi */
     .detail-inspector-card {
       border: 1px solid var(--accent-2);
       background: linear-gradient(135deg, var(--surface-2), var(--surface) 75%);
@@ -672,8 +669,32 @@
       color: var(--text);
     }
 
+    .inspector-flaws-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .inspector-flaws-heading {
+      margin: 0 0 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .inspector-flaws-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
     .detail-inspector-meta {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 0.8rem;
       color: var(--muted);
     }
@@ -1066,14 +1087,13 @@
         </div>
       </div>
 
-      <!-- Faqat "Diagramma & Reyting" bo'limida ko'rinadigan bo'lim -->
       <section class="section-frame diagram-rating-section" id="aureliaDiagramRatingSection" aria-label="Diagramma va Reyting">
         <div class="analytics-top-grid">
           <div class="card">
             <div class="intel-header-row">
               <div>
                 <h3 class="intel-title" id="compHeading">Raqobatchilar reytingi</h3>
-                <p class="intel-sub" id="compSub">Har bir bandni bosib batafsil ma’lumotni ko‘ring</p>
+                <p class="intel-sub" id="compSub">Har bir bandni bosib yaratilgan vaqti va ma’lumotini ko‘ring</p>
               </div>
               <span class="badge ok">#1</span>
             </div>
@@ -1101,7 +1121,7 @@
             <div class="intel-header-row">
               <div>
                 <h3 class="intel-title" id="auditHeading">Nazorat va Biz diagrammasi</h3>
-                <p class="intel-sub" id="auditSub">«Biz» ustunini bosib biz haqimizda va yaratilgan sanani ko‘ring</p>
+                <p class="intel-sub" id="auditSub">«Biz» ustunini bosib biz haqimizda va kamchiliklarni ko‘ring</p>
               </div>
               <span class="badge">94%</span>
             </div>
@@ -1130,18 +1150,17 @@
           </div>
         </div>
 
-        <!-- Bosilganda ochiladigan batafsil ma'lumot: Biz haqimizda + Sana + Raqobatchilar -->
         <div class="card detail-inspector-card" id="infoInspectorCard">
           <div class="detail-inspector-top">
             <h3 class="detail-inspector-title" id="inspectorTitle">Biz haqimizda — Aurelia</h3>
-            <span class="detail-inspector-date" id="inspectorDate">Yaratilgan sana: 2026-yil 12-dekabr</span>
+            <span class="detail-inspector-date" id="inspectorDate">Yaratilgan vaqti: 2026-yil 12-dekabr</span>
           </div>
-          <p class="detail-inspector-body" id="inspectorBody">
-            Biz — Aurelia loyihasi jamoasi. Xizmat sifati, kassa va oshxona jarayonlarining aniqligi hamda nafis interfeys madaniyati ustida ishlaymiz.
-          </p>
-          <div class="detail-inspector-meta" id="inspectorMeta">
-            Reyting: #1 (94%) · Holat: Faol rivojlanishda
+          <p class="detail-inspector-body" id="inspectorBody"></p>
+          <div class="inspector-flaws-wrap" id="inspectorFlawsWrap">
+            <h4 class="inspector-flaws-heading" id="inspectorFlawsHeading">Kamchiliklarimiz:</h4>
+            <ul class="inspector-flaws-list" id="inspectorFlawsList"></ul>
           </div>
+          <div class="detail-inspector-meta" id="inspectorMeta"></div>
         </div>
       </section>
 
@@ -1184,6 +1203,9 @@
       var inspectorTitle = document.getElementById("inspectorTitle");
       var inspectorDate = document.getElementById("inspectorDate");
       var inspectorBody = document.getElementById("inspectorBody");
+      var inspectorFlawsWrap = document.getElementById("inspectorFlawsWrap");
+      var inspectorFlawsHeading = document.getElementById("inspectorFlawsHeading");
+      var inspectorFlawsList = document.getElementById("inspectorFlawsList");
       var inspectorMeta = document.getElementById("inspectorMeta");
 
       var LOOK_ORDER = ["chocco", "pearl_blue", "rose_bloom"];
@@ -1193,80 +1215,113 @@
 
       var INFO_DETAILS = {
         uz: {
+          flawsHeading: "Kamchiliklarimiz:",
           aurelia: {
             title: "Biz haqimizda — Aurelia",
-            date: "Yaratilgan sana: 2026-yil 12-dekabr",
-            body: "Biz — Aurelia loyihasi. Zamonaviy boshqaruv, xizmat tezligi, kassa va zal nazoratini bitta tartibli tizimga birlashtiruvchi jamoamiz.",
+            date: "Yaratilgan vaqti: 2026-yil 12-dekabr",
+            body: "Biz — Aurelia loyihasi. Xizmat sifati, kassa va zal jarayonlarini birlashtiramiz, lekin hali to‘liq mukammal emas — quyidagi kamchiliklarimiz ustida ishlayapmiz:",
+            flaws: [
+              "Yangi filiallar va katta oqimlar uchun avtomatik tahliliy hisobotlar hali bosqichma-bosqich kengaytirilmoqda.",
+              "Ba’zi qo‘shimcha rollar va maxsus ruxsat sozlamalari hali yakuniy avtomatlashtirish bosqichida.",
+              "Internet uzilgan (offline) holatda kassa va navbat ma’lumotlarini sinxronlash funksiyasi to‘liq yakunlanmagan.",
+              "Tashqi to‘lov tizimlari va yetkazib berish xizmatlari bilan integratsiya hali barcha yo‘nalishda ulanmagan.",
+              "Katta hajmli arxiv va ko‘p smenali tarixiy ma’lumotlarni eksport qilish imkoniyati soddalashtirilish jarayonida."
+            ],
             meta: "O‘rin: #1 · Ko‘rsatkich: 94% · Muallif loyihasi"
           },
           velvet_table: {
             title: "Raqobatchi: Velvet Table",
-            date: "Kuzatuv sanasi: 2026-yil 12-dekabr",
-            body: "Kechki zal xizmati va interyeri kuchli, biroq oshxona-kassa sinxronizatsiyasi o‘rtacha darajada.",
+            date: "Yaratilgan vaqti: 2021-yil 18-mart",
+            body: "2021-yil 18-martda tashkil topgan. Kechki zal xizmati va interyeri kuchli, biroq oshxona-kassa sinxronizatsiyasi o‘rtacha darajada.",
+            flaws: [],
             meta: "O‘rin: #2 · Ko‘rsatkich: 86% · Farq: -8%"
           },
           grand_courtyard: {
             title: "Raqobatchi: Grand Courtyard",
-            date: "Kuzatuv sanasi: 2026-yil 12-dekabr",
-            body: "Katta maydon va mavsumiy menyuga ega, lekin tig‘iz vaqtlarda buyurtma navbati cho‘zilishi kuzatiladi.",
+            date: "Yaratilgan vaqti: 2019-yil 4-oktabr",
+            body: "2019-yil 4-oktabrda ish boshlagan. Katta maydon va mavsumiy menyuga ega, lekin tig‘iz vaqtlarda buyurtma navbati cho‘zilishi kuzatiladi.",
+            flaws: [],
             meta: "O‘rin: #3 · Ko‘rsatkich: 79% · Farq: -15%"
           },
           bistro_nord: {
             title: "Raqobatchi: Bistro Nord",
-            date: "Kuzatuv sanasi: 2026-yil 12-dekabr",
-            body: "Ixcham format va qulay narx segmentida ishlaydi; raqamli nazorat va hisobot tezligi bo‘yicha ortda qoladi.",
+            date: "Yaratilgan vaqti: 2023-yil 22-may",
+            body: "2023-yil 22-mayda ochilgan. Ixcham format va qulay narx segmentida ishlaydi; raqamli nazorat va hisobot tezligi bo‘yicha ortda qoladi.",
+            flaws: [],
             meta: "O‘rin: #4 · Ko‘rsatkich: 72% · Farq: -22%"
           }
         },
         ru: {
+          flawsHeading: "Наши недостатки:",
           aurelia: {
             title: "О нас — Aurelia",
             date: "Дата создания: 12 декабря 2026 г.",
-            body: "Мы — команда проекта Aurelia. Объединяем скорость обслуживания, точность кассы и учёт зала в единой упорядоченной системе.",
+            body: "Мы — команда проекта Aurelia. Объединяем работу зала, кассы и кухни, но открыто признаём свои слабые места и работаем над ними:",
+            flaws: [
+              "Автоматическая аналитика для новых филиалов и высоких нагрузок расширяется поэтапно.",
+              "Часть дополнительных ролей и гибких прав доступа ещё дорабатывается.",
+              "Синхронизация данных кассы и очереди при отсутствии интернета реализована не полностью.",
+              "Прямая интеграция со всеми внешними платёжными и курьерскими сервисами ещё не завершена.",
+              "Экспорт больших архивов и многосменной истории упрощается и оптимизируется."
+            ],
             meta: "Место: #1 · Показатель: 94% · Авторский проект"
           },
           velvet_table: {
             title: "Конкурент: Velvet Table",
-            date: "Дата обзора: 12 декабря 2026 г.",
-            body: "Сильная вечерняя подача и атмосфера, но синхронизация кухни и кассы работает на среднем уровне.",
+            date: "Дата создания: 18 марта 2021 г.",
+            body: "Основан 18 марта 2021 года. Сильная вечерняя подача и атмосфера, но синхронизация кухни и кассы работает на среднем уровне.",
+            flaws: [],
             meta: "Место: #2 · Показатель: 86% · Отставание: -8%"
           },
           grand_courtyard: {
             title: "Конкурент: Grand Courtyard",
-            date: "Дата обзора: 12 декабря 2026 г.",
-            body: "Большая посадка и сезонное меню, но в часы пик возрастает время ожидания заказов.",
+            date: "Дата создания: 4 октября 2019 г.",
+            body: "Открыт 4 октября 2019 года. Большая посадка и сезонное меню, но в часы пик возрастает время ожидания заказов.",
+            flaws: [],
             meta: "Место: #3 · Показатель: 79% · Отставание: -15%"
           },
           bistro_nord: {
             title: "Конкурент: Bistro Nord",
-            date: "Дата обзора: 12 декабря 2026 г.",
-            body: "Компактный формат и доступный сегмент, но уступает по скорости цифрового контроля и отчётности.",
+            date: "Дата создания: 22 мая 2023 г.",
+            body: "Запущен 22 мая 2023 года. Компактный формат и доступный сегмент, но уступает по скорости цифрового контроля и отчётности.",
+            flaws: [],
             meta: "Место: #4 · Показатель: 72% · Отставание: -22%"
           }
         },
         en: {
+          flawsHeading: "Our Weaknesses & Gaps:",
           aurelia: {
             title: "About Us — Aurelia",
             date: "Created on: December 12, 2026",
-            body: "We are the Aurelia team, bringing service speed, billing accuracy, and hall coordination together into one clear workflow.",
+            body: "We are the Aurelia project team. While we coordinate hall, billing, and kitchen workflows, we actively track and improve these limitations:",
+            flaws: [
+              "Automated analytics for multi-branch scaling and peak surges is being expanded in stages.",
+              "Some granular role permissions and custom access rules are still being refined.",
+              "Offline queue and billing sync is not yet complete during extended network outages.",
+              "Direct integrations with all external payment gateways and delivery partners are still rolling out.",
+              "Large-scale archive and multi-shift historical exports are being streamlined."
+            ],
             meta: "Rank: #1 · Score: 94% · Original Project"
           },
           velvet_table: {
             title: "Competitor: Velvet Table",
-            date: "Reviewed on: December 12, 2026",
-            body: "Strong evening hospitality and ambiance, with moderate synchronization between kitchen and billing.",
+            date: "Founded on: March 18, 2021",
+            body: "Founded on March 18, 2021. Strong evening hospitality and ambiance, with moderate synchronization between kitchen and billing.",
+            flaws: [],
             meta: "Rank: #2 · Score: 86% · Gap: -8%"
           },
           grand_courtyard: {
             title: "Competitor: Grand Courtyard",
-            date: "Reviewed on: December 12, 2026",
-            body: "Spacious seating and seasonal dishes, though order queues slow down during peak hours.",
+            date: "Founded on: October 4, 2019",
+            body: "Founded on October 4, 2019. Spacious seating and seasonal dishes, though order queues slow down during peak hours.",
+            flaws: [],
             meta: "Rank: #3 · Score: 79% · Gap: -15%"
           },
           bistro_nord: {
             title: "Competitor: Bistro Nord",
-            date: "Reviewed on: December 12, 2026",
-            body: "Compact format in a budget-friendly tier, trailing in real-time operational oversight.",
+            date: "Founded on: May 22, 2023",
+            body: "Founded on May 22, 2023. Compact format in a budget-friendly tier, trailing in real-time operational oversight.",
+            flaws: [],
             meta: "Rank: #4 · Score: 72% · Gap: -22%"
           }
         }
@@ -1355,7 +1410,7 @@
           billing: { title: "Kassa", desc: "Kassa to‘lovlari va hisob-kitob." },
           kitchen: { title: "Oshxona", desc: "Oshxona tayyorlash navbati." },
           hall: { title: "Zal", desc: "Zal stol va joylashuv holati." },
-          analytics: { title: "Diagramma & Reyting", desc: "Biz, yaratilgan sana va raqobatchilar ma’lumoti." }
+          analytics: { title: "Diagramma & Reyting", desc: "Biz, kamchiliklarimiz va raqobatchilar vaqti." }
         },
         ru: {
           dashboard: { title: "Главная", desc: "Главная страница управления." },
@@ -1363,7 +1418,7 @@
           billing: { title: "Касса", desc: "Оплаты и кассовый контроль." },
           kitchen: { title: "Кухня", desc: "Очередь приготовления блюд." },
           hall: { title: "Зал", desc: "Состояние столов и посадки." },
-          analytics: { title: "Диаграмма и Рейтинг", desc: "О нас, дата создания и конкуренты." }
+          analytics: { title: "Диаграмма и Рейтинг", desc: "О нас, недостатки и даты создания конкурентов." }
         },
         en: {
           dashboard: { title: "Home", desc: "Main control workspace." },
@@ -1371,7 +1426,7 @@
           billing: { title: "Billing", desc: "Payments and cashier settlement." },
           kitchen: { title: "Kitchen", desc: "Kitchen dish preparation queue." },
           hall: { title: "Hall", desc: "Hall tables and seating layout." },
-          analytics: { title: "Chart & Ranking", desc: "About us, creation date, and competitors." }
+          analytics: { title: "Chart & Ranking", desc: "About us, weaknesses, and competitor dates." }
         }
       };
 
@@ -1396,9 +1451,9 @@
           author: "<strong>Aurelia:</strong> Muallif tomonidan yaratilgan.",
           welcome_burst: "Xush kelibsiz!",
           comp_title: "Raqobatchilar reytingi",
-          comp_sub: "Har bir bandni bosib batafsil ma’lumotni ko‘ring",
+          comp_sub: "Har bir bandni bosib yaratilgan vaqti va ma’lumotini ko‘ring",
           audit_title: "Nazorat va Biz diagrammasi",
-          audit_sub: "«Biz» ustunini bosib biz haqimizda va yaratilgan sanani ko‘ring",
+          audit_sub: "«Biz» ustunini bosib biz haqimizda va kamchiliklarni ko‘ring",
           biz_lbl: "Biz"
         },
         ru: {
@@ -1421,9 +1476,9 @@
           author: "<strong>Aurelia:</strong> Создано автором проекта.",
           welcome_burst: "Добро пожаловать!",
           comp_title: "Рейтинг конкурентов",
-          comp_sub: "Нажмите на строку, чтобы открыть подробности",
+          comp_sub: "Нажмите на строку, чтобы увидеть дату создания и детали",
           audit_title: "Диаграмма контроля и «Мы»",
-          audit_sub: "Нажмите «Мы», чтобы узнать о нас и дате создания",
+          audit_sub: "Нажмите «Мы», чтобы узнать о нас и недостатках",
           biz_lbl: "Мы"
         },
         en: {
@@ -1446,9 +1501,9 @@
           author: "<strong>Aurelia:</strong> Created by the project author.",
           welcome_burst: "Welcome!",
           comp_title: "Competitor Ranking",
-          comp_sub: "Click any item to view detailed information",
+          comp_sub: "Click any item to view founding date and details",
           audit_title: "Audit & Us Chart",
-          audit_sub: "Click “Us” to read about us and creation date",
+          audit_sub: "Click “Us” to read about us and our weaknesses",
           biz_lbl: "Us"
         }
       };
@@ -1550,6 +1605,22 @@
         if (inspectorDate) inspectorDate.textContent = item.date;
         if (inspectorBody) inspectorBody.textContent = item.body;
         if (inspectorMeta) inspectorMeta.textContent = item.meta;
+
+        if (inspectorFlawsWrap && inspectorFlawsHeading && inspectorFlawsList) {
+          if (Array.isArray(item.flaws) && item.flaws.length > 0) {
+            inspectorFlawsHeading.textContent = langPack.flawsHeading || "Kamchiliklarimiz:";
+            inspectorFlawsList.innerHTML = "";
+            item.flaws.forEach(function (flawText) {
+              var li = document.createElement("li");
+              li.textContent = flawText;
+              inspectorFlawsList.appendChild(li);
+            });
+            inspectorFlawsWrap.style.display = "block";
+          } else {
+            inspectorFlawsList.innerHTML = "";
+            inspectorFlawsWrap.style.display = "none";
+          }
+        }
 
         document.querySelectorAll(".rank-item-btn").forEach(function (btn) {
           btn.classList.toggle("is-selected", btn.getAttribute("data-info-key") === selectedInfoKey);
