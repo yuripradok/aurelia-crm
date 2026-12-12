@@ -543,7 +543,6 @@
       box-shadow: none;
     }
 
-    /* Diagramma & Reyting ko'rinishi */
     .diagram-rating-section {
       display: none;
     }
@@ -559,7 +558,6 @@
       display: none;
     }
 
-    /* Qo'llanma Video & Tariflar ko'rinishi */
     .guide-pricing-section {
       display: none;
     }
@@ -577,7 +575,7 @@
 
     .guide-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.25fr 0.95fr;
       gap: 14px;
     }
 
@@ -587,46 +585,34 @@
       aspect-ratio: 16 / 9;
       border-radius: 14px;
       overflow: hidden;
-      background: linear-gradient(145deg, var(--surface-2), rgba(0, 0, 0, 0.45));
+      background: #0d0907;
       border: 1px solid var(--accent-2);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
       margin-bottom: 10px;
     }
 
-    .video-stage-box iframe {
-      position: absolute;
-      inset: 0;
+    .video-stage-box video {
       width: 100%;
       height: 100%;
-      border: 0;
+      display: block;
+      object-fit: contain;
+      background: #0d0907;
     }
 
-    .video-play-badge {
-      width: 54px;
-      height: 54px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-size: 1.3rem;
-      font-weight: 800;
-      box-shadow: 0 10px 26px var(--glow);
-      margin-bottom: 10px;
+    .video-error-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--danger);
+      display: none;
     }
 
     .video-script-box {
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 13px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      font-size: 0.85rem;
-      line-height: 1.5;
+      font-size: 0.84rem;
+      line-height: 1.48;
       color: var(--text);
     }
 
@@ -649,7 +635,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      transition: transform 0.16s ease, border-color 0.18s ease;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
     .video-step-btn:hover {
@@ -660,6 +648,7 @@
     .video-step-btn.is-active-step {
       border-color: var(--accent-2);
       box-shadow: 0 0 0 1px var(--accent-2);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), var(--surface-2));
     }
 
     .pricing-cards-grid {
@@ -1430,18 +1419,21 @@
           <div class="card">
             <div class="intel-header-row">
               <div>
-                <h3 class="intel-title">Video qo‘llanma (5 ta qisqa dars)</h3>
-                <p class="intel-sub">Xodimlar uchun qadam-baqadam o‘quv ssenariysi va video pleer</p>
+                <h3 class="intel-title">Video qo‘llanma (To‘liq yo‘riqnoma)</h3>
+                <p class="intel-sub">Bo‘limni tanlang — video avtomatik o‘sha daqiqadan boshlanadi</p>
               </div>
-              <span class="badge ok">~4.5 daq</span>
+              <span class="badge ok">1:51 · HD</span>
             </div>
 
-            <div class="video-stage-box" id="videoStageBox">
-              <div class="video-play-badge">▶</div>
-              <strong id="videoStageTitle">1. Kirish va Rol/PIN xavfsizligi (40 soniya)</strong>
-              <p style="margin:6px 0 0; font-size:0.8rem; color:var(--muted);" id="videoStageHint">
-                OBS Studio yoki Loom’da yozilgan YouTube havolangizni ulash uchun tayyor oyna
-              </p>
+            <div class="video-stage-box">
+              <video id="aureliaGuideVideo" controls preload="auto" playsinline>
+                <source src="/static/videos/aurelia_guide.mp4" type="video/mp4" />
+                <source src="static/videos/aurelia_guide.mp4" type="video/mp4" />
+                Brauzeringiz video pleerni qo‘llab-quvvatlamaydi.
+              </video>
+            </div>
+            <div class="video-error-note" id="videoErrorNote">
+              Video fayl topilmadi yoki brauzerda ochilmadi. `/static/videos/aurelia_guide.mp4` manzili mavjudligini tekshiring.
             </div>
 
             <div class="video-script-box" id="videoScriptBox"></div>
@@ -1450,32 +1442,32 @@
           <div class="card">
             <div class="intel-header-row">
               <div>
-                <h3 class="intel-title">Darslar ro‘yxati</h3>
-                <p class="intel-sub">Kerakli bo‘limni tanlab diktor matnini ko‘ring</p>
+                <h3 class="intel-title">Bo‘limlar bo‘yicha o‘tish</h3>
+                <p class="intel-sub">Kerakli darsni bosib videoni o‘sha joyidan ko‘ring</p>
               </div>
-              <span class="badge">HD</span>
+              <span class="badge">5 qism</span>
             </div>
 
             <div class="video-step-list" id="videoStepList">
               <button type="button" class="video-step-btn is-active-step" data-video-idx="0">
                 <span>1. Kirish va Rol/PIN xavfsizligi</span>
-                <span class="badge">0:40</span>
+                <span class="badge">0:00</span>
               </button>
               <button type="button" class="video-step-btn" data-video-idx="1">
                 <span>2. Ofitsiant va Zal boshqaruvi</span>
-                <span class="badge">0:55</span>
+                <span class="badge">0:24</span>
               </button>
               <button type="button" class="video-step-btn" data-video-idx="2">
                 <span>3. Oshxona monitori</span>
-                <span class="badge">0:45</span>
+                <span class="badge">0:51</span>
               </button>
               <button type="button" class="video-step-btn" data-video-idx="3">
                 <span>4. Kassa va To‘lovlar</span>
-                <span class="badge">0:50</span>
+                <span class="badge">1:12</span>
               </button>
               <button type="button" class="video-step-btn" data-video-idx="4">
                 <span>5. Boshqaruvchi tahlili &amp; Sozlamalar</span>
-                <span class="badge">0:45</span>
+                <span class="badge">1:30</span>
               </button>
             </div>
           </div>
@@ -1593,6 +1585,8 @@
       var inspectorFlawsHeading = document.getElementById("inspectorFlawsHeading");
       var inspectorFlawsList = document.getElementById("inspectorFlawsList");
       var inspectorMeta = document.getElementById("inspectorMeta");
+      var guideVideo = document.getElementById("aureliaGuideVideo");
+      var videoErrorNote = document.getElementById("videoErrorNote");
 
       var LOOK_ORDER = ["chocco", "pearl_blue", "rose_bloom"];
       var isNavigating = false;
@@ -1601,47 +1595,30 @@
 
       var VIDEO_GUIDES = [
         {
-          title: "1. Kirish va Rol/PIN xavfsizligi (40 soniya)",
-          youtubeId: "",
+          startSec: 0,
           script: "Assalomu alaykum! Aurelia CRM tizimiga xush kelibsiz. Ishni boshlash uchun avval smena rolingizni tanlang — Boshqaruvchi, Ofitsiant, Kassir yoki Oshpaz. Xodim ismingizni kiriting va shaxsiy 4 xonali PIN-kodingizni terib, «Smena oynasini ochish» tugmasini bosing. Har bir xodim faqat o‘ziga ruxsat etilgan bo‘limni ko‘radi."
         },
         {
-          title: "2. Ofitsiant va Zal boshqaruvi (55 soniya)",
-          youtubeId: "",
-          script: "Ofitsiant va Zal bo‘limida restoranning barcha stollari jonli holatda ko‘rinadi: bo‘sh stollar, band qilingan joylar va oldindan bronlar. Mijoz kelgach, kerakli stolni tanlaysiz, menyudan taom va ichimliklarni qo‘shasiz hamda «Buyurtma yuborish» tugmasini bosasiz — buyurtma shu zahoti oshxona ekranida chiqadi."
+          startSec: 24,
+          script: "Ofitsiant va Zal bo‘limida restoranning barcha stollari jonli holatda ko‘rinadi: bo‘sh stollar, band qilingan joylar va oldindan bronlar. Mijoz kelgach, kerakli stolni tanlaysiz, menyudan taom va ichimliklarni qo‘shasiz hamda «Buyurtma yuborish» tugmasini bosasiz — buyurtma shu zahoti oshxona ekranida paydo bo‘ladi."
         },
         {
-          title: "3. Oshxona monitori (45 soniya)",
-          youtubeId: "",
+          startSec: 51,
           script: "Oshxona bo‘limida oshpaz barcha faol buyurtmalarni kelib tushgan vaqti va stol raqami bo‘yicha ko‘radi. Taom tayyor bo‘lishi bilan «Tayyor» tugmasi bosiladi va shu zahoti ofitsiantga taom tayyorligi haqida xabar boradi."
         },
         {
-          title: "4. Kassa va To‘lovlar (50 soniya)",
-          youtubeId: "",
+          startSec: 72,
           script: "Mijoz hisob so‘raganda Kassa bo‘limida stol tanlanadi va avtomatik hisoblangan chek ochiladi. To‘lovni naqd pul, plastik karta yoki Click va Payme orqali qabul qilish mumkin. Tasdiqlangach, stol avtomatik bo‘shaydi."
         },
         {
-          title: "5. Boshqaruvchi tahlili, Reyting va Sozlamalar (45 soniya)",
-          youtubeId: "",
+          startSec: 90,
           script: "Boshqaruvchi oynasida kunlik tushum, faol buyurtmalar va «Diagramma & Reyting» bo‘limi orqali natijalarni real vaqtda kuzatish mumkin. Chap menyudan tilni (UZ/RU/EN), tungi/kunduzgi rejimni va rang ko‘rinishini bir klikda almashtirasiz."
         }
       ];
 
-      function selectVideoGuide(idx) {
+      function highlightGuideStep(idx) {
         var item = VIDEO_GUIDES[idx] || VIDEO_GUIDES[0];
-        var stageBox = document.getElementById("videoStageBox");
         var scriptBox = document.getElementById("videoScriptBox");
-
-        if (stageBox) {
-          if (item.youtubeId) {
-            stageBox.innerHTML = '<iframe src="https://www.youtube.com/embed/' + item.youtubeId + '" allowfullscreen></iframe>';
-          } else {
-            stageBox.innerHTML =
-              '<div class="video-play-badge">▶</div>' +
-              '<strong>' + item.title + '</strong>' +
-              '<p style="margin:6px 0 0; font-size:0.8rem; color:var(--muted);">YouTube video havolangiz tayyor bo‘lgach shu oynada avtomatik o‘ynaydi</p>';
-          }
-        }
         if (scriptBox) {
           scriptBox.innerHTML = "<strong>Diktor matni:</strong> «" + item.script + "»";
         }
@@ -1650,9 +1627,45 @@
         });
       }
 
+      function selectVideoGuide(idx, autoPlay) {
+        var item = VIDEO_GUIDES[idx] || VIDEO_GUIDES[0];
+        highlightGuideStep(idx);
+        if (guideVideo) {
+          try {
+            if (guideVideo.readyState === 0) {
+              guideVideo.load();
+            }
+            guideVideo.currentTime = item.startSec;
+            if (autoPlay) {
+              var playPromise = guideVideo.play();
+              if (playPromise && playPromise.catch) {
+                playPromise.catch(function () {});
+              }
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (guideVideo) {
+        guideVideo.addEventListener("error", function () {
+          if (videoErrorNote) videoErrorNote.style.display = "block";
+        });
+        guideVideo.addEventListener("loadeddata", function () {
+          if (videoErrorNote) videoErrorNote.style.display = "none";
+        });
+        guideVideo.addEventListener("timeupdate", function () {
+          var t = guideVideo.currentTime || 0;
+          var activeIdx = 0;
+          for (var i = 0; i < VIDEO_GUIDES.length; i++) {
+            if (t >= VIDEO_GUIDES[i].startSec) activeIdx = i;
+          }
+          highlightGuideStep(activeIdx);
+        });
+      }
+
       document.querySelectorAll(".video-step-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          selectVideoGuide(Number(btn.getAttribute("data-video-idx")) || 0);
+          selectVideoGuide(Number(btn.getAttribute("data-video-idx")) || 0, true);
           playPleasantSound(730);
         });
       });
@@ -1864,7 +1877,7 @@
           kitchen: { title: "Oshxona", desc: "Oshxona tayyorlash navbati." },
           hall: { title: "Zal", desc: "Zal stol va joylashuv holati." },
           analytics: { title: "Diagramma & Reyting", desc: "Biz, rivojlanish yo‘nalishlari va reyting." },
-          guide: { title: "Qo‘llanma & Tariflar", desc: "5 ta video-yo‘riqnoma va CRM tariflari." }
+          guide: { title: "Qo‘llanma & Tariflar", desc: "Video-yo‘riqnoma va CRM tariflari." }
         },
         ru: {
           dashboard: { title: "Главная", desc: "Главная страница управления." },
@@ -1873,7 +1886,7 @@
           kitchen: { title: "Кухня", desc: "Очередь приготовления блюд." },
           hall: { title: "Зал", desc: "Состояние столов и посадки." },
           analytics: { title: "Диаграмма и Рейтинг", desc: "О нас, направления роста и рейтинг." },
-          guide: { title: "Видеогид и Тарифы", desc: "5 видеоуроков и тарифы CRM." }
+          guide: { title: "Видеогид и Тарифы", desc: "Видеоинструкция и тарифы CRM." }
         },
         en: {
           dashboard: { title: "Home", desc: "Main control workspace." },
@@ -1882,7 +1895,7 @@
           kitchen: { title: "Kitchen", desc: "Kitchen dish preparation queue." },
           hall: { title: "Hall", desc: "Hall tables and seating layout." },
           analytics: { title: "Chart & Ranking", desc: "About us, growth roadmap, and ranking." },
-          guide: { title: "Video Guide & Pricing", desc: "5 video tutorials and CRM pricing plans." }
+          guide: { title: "Video Guide & Pricing", desc: "Video tutorial and CRM pricing plans." }
         }
       };
 
@@ -2532,7 +2545,12 @@
       function activateVirtualView(modeName) {
         document.body.setAttribute("data-view-mode", modeName);
         if (modeName === "analytics") renderDetailInspector("aurelia");
-        if (modeName === "guide") selectVideoGuide(0);
+        if (modeName === "guide") {
+          selectVideoGuide(0, false);
+          if (guideVideo && guideVideo.readyState === 0) {
+            guideVideo.load();
+          }
+        }
         document.querySelectorAll(".rail-nav .rail-link").forEach(function (a) {
           a.classList.toggle("active", a.getAttribute("data-section-key") === modeName);
         });
@@ -2699,7 +2717,7 @@
         });
       }
 
-      selectVideoGuide(0);
+      highlightGuideStep(0);
       renderAll();
     })();
   </script>
