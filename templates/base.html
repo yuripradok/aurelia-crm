@@ -154,115 +154,78 @@
       text-decoration: none;
     }
 
-    /* Juda dekorativ Xush kelibsiz animatsiyasi */
-    @keyframes welcomeBannerReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(-26px) scale(0.95);
-        filter: blur(4px);
-      }
-      65% {
-        opacity: 1;
-        transform: translateY(3px) scale(1.01);
-        filter: blur(0);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
-    }
-
-    @keyframes shimmerSweep {
-      0% {
-        transform: translateX(-140%) skewX(-18deg);
-      }
-      100% {
-        transform: translateX(240%) skewX(-18deg);
-      }
-    }
-
-    @keyframes ornamentPulse {
-      0%, 100% {
-        opacity: 0.65;
-        transform: scale(0.96);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.06);
-      }
-    }
-
-    .decorative-welcome-banner {
-      position: relative;
-      overflow: hidden;
-      display: flex;
+    /* Rol tanlangandan keyin bir martalik mushakbozlik Xush kelibsiz chaqnashi */
+    .firework-welcome-burst {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 95;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 24px;
-      border-radius: 24px;
-      background:
-        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.16), transparent 45%),
-        radial-gradient(circle at 90% 80%, var(--glow), transparent 55%),
-        linear-gradient(130deg, var(--surface-2), var(--surface) 70%);
-      border: 1px solid var(--accent-2);
-      box-shadow: var(--shadow-soft), 0 0 28px var(--glow);
-      animation: welcomeBannerReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-      isolation: isolate;
+      justify-content: center;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.28), transparent 72%);
     }
 
-    .decorative-welcome-banner::after {
-      content: "";
+    .firework-welcome-burst.is-firing {
+      display: flex;
+    }
+
+    #fireworkSparksCanvas {
       position: absolute;
       inset: 0;
-      width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-      animation: shimmerSweep 4.8s ease-in-out infinite;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
     }
 
-    .welcome-ornament-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      margin-bottom: 4px;
+    @keyframes welcomeFireworkPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.55) translateY(14px);
+      }
+      22% {
+        opacity: 1;
+        transform: scale(1.08) translateY(0);
+      }
+      75% {
+        opacity: 1;
+        transform: scale(1.02) translateY(-4px);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.14) translateY(-16px);
+      }
     }
 
-    .welcome-calligraphy {
+    .firework-greeting-badge {
+      position: relative;
+      z-index: 2;
+      padding: 18px 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(36, 22, 16, 0.88), rgba(51, 32, 24, 0.88));
+      border: 1.5px solid var(--accent-2);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 0 42px var(--glow);
+      text-align: center;
+      animation: welcomeFireworkPop 2.1s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+    }
+
+    .firework-greeting-text {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
-      font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+      font-size: clamp(1.8rem, 4.2vw, 2.75rem);
       font-weight: 700;
-      line-height: 1.15;
-      background: linear-gradient(120deg, var(--text) 0%, var(--accent-2) 55%, #ffffff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 10px 28px var(--glow);
+      color: #ffffff;
+      text-shadow: 0 0 22px var(--accent-2), 0 4px 16px rgba(0, 0, 0, 0.6);
     }
 
-    .welcome-sub {
-      margin: 4px 0 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .welcome-flourish {
-      flex-shrink: 0;
-      width: 56px;
-      height: 56px;
-      display: grid;
-      place-items: center;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+    .firework-greeting-role {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--accent-2);
-      animation: ornamentPulse 3.6s ease-in-out infinite;
     }
 
     /* Rol faqat boshida (dashboard yoki rol hali belgilanmaganda) ko'rinadi */
@@ -521,7 +484,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
     .section-frame {
@@ -756,15 +719,6 @@
       display: none;
     }
 
-    @keyframes livingBotanicalBloom {
-      0%, 100% {
-        transform: scale(0.97) rotate(-1deg);
-      }
-      50% {
-        transform: scale(1.03) rotate(1.2deg);
-      }
-    }
-
     @keyframes bigPetalPlungeIn {
       0% {
         opacity: 0;
@@ -888,27 +842,26 @@
         transform: translateX(0);
       }
 
-      /* Haqiqiy ko'p qatlamli shaffof gul kanvasi */
+      /* Jonli, tabiiy tebranadigan shaffof botanik gul */
       .botanical-flower-wrap {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 4px 0 6px;
+        padding: 6px 0 8px;
       }
 
       .botanical-canvas-box {
         position: relative;
-        width: 292px;
-        height: 292px;
+        width: 300px;
+        height: 300px;
         display: grid;
         place-items: center;
-        animation: livingBotanicalBloom 6s ease-in-out infinite;
       }
 
       #aureliaBotanicalCanvas {
-        width: 292px;
-        height: 292px;
+        width: 300px;
+        height: 300px;
         display: block;
       }
 
@@ -917,10 +870,10 @@
         font-family: Georgia, "Times New Roman", serif;
         font-style: italic;
         font-weight: 700;
-        font-size: 1.85rem;
+        font-size: 1.7rem;
         letter-spacing: 0.04em;
         color: #ffffff;
-        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65), 0 0 18px var(--glow);
         pointer-events: none;
       }
 
@@ -1002,8 +955,17 @@
   </style>
   {% block extra_head %}{% endblock %}
 </head>
-<body data-active-nav="{{ active_nav|default:'dashboard' }}" data-role-key="{{ current_role_key|default:'' }}" data-view-mode="default">
-  <!-- Katta shaffof gul bargi animatsiyasi -->
+<body data-active-nav="{{ active_nav|default:'dashboard' }}" data-role-key="{{ current_role_key|default:'' }}" data-role-label="{{ current_role_label|default:'' }}" data-view-mode="default">
+  <!-- Rol tanlangandan keyin bir martalik mushakbozlik Xush kelibsiz effekti -->
+  <div class="firework-welcome-burst" id="fireworkWelcomeBurst" aria-hidden="true">
+    <canvas id="fireworkSparksCanvas"></canvas>
+    <div class="firework-greeting-badge">
+      <h2 class="firework-greeting-text" id="fireworkGreetingTitle">Xush kelibsiz!</h2>
+      <div class="firework-greeting-role" id="fireworkGreetingRole"></div>
+    </div>
+  </div>
+
+  <!-- Katta shaffof gul bargi yuqoridan tushadigan oyna -->
   <div class="mobile-petal-drop-overlay" id="mobilePetalDropOverlay" aria-hidden="true">
     <div class="giant-petal-card">
       <span class="giant-petal-badge">Aurelia</span>
@@ -1131,20 +1093,10 @@
 
   <div class="workspace-shell">
     <main class="container" id="appContainer">
-      <!-- Juda dekorativ Xush kelibsiz banneri -->
-      <section class="section-frame decorative-welcome-banner" aria-label="Xush kelibsiz">
-        <div>
-          <span class="welcome-ornament-tag" id="welcomeTag">AURELIA · ATELIER</span>
-          <h2 class="welcome-calligraphy" id="welcomeTitle">Xush kelibsiz</h2>
-          <p class="welcome-sub" id="welcomeSubtitle">Nafislik, aniqlik va tartib uyg‘unligiga xush kelibsiz.</p>
-        </div>
-        <div class="welcome-flourish" aria-hidden="true">✦</div>
-      </section>
-
-      <!-- Haqiqiy ko'p qatlamli shaffof botanik gul -->
+      <!-- Jonli, haqiqiyroq tebranadigan shaffof botanik gul -->
       <div class="section-frame botanical-flower-wrap" aria-hidden="true">
         <div class="botanical-canvas-box">
-          <canvas id="aureliaBotanicalCanvas" width="292" height="292"></canvas>
+          <canvas id="aureliaBotanicalCanvas" width="300" height="300"></canvas>
           <span class="botanical-emblem-label">Aurelia</span>
         </div>
       </div>
@@ -1229,6 +1181,10 @@
       var giantPetalDesc = document.getElementById("giantPetalDesc");
       var pageContentSlot = document.getElementById("pageContentSlot");
       var botanicalCanvas = document.getElementById("aureliaBotanicalCanvas");
+      var fireworkBurst = document.getElementById("fireworkWelcomeBurst");
+      var fireworkCanvas = document.getElementById("fireworkSparksCanvas");
+      var fireworkTitleEl = document.getElementById("fireworkGreetingTitle");
+      var fireworkRoleEl = document.getElementById("fireworkGreetingRole");
 
       var LOOK_ORDER = ["chocco", "pearl_blue", "rose_bloom"];
       var isNavigating = false;
@@ -1236,7 +1192,7 @@
 
       var SECTION_INFO = {
         uz: {
-          dashboard: { title: "Xush kelibsiz", desc: "Asosiy boshqaruv sahifasi." },
+          dashboard: { title: "Asosiy", desc: "Asosiy boshqaruv sahifasi." },
           waiter: { title: "Ofitsiant", desc: "Ofitsiant buyurtmalari va stol xizmati." },
           billing: { title: "Kassa", desc: "Kassa to‘lovlari va hisob-kitob." },
           kitchen: { title: "Oshxona", desc: "Oshxona tayyorlash navbati." },
@@ -1244,7 +1200,7 @@
           analytics: { title: "Diagramma & Reyting", desc: "Raqobatchilar reytingi va ichki nazorat diagrammasi." }
         },
         ru: {
-          dashboard: { title: "Добро пожаловать", desc: "Главная страница управления." },
+          dashboard: { title: "Главная", desc: "Главная страница управления." },
           waiter: { title: "Официант", desc: "Заказы и обслуживание зала." },
           billing: { title: "Касса", desc: "Оплаты и кассовый контроль." },
           kitchen: { title: "Кухня", desc: "Очередь приготовления блюд." },
@@ -1252,7 +1208,7 @@
           analytics: { title: "Диаграмма и Рейтинг", desc: "Рейтинг конкурентов и диаграмма внутреннего контроля." }
         },
         en: {
-          dashboard: { title: "Welcome", desc: "Main control workspace." },
+          dashboard: { title: "Home", desc: "Main control workspace." },
           waiter: { title: "Waiter", desc: "Waiter orders and table service." },
           billing: { title: "Billing", desc: "Payments and cashier settlement." },
           kitchen: { title: "Kitchen", desc: "Kitchen dish preparation queue." },
@@ -1280,8 +1236,7 @@
           look_rose: "Pushti",
           logout: "Chiqish",
           author: "<strong>Aurelia:</strong> Muallif tomonidan yaratilgan.",
-          welcome_title: "Xush kelibsiz",
-          welcome_sub: "Nafislik, aniqlik va tartib uyg‘unligiga xush kelibsiz.",
+          welcome_burst: "Xush kelibsiz!",
           comp_title: "Raqobatchilar reytingi",
           comp_sub: "Xizmat sifati, tezlik va mijoz qoniqishi indeksi",
           audit_title: "Ichki nazorat diagrammasi",
@@ -1306,8 +1261,7 @@
           look_rose: "Розовый",
           logout: "Выход",
           author: "<strong>Aurelia:</strong> Создано автором проекта.",
-          welcome_title: "Добро пожаловать",
-          welcome_sub: "Гармония утончённости, точности и порядка.",
+          welcome_burst: "Добро пожаловать!",
           comp_title: "Рейтинг конкурентов",
           comp_sub: "Индекс качества сервиса, скорости и лояльности",
           audit_title: "Диаграмма внутреннего контроля",
@@ -1332,8 +1286,7 @@
           look_rose: "Rose Bloom",
           logout: "Exit",
           author: "<strong>Aurelia:</strong> Created by the project author.",
-          welcome_title: "Welcome",
-          welcome_sub: "Welcome to a space of grace, precision, and order.",
+          welcome_burst: "Welcome!",
           comp_title: "Competitor Ranking",
           comp_sub: "Service quality, speed, and guest satisfaction score",
           audit_title: "Internal Control Chart",
@@ -1419,7 +1372,7 @@
           osc.type = "sine";
           var f = freq || 660;
           osc.frequency.setValueAtTime(f, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(f * 1.16, ctx.currentTime + 0.09);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.18, ctx.currentTime + 0.09);
           gain.gain.setValueAtTime(0.05, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.0006, ctx.currentTime + 0.14);
           osc.connect(gain);
@@ -1429,8 +1382,134 @@
         } catch (e) {}
       }
 
-      /* Haqiqiy ko'p qatlamli shaffof botanik gulni chizish */
-      function drawTranslucentFlower(timeSec) {
+      /* Mushakbozlik uchqunlari bilan bir martalik Xush kelibsiz chaqnashi */
+      function triggerFireworkWelcome(roleText) {
+        if (!fireworkBurst || !fireworkCanvas || !fireworkCanvas.getContext) return;
+        var lang = getLang();
+        var dict = UI_TEXT[lang] || UI_TEXT.uz;
+        if (fireworkTitleEl) fireworkTitleEl.textContent = dict.welcome_burst;
+        if (fireworkRoleEl) {
+          fireworkRoleEl.textContent = roleText || "";
+          fireworkRoleEl.style.display = roleText ? "block" : "none";
+        }
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        fireworkCanvas.width = vw * dpr;
+        fireworkCanvas.height = vh * dpr;
+
+        var ctx = fireworkCanvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var styles = getComputedStyle(document.documentElement);
+        var accent = styles.getPropertyValue("--accent").trim() || "#d97736";
+        var accent2 = styles.getPropertyValue("--accent-2").trim() || "#f7be83";
+        var palette = ["#ffffff", accent, accent2, "#ffd580", "#ff8ab8", "#8ce0ff"];
+
+        var sparks = [];
+        var centers = [
+          { x: vw * 0.5, y: vh * 0.42 },
+          { x: vw * 0.28, y: vh * 0.32 },
+          { x: vw * 0.72, y: vh * 0.34 }
+        ];
+
+        centers.forEach(function (c, cIdx) {
+          var count = cIdx === 0 ? 44 : 26;
+          for (var i = 0; i < count; i++) {
+            var ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+            var spd = 2.2 + Math.random() * 5.2;
+            sparks.push({
+              x: c.x,
+              y: c.y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 1.2,
+              r: 1.8 + Math.random() * 2.6,
+              color: palette[(i + cIdx) % palette.length],
+              alpha: 1,
+              decay: 0.016 + Math.random() * 0.014
+            });
+          }
+        });
+
+        fireworkBurst.classList.remove("is-firing");
+        void fireworkBurst.offsetWidth;
+        fireworkBurst.classList.add("is-firing");
+        playPleasantSound(820);
+
+        var startT = performance.now();
+        function stepSparks(now) {
+          var elapsed = now - startT;
+          ctx.clearRect(0, 0, vw, vh);
+          var alive = false;
+
+          for (var j = 0; j < sparks.length; j++) {
+            var p = sparks[j];
+            if (p.alpha <= 0.01) continue;
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.085;
+            p.vx *= 0.985;
+            p.alpha -= p.decay;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          if (alive && elapsed < 2100) {
+            requestAnimationFrame(stepSparks);
+          } else {
+            ctx.clearRect(0, 0, vw, vh);
+            fireworkBurst.classList.remove("is-firing");
+          }
+        }
+        requestAnimationFrame(stepSparks);
+      }
+
+      /* Rol tanlanganda mushakbozlikni bir marta ishga tushirish */
+      (function checkRoleSelectionBurst() {
+        var bodyRoleKey = document.body.getAttribute("data-role-key") || "";
+        var bodyRoleLabel = document.body.getAttribute("data-role-label") || "";
+        var pendingRole = "";
+        try {
+          pendingRole = sessionStorage.getItem("aurelia_pending_role_burst") || "";
+          if (pendingRole) {
+            sessionStorage.removeItem("aurelia_pending_role_burst");
+          }
+        } catch (e) {}
+
+        var lastShownRole = "";
+        try {
+          lastShownRole = sessionStorage.getItem("aurelia_last_burst_role") || "";
+        } catch (e) {}
+
+        if (pendingRole) {
+          setTimeout(function () {
+            triggerFireworkWelcome(pendingRole);
+          }, 120);
+          return;
+        }
+
+        if (bodyRoleKey && bodyRoleKey !== lastShownRole) {
+          try {
+            sessionStorage.setItem("aurelia_last_burst_role", bodyRoleKey);
+          } catch (e) {}
+          setTimeout(function () {
+            triggerFireworkWelcome(bodyRoleLabel);
+          }, 160);
+        }
+      })();
+
+      /* Haqiqiyroq, jonli, asimmetrik-organik shaffof gul */
+      function drawLivingBotanicalFlower(timeSec) {
         if (!botanicalCanvas || !botanicalCanvas.getContext) return;
         var ctx = botanicalCanvas.getContext("2d");
         var w = botanicalCanvas.width;
@@ -1443,93 +1522,107 @@
         var accent = styles.getPropertyValue("--accent").trim() || "#d97736";
         var accent2 = styles.getPropertyValue("--accent-2").trim() || "#f7be83";
 
-        var breath = 0.96 + 0.04 * Math.sin(timeSec * 1.4);
+        function drawOrganicPetal(angle, len, wid, sway, fillAlpha, strokeAlpha) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle + sway);
 
-        function drawPetalLayer(count, length, width, rotOffset, alphaFill, alphaStroke) {
-          for (var i = 0; i < count; i++) {
-            var angle = (i * Math.PI * 2) / count + rotOffset + 0.02 * Math.sin(timeSec * 1.1 + i);
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.rotate(angle);
-            ctx.scale(breath, breath);
+          var g = ctx.createLinearGradient(0, -6, 0, -len);
+          g.addColorStop(0, accent);
+          g.addColorStop(0.55, accent2);
+          g.addColorStop(1, "rgba(255,255,255,0.14)");
 
-            var grad = ctx.createRadialGradient(0, -length * 0.25, 4, 0, -length * 0.6, length * 0.72);
-            grad.addColorStop(0, accent2);
-            grad.addColorStop(0.65, accent);
-            grad.addColorStop(1, "rgba(255,255,255,0.08)");
+          ctx.globalAlpha = fillAlpha;
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(0, -6);
+          ctx.bezierCurveTo(wid * 1.15, -len * 0.28, wid * 0.72, -len * 0.88, wid * 0.08, -len);
+          ctx.bezierCurveTo(-wid * 0.25, -len * 0.94, -wid * 1.08, -len * 0.36, 0, -6);
+          ctx.closePath();
+          ctx.fill();
 
-            ctx.globalAlpha = alphaFill;
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.moveTo(0, -8);
-            ctx.bezierCurveTo(width, -length * 0.34, width * 0.88, -length * 0.86, 0, -length);
-            ctx.bezierCurveTo(-width * 0.88, -length * 0.86, -width, -length * 0.34, 0, -8);
-            ctx.closePath();
-            ctx.fill();
+          ctx.globalAlpha = strokeAlpha;
+          ctx.strokeStyle = "rgba(255,255,255,0.52)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
 
-            ctx.globalAlpha = alphaStroke;
-            ctx.strokeStyle = "rgba(255,255,255,0.48)";
-            ctx.lineWidth = 1;
-            ctx.stroke();
+          // Nozik egri markaziy tomir
+          ctx.beginPath();
+          ctx.moveTo(0, -10);
+          ctx.quadraticCurveTo(wid * 0.16, -len * 0.52, wid * 0.04, -len * 0.88);
+          ctx.strokeStyle = "rgba(255,255,255,0.34)";
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
 
-            // Barg markazidagi nozik tomircha
-            ctx.beginPath();
-            ctx.moveTo(0, -14);
-            ctx.quadraticCurveTo(2.5, -length * 0.52, 0, -length * 0.88);
-            ctx.strokeStyle = "rgba(255,255,255,0.28)";
-            ctx.lineWidth = 0.9;
-            ctx.stroke();
-
-            ctx.restore();
-          }
+          ctx.restore();
         }
 
-        // Tashqi yarim-shaffof barglar
-        drawPetalLayer(8, 118, 40, 0, 0.44, 0.55);
-        // O'rta shaffof barglar
-        drawPetalLayer(8, 92, 32, Math.PI / 8, 0.56, 0.65);
-        // Ichki nozik barglar
-        drawPetalLayer(6, 66, 23, Math.PI / 6, 0.68, 0.75);
+        // Tashqi qatlam: 7 ta tabiiy tebranuvchi gulbarg
+        for (var o = 0; o < 7; o++) {
+          var baseO = (o * Math.PI * 2) / 7 + Math.sin(timeSec * 0.65) * 0.06;
+          var swayO = Math.sin(timeSec * 1.6 + o * 1.1) * 0.045;
+          var lenO = 114 + Math.sin(timeSec * 1.3 + o * 1.7) * 5;
+          drawOrganicPetal(baseO, lenO, 39, swayO, 0.42, 0.52);
+        }
 
-        // Markaziy shaffof gul yuragi va mayin silkinuvchi changchilar
+        // O'rta qatlam: 7 ta shaffof barg
+        for (var m = 0; m < 7; m++) {
+          var baseM = (m * Math.PI * 2) / 7 + Math.PI / 7 - Math.sin(timeSec * 0.65) * 0.05;
+          var swayM = Math.cos(timeSec * 1.9 + m * 1.3) * 0.04;
+          var lenM = 88 + Math.cos(timeSec * 1.5 + m * 1.4) * 4;
+          drawOrganicPetal(baseM, lenM, 31, swayM, 0.56, 0.64);
+        }
+
+        // Ichki nozik barglar
+        for (var k = 0; k < 5; k++) {
+          var baseK = (k * Math.PI * 2) / 5 + 0.3;
+          var swayK = Math.sin(timeSec * 2.2 + k) * 0.035;
+          drawOrganicPetal(baseK, 60, 22, swayK, 0.68, 0.75);
+        }
+
+        // Gul o'zagi va jonli tebranuvchi changchilar
         ctx.save();
         ctx.translate(cx, cy);
-        var coreGrad = ctx.createRadialGradient(-4, -4, 2, 0, 0, 34);
-        coreGrad.addColorStop(0, "rgba(255,255,255,0.85)");
-        coreGrad.addColorStop(0.55, accent2);
+        var corePulse = 27 + Math.sin(timeSec * 2.1) * 1.6;
+        var coreGrad = ctx.createRadialGradient(-3, -3, 2, 0, 0, corePulse);
+        coreGrad.addColorStop(0, "rgba(255,255,255,0.88)");
+        coreGrad.addColorStop(0.6, accent2);
         coreGrad.addColorStop(1, accent);
-        ctx.globalAlpha = 0.82;
+
+        ctx.globalAlpha = 0.84;
         ctx.fillStyle = coreGrad;
         ctx.beginPath();
-        ctx.arc(0, 0, 32 * breath, 0, Math.PI * 2);
+        ctx.arc(0, 0, corePulse, 0, Math.PI * 2);
         ctx.fill();
 
-        for (var s = 0; s < 12; s++) {
-          var sAng = (s * Math.PI * 2) / 12 + 0.04 * Math.sin(timeSec * 1.8 + s);
-          var tipX = Math.cos(sAng) * 26;
-          var tipY = Math.sin(sAng) * 26;
+        for (var s = 0; s < 14; s++) {
+          var sAng = (s * Math.PI * 2) / 14 + Math.sin(timeSec * 2.4 + s) * 0.06;
+          var dist = 20 + ((s * 7) % 10) + Math.sin(timeSec * 3 + s) * 1.5;
+          var px = Math.cos(sAng) * dist;
+          var py = Math.sin(sAng) * dist;
+
           ctx.globalAlpha = 0.72;
-          ctx.strokeStyle = "rgba(255,255,255,0.75)";
-          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = "rgba(255,255,255,0.68)";
+          ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.lineTo(tipX, tipY);
+          ctx.quadraticCurveTo(px * 0.5, py * 0.5 - 2, px, py);
           ctx.stroke();
 
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.arc(tipX, tipY, 2.2, 0, Math.PI * 2);
+          ctx.arc(px, py, 2, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
       }
 
       var flowerStart = performance.now();
-      function animateBotanicalFlower(now) {
-        drawTranslucentFlower((now - flowerStart) / 1000);
-        requestAnimationFrame(animateBotanicalFlower);
+      function animateLivingFlower(now) {
+        drawLivingBotanicalFlower((now - flowerStart) / 1000);
+        requestAnimationFrame(animateLivingFlower);
       }
-      requestAnimationFrame(animateBotanicalFlower);
+      requestAnimationFrame(animateLivingFlower);
 
       function replaceTextInNode(node, map) {
         if (!node || !node.nodeValue) return;
@@ -1589,11 +1682,6 @@
         if (railLookTag) railLookTag.textContent = getLookLabel(look, dict);
         if (authorNote) authorNote.innerHTML = dict.author;
         if (railLogoutBtn) railLogoutBtn.textContent = dict.logout;
-
-        var wTitle = document.getElementById("welcomeTitle");
-        var wSub = document.getElementById("welcomeSubtitle");
-        if (wTitle) wTitle.textContent = dict.welcome_title;
-        if (wSub) wSub.textContent = dict.welcome_sub;
 
         var cHead = document.getElementById("compHeading");
         var cSub = document.getElementById("compSub");
@@ -1815,6 +1903,18 @@
 
         var form = ev.target;
         if (!form || !form.querySelectorAll) return;
+
+        var roleField = form.querySelector('select[name*="role"], input[name*="role"]:checked, input[name*="role"][type="hidden"]');
+        if (roleField && roleField.value) {
+          var labelText = roleField.value;
+          if (roleField.tagName === "SELECT" && roleField.selectedOptions && roleField.selectedOptions[0]) {
+            labelText = roleField.selectedOptions[0].textContent.trim() || labelText;
+          }
+          try {
+            sessionStorage.setItem("aurelia_pending_role_burst", labelText);
+          } catch (e) {}
+        }
+
         form.querySelectorAll('input[type="text"], input[type="search"], textarea').forEach(function (inp) {
           if (typeof inp.value === "string") {
             inp.value = inp.value.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "").trim();
@@ -1831,6 +1931,7 @@
 
       if (mobileExitBtn) {
         mobileExitBtn.addEventListener("click", function () {
+          try { sessionStorage.removeItem("aurelia_last_burst_role"); } catch (e) {}
           playPleasantSound(520);
         });
       }
