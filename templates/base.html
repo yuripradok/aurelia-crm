@@ -154,7 +154,21 @@
       text-decoration: none;
     }
 
-    /* Rol tanlangandan keyin bir martalik mushakbozlik Xush kelibsiz chaqnashi */
+    #pearlMotionCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.78;
+      transition: opacity 0.35s ease;
+    }
+
+    html[data-look="pearl_blue"] #pearlMotionCanvas {
+      opacity: 0.98;
+    }
+
     .firework-welcome-burst {
       display: none;
       position: fixed;
@@ -179,22 +193,10 @@
     }
 
     @keyframes welcomeFireworkPop {
-      0% {
-        opacity: 0;
-        transform: scale(0.55) translateY(14px);
-      }
-      22% {
-        opacity: 1;
-        transform: scale(1.08) translateY(0);
-      }
-      75% {
-        opacity: 1;
-        transform: scale(1.02) translateY(-4px);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(1.14) translateY(-16px);
-      }
+      0% { opacity: 0; transform: scale(0.55) translateY(14px); }
+      22% { opacity: 1; transform: scale(1.08) translateY(0); }
+      75% { opacity: 1; transform: scale(1.02) translateY(-4px); }
+      100% { opacity: 0; transform: scale(1.14) translateY(-16px); }
     }
 
     .firework-greeting-badge {
@@ -228,7 +230,6 @@
       color: var(--accent-2);
     }
 
-    /* Rol faqat boshida (dashboard yoki rol hali belgilanmaganda) ko'rinadi */
     .role-entry-strip {
       display: none;
     }
@@ -238,7 +239,6 @@
       display: block;
     }
 
-    /* Chap yon panel va qiyshiq gulbargsimon bandlar */
     .side-rail {
       position: fixed;
       top: 14px;
@@ -301,7 +301,6 @@
       gap: 6px;
     }
 
-    /* Qiyshiq gulbargsimon menyu bandi */
     .rail-link {
       display: flex;
       align-items: center;
@@ -371,17 +370,9 @@
       border: 1px solid var(--border);
     }
 
-    .drawer-panel.lang-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .drawer-panel.look-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .drawer-panel.is-open {
-      display: grid;
-    }
+    .drawer-panel.lang-grid { grid-template-columns: repeat(3, 1fr); }
+    .drawer-panel.look-grid { grid-template-columns: 1fr; }
+    .drawer-panel.is-open { display: grid; }
 
     .drawer-opt {
       padding: 7px 8px;
@@ -396,15 +387,8 @@
       transition: background 0.16s ease, color 0.16s ease;
     }
 
-    .drawer-opt:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .drawer-opt.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
+    .drawer-opt:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .drawer-opt.active { background: var(--accent); color: #ffffff; }
 
     .rail-bottom {
       display: flex;
@@ -436,9 +420,7 @@
       transition: transform 0.16s ease, background 0.18s ease;
     }
 
-    .rail-btn:hover {
-      transform: translateY(-1px);
-    }
+    .rail-btn:hover { transform: translateY(-1px); }
 
     .rail-logout {
       grid-column: span 2;
@@ -457,11 +439,8 @@
       line-height: 1.35;
     }
 
-    .rail-author strong {
-      color: var(--accent-2);
-    }
+    .rail-author strong { color: var(--accent-2); }
 
-    /* Bo'limlar bir-biriga o'tmasligi uchun aniq ajratilgan maydon */
     .workspace-shell {
       position: relative;
       z-index: 2;
@@ -493,19 +472,25 @@
       z-index: 1;
     }
 
-    /* Diagramma va reyting bloki — faqat "Diagramma & Reyting" bo'limida ko'rinadi */
+    /* Diagramma va reyting bo'limi — faqat "Diagramma & Reyting" bo'limida ko'rinadi */
     .diagram-rating-section {
       display: none;
     }
 
     body[data-view-mode="analytics"] .diagram-rating-section {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
 
     body[data-view-mode="analytics"] .page-content-slot {
       display: none;
+    }
+
+    .analytics-top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
     }
 
     .intel-header-row {
@@ -534,11 +519,26 @@
       gap: 10px;
     }
 
-    .rank-item {
+    .rank-item-btn {
+      width: 100%;
+      text-align: left;
       padding: 10px 12px;
       border-radius: 13px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .rank-item-btn:hover {
+      transform: translateX(2px);
+      border-color: var(--accent-2);
+    }
+
+    .rank-item-btn.is-selected {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 1px var(--accent-2);
     }
 
     .rank-top {
@@ -570,19 +570,20 @@
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
     }
 
+    /* Diagrammadagi "Biz" ustuni va boshqa ustunlar bosiladigan ko'rinishda */
     .chart-bars-wrap {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
-      height: 180px;
-      padding: 14px 10px 6px;
+      height: 185px;
+      padding: 14px 10px 8px;
       border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
     }
 
-    .chart-col {
+    .chart-col-btn {
       flex: 1;
       height: 100%;
       display: flex;
@@ -591,6 +592,22 @@
       justify-content: flex-end;
       gap: 6px;
       min-width: 0;
+      padding: 4px 2px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .chart-col-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .chart-col-btn.is-active-col {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent-2);
     }
 
     .chart-val {
@@ -608,6 +625,7 @@
 
     .chart-lbl {
       font-size: 0.68rem;
+      font-weight: 700;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -615,36 +633,49 @@
       max-width: 100%;
     }
 
-    .hero {
+    /* "Biz haqimizda" va Raqobatchilar ma'lumot kartasi */
+    .detail-inspector-card {
+      border: 1px solid var(--accent-2);
+      background: linear-gradient(135deg, var(--surface-2), var(--surface) 75%);
+    }
+
+    .detail-inspector-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: linear-gradient(125deg, var(--surface-2), var(--surface) 72%);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-soft);
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .hero h1 {
-      margin: 0 0 5px;
-      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-      line-height: 1.2;
-    }
-
-    .hero p {
+    .detail-inspector-title {
       margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-2);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 16px;
-      align-items: start;
+    .detail-inspector-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .detail-inspector-body {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .detail-inspector-meta {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     .card {
@@ -668,48 +699,6 @@
     }
 
     .badge.ok { background: rgba(56, 193, 125, 0.18); color: var(--ok); border-color: transparent; }
-    .badge.warn { background: rgba(235, 176, 62, 0.18); color: var(--warn); border-color: transparent; }
-    .badge.danger { background: rgba(232, 93, 117, 0.18); color: var(--danger); border-color: transparent; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: 11px;
-      border: 0;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #ffffff;
-      box-shadow: 0 8px 20px var(--glow);
-    }
-
-    .btn.secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: none;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      padding: 10px 8px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 600;
-    }
 
     .mobile-top-bar,
     .mobile-menu-fab,
@@ -720,21 +709,11 @@
     }
 
     @keyframes bigPetalPlungeIn {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, -100vh, 0) scale(0.8);
-      }
-      72% {
-        opacity: 1;
-        transform: translate3d(0, 10px, 0) scale(1.015);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
+      0% { opacity: 0; transform: translate3d(0, -100vh, 0) scale(0.8); }
+      72% { opacity: 1; transform: translate3d(0, 10px, 0) scale(1.015); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    /* TELEFON KO'RINISHI */
     @media (max-width: 820px) {
       .mobile-top-bar {
         position: fixed;
@@ -809,10 +788,7 @@
         cursor: pointer;
       }
 
-      .mobile-menu-fab svg {
-        width: 21px;
-        height: 21px;
-      }
+      .mobile-menu-fab svg { width: 21px; height: 21px; }
 
       .mobile-backdrop {
         display: none;
@@ -822,9 +798,7 @@
         background: rgba(0, 0, 0, 0.34);
       }
 
-      .mobile-backdrop.is-open {
-        display: block;
-      }
+      .mobile-backdrop.is-open { display: block; }
 
       .side-rail {
         top: 10px;
@@ -838,11 +812,8 @@
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .side-rail.is-open-mobile {
-        transform: translateX(0);
-      }
+      .side-rail.is-open-mobile { transform: translateX(0); }
 
-      /* Jonli, tabiiy tebranadigan shaffof botanik gul */
       .botanical-flower-wrap {
         display: flex;
         flex-direction: column;
@@ -877,7 +848,6 @@
         pointer-events: none;
       }
 
-      /* Katta shaffof gul bargi yuqoridan tushadigan oyna */
       .mobile-petal-drop-overlay {
         display: none;
         position: fixed;
@@ -890,9 +860,7 @@
         backdrop-filter: blur(4px);
       }
 
-      .mobile-petal-drop-overlay.is-active {
-        display: flex;
-      }
+      .mobile-petal-drop-overlay.is-active { display: flex; }
 
       .giant-petal-card {
         position: relative;
@@ -947,8 +915,7 @@
         padding: 58px 12px 84px;
       }
 
-      .grid,
-      body[data-view-mode="analytics"] .diagram-rating-section {
+      .analytics-top-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -956,7 +923,8 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body data-active-nav="{{ active_nav|default:'dashboard' }}" data-role-key="{{ current_role_key|default:'' }}" data-role-label="{{ current_role_label|default:'' }}" data-view-mode="default">
-  <!-- Rol tanlangandan keyin bir martalik mushakbozlik Xush kelibsiz effekti -->
+  <canvas id="pearlMotionCanvas" aria-hidden="true"></canvas>
+
   <div class="firework-welcome-burst" id="fireworkWelcomeBurst" aria-hidden="true">
     <canvas id="fireworkSparksCanvas"></canvas>
     <div class="firework-greeting-badge">
@@ -965,7 +933,6 @@
     </div>
   </div>
 
-  <!-- Katta shaffof gul bargi yuqoridan tushadigan oyna -->
   <div class="mobile-petal-drop-overlay" id="mobilePetalDropOverlay" aria-hidden="true">
     <div class="giant-petal-card">
       <span class="giant-petal-badge">Aurelia</span>
@@ -1024,7 +991,6 @@
         <span class="rail-title">Aurelia</span>
       </a>
 
-      <!-- Rol ko'rsatkichi faqat boshida yoki rol tanlanmaganda -->
       {% if current_role_label %}
         <div class="role-badge role-entry-strip">
           <span>{{ current_role_label }}</span>
@@ -1093,7 +1059,6 @@
 
   <div class="workspace-shell">
     <main class="container" id="appContainer">
-      <!-- Jonli, haqiqiyroq tebranadigan shaffof botanik gul -->
       <div class="section-frame botanical-flower-wrap" aria-hidden="true">
         <div class="botanical-canvas-box">
           <canvas id="aureliaBotanicalCanvas" width="300" height="300"></canvas>
@@ -1103,53 +1068,83 @@
 
       <!-- Faqat "Diagramma & Reyting" bo'limida ko'rinadigan bo'lim -->
       <section class="section-frame diagram-rating-section" id="aureliaDiagramRatingSection" aria-label="Diagramma va Reyting">
-        <div class="card">
-          <div class="intel-header-row">
-            <div>
-              <h3 class="intel-title" id="compHeading">Raqobatchilar reytingi</h3>
-              <p class="intel-sub" id="compSub">Xizmat sifati, tezlik va mijoz qoniqishi indeksi</p>
+        <div class="analytics-top-grid">
+          <div class="card">
+            <div class="intel-header-row">
+              <div>
+                <h3 class="intel-title" id="compHeading">Raqobatchilar reytingi</h3>
+                <p class="intel-sub" id="compSub">Har bir bandni bosib batafsil ma’lumotni ko‘ring</p>
+              </div>
+              <span class="badge ok">#1</span>
             </div>
-            <span class="badge ok">#1</span>
+            <div class="rank-list" id="competitorList">
+              <button type="button" class="rank-item-btn is-selected" data-info-key="aurelia">
+                <div class="rank-top"><span>#1 Aurelia (Biz)</span><span class="rank-score">94%</span></div>
+                <div class="rank-track"><div class="rank-fill" style="width:94%;"></div></div>
+              </button>
+              <button type="button" class="rank-item-btn" data-info-key="velvet_table">
+                <div class="rank-top"><span>#2 Velvet Table</span><span class="rank-score">86%</span></div>
+                <div class="rank-track"><div class="rank-fill" style="width:86%;"></div></div>
+              </button>
+              <button type="button" class="rank-item-btn" data-info-key="grand_courtyard">
+                <div class="rank-top"><span>#3 Grand Courtyard</span><span class="rank-score">79%</span></div>
+                <div class="rank-track"><div class="rank-fill" style="width:79%;"></div></div>
+              </button>
+              <button type="button" class="rank-item-btn" data-info-key="bistro_nord">
+                <div class="rank-top"><span>#4 Bistro Nord</span><span class="rank-score">72%</span></div>
+                <div class="rank-track"><div class="rank-fill" style="width:72%;"></div></div>
+              </button>
+            </div>
           </div>
-          <div class="rank-list">
-            <div class="rank-item">
-              <div class="rank-top"><span>#1 Aurelia</span><span class="rank-score">94%</span></div>
-              <div class="rank-track"><div class="rank-fill" style="width:94%;"></div></div>
+
+          <div class="card">
+            <div class="intel-header-row">
+              <div>
+                <h3 class="intel-title" id="auditHeading">Nazorat va Biz diagrammasi</h3>
+                <p class="intel-sub" id="auditSub">«Biz» ustunini bosib biz haqimizda va yaratilgan sanani ko‘ring</p>
+              </div>
+              <span class="badge">94%</span>
             </div>
-            <div class="rank-item">
-              <div class="rank-top"><span>#2 Velvet Table</span><span class="rank-score">86%</span></div>
-              <div class="rank-track"><div class="rank-fill" style="width:86%;"></div></div>
-            </div>
-            <div class="rank-item">
-              <div class="rank-top"><span>#3 Grand Courtyard</span><span class="rank-score">79%</span></div>
-              <div class="rank-track"><div class="rank-fill" style="width:79%;"></div></div>
-            </div>
-            <div class="rank-item">
-              <div class="rank-top"><span>#4 Bistro Nord</span><span class="rank-score">72%</span></div>
-              <div class="rank-track"><div class="rank-fill" style="width:72%;"></div></div>
+            <div class="chart-bars-wrap" id="auditChartWrap">
+              <button type="button" class="chart-col-btn is-active-col" data-info-key="aurelia" id="bizChartCol">
+                <span class="chart-val">94%</span>
+                <div class="chart-bar" style="height:112px;"></div>
+                <span class="chart-lbl" id="barBizLbl">Biz</span>
+              </button>
+              <button type="button" class="chart-col-btn" data-info-key="velvet_table">
+                <span class="chart-val">86%</span>
+                <div class="chart-bar" style="height:98px;"></div>
+                <span class="chart-lbl">Velvet</span>
+              </button>
+              <button type="button" class="chart-col-btn" data-info-key="grand_courtyard">
+                <span class="chart-val">79%</span>
+                <div class="chart-bar" style="height:90px;"></div>
+                <span class="chart-lbl">Courtyard</span>
+              </button>
+              <button type="button" class="chart-col-btn" data-info-key="bistro_nord">
+                <span class="chart-val">72%</span>
+                <div class="chart-bar" style="height:82px;"></div>
+                <span class="chart-lbl">Nord</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="intel-header-row">
-            <div>
-              <h3 class="intel-title" id="auditHeading">Ichki nazorat diagrammasi</h3>
-              <p class="intel-sub" id="auditSub">Smena bo‘yicha nazorat va intizom ko‘rsatkichlari</p>
-            </div>
-            <span class="badge">92.2%</span>
+        <!-- Bosilganda ochiladigan batafsil ma'lumot: Biz haqimizda + Sana + Raqobatchilar -->
+        <div class="card detail-inspector-card" id="infoInspectorCard">
+          <div class="detail-inspector-top">
+            <h3 class="detail-inspector-title" id="inspectorTitle">Biz haqimizda — Aurelia</h3>
+            <span class="detail-inspector-date" id="inspectorDate">Yaratilgan sana: 2026-yil 12-dekabr</span>
           </div>
-          <div class="chart-bars-wrap">
-            <div class="chart-col"><span class="chart-val">96%</span><div class="chart-bar" style="height:110px;"></div><span class="chart-lbl" id="barLbl1">Kassa</span></div>
-            <div class="chart-col"><span class="chart-val">91%</span><div class="chart-bar" style="height:104px;"></div><span class="chart-lbl" id="barLbl2">Oshxona</span></div>
-            <div class="chart-col"><span class="chart-val">88%</span><div class="chart-bar" style="height:101px;"></div><span class="chart-lbl" id="barLbl3">Zal</span></div>
-            <div class="chart-col"><span class="chart-val">94%</span><div class="chart-bar" style="height:108px;"></div><span class="chart-lbl" id="barLbl4">Smena</span></div>
-            <div class="chart-col"><span class="chart-val">92%</span><div class="chart-bar" style="height:105px;"></div><span class="chart-lbl" id="barLbl5">Nazorat</span></div>
+          <p class="detail-inspector-body" id="inspectorBody">
+            Biz — Aurelia loyihasi jamoasi. Xizmat sifati, kassa va oshxona jarayonlarining aniqligi hamda nafis interfeys madaniyati ustida ishlaymiz.
+          </p>
+          <div class="detail-inspector-meta" id="inspectorMeta">
+            Reyting: #1 (94%) · Holat: Faol rivojlanishda
           </div>
         </div>
       </section>
 
-      <!-- Har bir bo'limning o'z mustaqil sahifa kontenti -->
       <div class="section-frame page-content-slot" id="pageContentSlot">
         {% block content %}{% endblock %}
       </div>
@@ -1181,14 +1176,177 @@
       var giantPetalDesc = document.getElementById("giantPetalDesc");
       var pageContentSlot = document.getElementById("pageContentSlot");
       var botanicalCanvas = document.getElementById("aureliaBotanicalCanvas");
+      var pearlCanvas = document.getElementById("pearlMotionCanvas");
       var fireworkBurst = document.getElementById("fireworkWelcomeBurst");
       var fireworkCanvas = document.getElementById("fireworkSparksCanvas");
       var fireworkTitleEl = document.getElementById("fireworkGreetingTitle");
       var fireworkRoleEl = document.getElementById("fireworkGreetingRole");
+      var inspectorTitle = document.getElementById("inspectorTitle");
+      var inspectorDate = document.getElementById("inspectorDate");
+      var inspectorBody = document.getElementById("inspectorBody");
+      var inspectorMeta = document.getElementById("inspectorMeta");
 
       var LOOK_ORDER = ["chocco", "pearl_blue", "rose_bloom"];
       var isNavigating = false;
       var lastFormSubmitAt = 0;
+      var selectedInfoKey = "aurelia";
+
+      var INFO_DETAILS = {
+        uz: {
+          aurelia: {
+            title: "Biz haqimizda — Aurelia",
+            date: "Yaratilgan sana: 2026-yil 12-dekabr",
+            body: "Biz — Aurelia loyihasi. Zamonaviy boshqaruv, xizmat tezligi, kassa va zal nazoratini bitta tartibli tizimga birlashtiruvchi jamoamiz.",
+            meta: "O‘rin: #1 · Ko‘rsatkich: 94% · Muallif loyihasi"
+          },
+          velvet_table: {
+            title: "Raqobatchi: Velvet Table",
+            date: "Kuzatuv sanasi: 2026-yil 12-dekabr",
+            body: "Kechki zal xizmati va interyeri kuchli, biroq oshxona-kassa sinxronizatsiyasi o‘rtacha darajada.",
+            meta: "O‘rin: #2 · Ko‘rsatkich: 86% · Farq: -8%"
+          },
+          grand_courtyard: {
+            title: "Raqobatchi: Grand Courtyard",
+            date: "Kuzatuv sanasi: 2026-yil 12-dekabr",
+            body: "Katta maydon va mavsumiy menyuga ega, lekin tig‘iz vaqtlarda buyurtma navbati cho‘zilishi kuzatiladi.",
+            meta: "O‘rin: #3 · Ko‘rsatkich: 79% · Farq: -15%"
+          },
+          bistro_nord: {
+            title: "Raqobatchi: Bistro Nord",
+            date: "Kuzatuv sanasi: 2026-yil 12-dekabr",
+            body: "Ixcham format va qulay narx segmentida ishlaydi; raqamli nazorat va hisobot tezligi bo‘yicha ortda qoladi.",
+            meta: "O‘rin: #4 · Ko‘rsatkich: 72% · Farq: -22%"
+          }
+        },
+        ru: {
+          aurelia: {
+            title: "О нас — Aurelia",
+            date: "Дата создания: 12 декабря 2026 г.",
+            body: "Мы — команда проекта Aurelia. Объединяем скорость обслуживания, точность кассы и учёт зала в единой упорядоченной системе.",
+            meta: "Место: #1 · Показатель: 94% · Авторский проект"
+          },
+          velvet_table: {
+            title: "Конкурент: Velvet Table",
+            date: "Дата обзора: 12 декабря 2026 г.",
+            body: "Сильная вечерняя подача и атмосфера, но синхронизация кухни и кассы работает на среднем уровне.",
+            meta: "Место: #2 · Показатель: 86% · Отставание: -8%"
+          },
+          grand_courtyard: {
+            title: "Конкурент: Grand Courtyard",
+            date: "Дата обзора: 12 декабря 2026 г.",
+            body: "Большая посадка и сезонное меню, но в часы пик возрастает время ожидания заказов.",
+            meta: "Место: #3 · Показатель: 79% · Отставание: -15%"
+          },
+          bistro_nord: {
+            title: "Конкурент: Bistro Nord",
+            date: "Дата обзора: 12 декабря 2026 г.",
+            body: "Компактный формат и доступный сегмент, но уступает по скорости цифрового контроля и отчётности.",
+            meta: "Место: #4 · Показатель: 72% · Отставание: -22%"
+          }
+        },
+        en: {
+          aurelia: {
+            title: "About Us — Aurelia",
+            date: "Created on: December 12, 2026",
+            body: "We are the Aurelia team, bringing service speed, billing accuracy, and hall coordination together into one clear workflow.",
+            meta: "Rank: #1 · Score: 94% · Original Project"
+          },
+          velvet_table: {
+            title: "Competitor: Velvet Table",
+            date: "Reviewed on: December 12, 2026",
+            body: "Strong evening hospitality and ambiance, with moderate synchronization between kitchen and billing.",
+            meta: "Rank: #2 · Score: 86% · Gap: -8%"
+          },
+          grand_courtyard: {
+            title: "Competitor: Grand Courtyard",
+            date: "Reviewed on: December 12, 2026",
+            body: "Spacious seating and seasonal dishes, though order queues slow down during peak hours.",
+            meta: "Rank: #3 · Score: 79% · Gap: -15%"
+          },
+          bistro_nord: {
+            title: "Competitor: Bistro Nord",
+            date: "Reviewed on: December 12, 2026",
+            body: "Compact format in a budget-friendly tier, trailing in real-time operational oversight.",
+            meta: "Rank: #4 · Score: 72% · Gap: -22%"
+          }
+        }
+      };
+
+      var motionImpulse = { vx: 0, vy: 0, pulse: 0 };
+
+      function boostPearlsMotion(vx, vy, pulse) {
+        motionImpulse.vx += vx || 0;
+        motionImpulse.vy += vy || 0;
+        motionImpulse.pulse = Math.min(1.6, motionImpulse.pulse + (pulse || 0.55));
+      }
+
+      var pearls = [];
+      for (var i = 0; i < 24; i++) {
+        pearls.push({
+          anchorX: 0.1 + ((i * 37) % 82) / 100,
+          anchorY: 0.08 + ((i * 53) % 86) / 100,
+          orbitR: 8 + (i % 5) * 4.5,
+          speed: 0.55 + (i % 6) * 0.14,
+          phase: i * 0.75,
+          baseSize: 3.2 + (i % 4) * 1.4,
+          dx: 0,
+          dy: 0
+        });
+      }
+
+      function renderMotionPearls(timeSec) {
+        if (!pearlCanvas || !pearlCanvas.getContext) return;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        if (pearlCanvas.width !== Math.floor(vw * dpr) || pearlCanvas.height !== Math.floor(vh * dpr)) {
+          pearlCanvas.width = Math.floor(vw * dpr);
+          pearlCanvas.height = Math.floor(vh * dpr);
+        }
+
+        var ctx = pearlCanvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, vw, vh);
+
+        var styles = getComputedStyle(document.documentElement);
+        var accent2 = styles.getPropertyValue("--accent-2").trim() || "#f7be83";
+        var isPearlLook = document.documentElement.getAttribute("data-look") === "pearl_blue";
+
+        var flowerBreathWave = Math.sin(timeSec * 1.4);
+        var flowerSwayWave = Math.cos(timeSec * 0.9);
+
+        motionImpulse.vx *= 0.92;
+        motionImpulse.vy *= 0.92;
+        motionImpulse.pulse *= 0.94;
+
+        for (var idx = 0; idx < pearls.length; idx++) {
+          var p = pearls[idx];
+          p.dx = (p.dx + motionImpulse.vx * (0.6 + (idx % 3) * 0.25)) * 0.9;
+          p.dy = (p.dy + motionImpulse.vy * (0.6 + (idx % 3) * 0.25)) * 0.9;
+
+          var radialScale = 1 + flowerBreathWave * 0.09 + motionImpulse.pulse * 0.22;
+          var cx = vw * p.anchorX + Math.cos(timeSec * p.speed + p.phase) * p.orbitR * radialScale + flowerSwayWave * 6 + p.dx;
+          var cy = vh * p.anchorY + Math.sin(timeSec * p.speed + p.phase) * p.orbitR * radialScale + flowerBreathWave * 6 + p.dy;
+
+          var r = p.baseSize * (0.88 + 0.22 * Math.sin(timeSec * 2.1 + p.phase) + motionImpulse.pulse * 0.25);
+          var alpha = (isPearlLook ? 0.85 : 0.48) + 0.16 * Math.sin(timeSec * 2.4 + p.phase);
+
+          var g = ctx.createRadialGradient(cx - r * 0.32, cy - r * 0.32, r * 0.12, cx, cy, r * 1.35);
+          g.addColorStop(0, "rgba(255, 255, 255, " + Math.min(1, alpha + 0.2) + ")");
+          g.addColorStop(0.55, accent2);
+          g.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.15, Math.min(1, alpha));
+          ctx.fillStyle = g;
+          ctx.shadowColor = accent2;
+          ctx.shadowBlur = isPearlLook ? 14 : 8;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
 
       var SECTION_INFO = {
         uz: {
@@ -1197,7 +1355,7 @@
           billing: { title: "Kassa", desc: "Kassa to‘lovlari va hisob-kitob." },
           kitchen: { title: "Oshxona", desc: "Oshxona tayyorlash navbati." },
           hall: { title: "Zal", desc: "Zal stol va joylashuv holati." },
-          analytics: { title: "Diagramma & Reyting", desc: "Raqobatchilar reytingi va ichki nazorat diagrammasi." }
+          analytics: { title: "Diagramma & Reyting", desc: "Biz, yaratilgan sana va raqobatchilar ma’lumoti." }
         },
         ru: {
           dashboard: { title: "Главная", desc: "Главная страница управления." },
@@ -1205,7 +1363,7 @@
           billing: { title: "Касса", desc: "Оплаты и кассовый контроль." },
           kitchen: { title: "Кухня", desc: "Очередь приготовления блюд." },
           hall: { title: "Зал", desc: "Состояние столов и посадки." },
-          analytics: { title: "Диаграмма и Рейтинг", desc: "Рейтинг конкурентов и диаграмма внутреннего контроля." }
+          analytics: { title: "Диаграмма и Рейтинг", desc: "О нас, дата создания и конкуренты." }
         },
         en: {
           dashboard: { title: "Home", desc: "Main control workspace." },
@@ -1213,7 +1371,7 @@
           billing: { title: "Billing", desc: "Payments and cashier settlement." },
           kitchen: { title: "Kitchen", desc: "Kitchen dish preparation queue." },
           hall: { title: "Hall", desc: "Hall tables and seating layout." },
-          analytics: { title: "Chart & Ranking", desc: "Competitor ranking and internal audit chart." }
+          analytics: { title: "Chart & Ranking", desc: "About us, creation date, and competitors." }
         }
       };
 
@@ -1238,10 +1396,10 @@
           author: "<strong>Aurelia:</strong> Muallif tomonidan yaratilgan.",
           welcome_burst: "Xush kelibsiz!",
           comp_title: "Raqobatchilar reytingi",
-          comp_sub: "Xizmat sifati, tezlik va mijoz qoniqishi indeksi",
-          audit_title: "Ichki nazorat diagrammasi",
-          audit_sub: "Smena bo‘yicha nazorat va intizom ko‘rsatkichlari",
-          bar1: "Kassa", bar2: "Oshxona", bar3: "Zal", bar4: "Smena", bar5: "Nazorat"
+          comp_sub: "Har bir bandni bosib batafsil ma’lumotni ko‘ring",
+          audit_title: "Nazorat va Biz diagrammasi",
+          audit_sub: "«Biz» ustunini bosib biz haqimizda va yaratilgan sanani ko‘ring",
+          biz_lbl: "Biz"
         },
         ru: {
           nav_dashboard: "Главная",
@@ -1263,10 +1421,10 @@
           author: "<strong>Aurelia:</strong> Создано автором проекта.",
           welcome_burst: "Добро пожаловать!",
           comp_title: "Рейтинг конкурентов",
-          comp_sub: "Индекс качества сервиса, скорости и лояльности",
-          audit_title: "Диаграмма внутреннего контроля",
-          audit_sub: "Показатели контроля и дисциплины по сменам",
-          bar1: "Касса", bar2: "Кухня", bar3: "Зал", bar4: "Смена", bar5: "Контроль"
+          comp_sub: "Нажмите на строку, чтобы открыть подробности",
+          audit_title: "Диаграмма контроля и «Мы»",
+          audit_sub: "Нажмите «Мы», чтобы узнать о нас и дате создания",
+          biz_lbl: "Мы"
         },
         en: {
           nav_dashboard: "Home",
@@ -1288,10 +1446,10 @@
           author: "<strong>Aurelia:</strong> Created by the project author.",
           welcome_burst: "Welcome!",
           comp_title: "Competitor Ranking",
-          comp_sub: "Service quality, speed, and guest satisfaction score",
-          audit_title: "Internal Control Chart",
-          audit_sub: "Shift audit and operational discipline metrics",
-          bar1: "Billing", bar2: "Kitchen", bar3: "Hall", bar4: "Shift", bar5: "Audit"
+          comp_sub: "Click any item to view detailed information",
+          audit_title: "Audit & Us Chart",
+          audit_sub: "Click “Us” to read about us and creation date",
+          biz_lbl: "Us"
         }
       };
 
@@ -1382,9 +1540,39 @@
         } catch (e) {}
       }
 
-      /* Mushakbozlik uchqunlari bilan bir martalik Xush kelibsiz chaqnashi */
+      function renderDetailInspector(key) {
+        selectedInfoKey = key || "aurelia";
+        var lang = getLang();
+        var langPack = INFO_DETAILS[lang] || INFO_DETAILS.uz;
+        var item = langPack[selectedInfoKey] || langPack.aurelia;
+
+        if (inspectorTitle) inspectorTitle.textContent = item.title;
+        if (inspectorDate) inspectorDate.textContent = item.date;
+        if (inspectorBody) inspectorBody.textContent = item.body;
+        if (inspectorMeta) inspectorMeta.textContent = item.meta;
+
+        document.querySelectorAll(".rank-item-btn").forEach(function (btn) {
+          btn.classList.toggle("is-selected", btn.getAttribute("data-info-key") === selectedInfoKey);
+        });
+
+        document.querySelectorAll(".chart-col-btn").forEach(function (btn) {
+          btn.classList.toggle("is-active-col", btn.getAttribute("data-info-key") === selectedInfoKey);
+        });
+      }
+
+      document.querySelectorAll("[data-info-key]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          var key = el.getAttribute("data-info-key") || "aurelia";
+          renderDetailInspector(key);
+          boostPearlsMotion(4, -4, 0.45);
+          playPleasantSound(720);
+        });
+      });
+
       function triggerFireworkWelcome(roleText) {
         if (!fireworkBurst || !fireworkCanvas || !fireworkCanvas.getContext) return;
+        boostPearlsMotion(0, -14, 1.35);
+
         var lang = getLang();
         var dict = UI_TEXT[lang] || UI_TEXT.uz;
         if (fireworkTitleEl) fireworkTitleEl.textContent = dict.welcome_burst;
@@ -1474,7 +1662,6 @@
         requestAnimationFrame(stepSparks);
       }
 
-      /* Rol tanlanganda mushakbozlikni bir marta ishga tushirish */
       (function checkRoleSelectionBurst() {
         var bodyRoleKey = document.body.getAttribute("data-role-key") || "";
         var bodyRoleLabel = document.body.getAttribute("data-role-label") || "";
@@ -1508,7 +1695,6 @@
         }
       })();
 
-      /* Haqiqiyroq, jonli, asimmetrik-organik shaffof gul */
       function drawLivingBotanicalFlower(timeSec) {
         if (!botanicalCanvas || !botanicalCanvas.getContext) return;
         var ctx = botanicalCanvas.getContext("2d");
@@ -1546,7 +1732,6 @@
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          // Nozik egri markaziy tomir
           ctx.beginPath();
           ctx.moveTo(0, -10);
           ctx.quadraticCurveTo(wid * 0.16, -len * 0.52, wid * 0.04, -len * 0.88);
@@ -1557,7 +1742,6 @@
           ctx.restore();
         }
 
-        // Tashqi qatlam: 7 ta tabiiy tebranuvchi gulbarg
         for (var o = 0; o < 7; o++) {
           var baseO = (o * Math.PI * 2) / 7 + Math.sin(timeSec * 0.65) * 0.06;
           var swayO = Math.sin(timeSec * 1.6 + o * 1.1) * 0.045;
@@ -1565,7 +1749,6 @@
           drawOrganicPetal(baseO, lenO, 39, swayO, 0.42, 0.52);
         }
 
-        // O'rta qatlam: 7 ta shaffof barg
         for (var m = 0; m < 7; m++) {
           var baseM = (m * Math.PI * 2) / 7 + Math.PI / 7 - Math.sin(timeSec * 0.65) * 0.05;
           var swayM = Math.cos(timeSec * 1.9 + m * 1.3) * 0.04;
@@ -1573,14 +1756,12 @@
           drawOrganicPetal(baseM, lenM, 31, swayM, 0.56, 0.64);
         }
 
-        // Ichki nozik barglar
         for (var k = 0; k < 5; k++) {
           var baseK = (k * Math.PI * 2) / 5 + 0.3;
           var swayK = Math.sin(timeSec * 2.2 + k) * 0.035;
           drawOrganicPetal(baseK, 60, 22, swayK, 0.68, 0.75);
         }
 
-        // Gul o'zagi va jonli tebranuvchi changchilar
         ctx.save();
         ctx.translate(cx, cy);
         var corePulse = 27 + Math.sin(timeSec * 2.1) * 1.6;
@@ -1617,12 +1798,14 @@
         ctx.restore();
       }
 
-      var flowerStart = performance.now();
-      function animateLivingFlower(now) {
-        drawLivingBotanicalFlower((now - flowerStart) / 1000);
-        requestAnimationFrame(animateLivingFlower);
+      var animStart = performance.now();
+      function animateScene(now) {
+        var t = (now - animStart) / 1000;
+        drawLivingBotanicalFlower(t);
+        renderMotionPearls(t);
+        requestAnimationFrame(animateScene);
       }
-      requestAnimationFrame(animateLivingFlower);
+      requestAnimationFrame(animateScene);
 
       function replaceTextInNode(node, map) {
         if (!node || !node.nodeValue) return;
@@ -1687,16 +1870,12 @@
         var cSub = document.getElementById("compSub");
         var aHead = document.getElementById("auditHeading");
         var aSub = document.getElementById("auditSub");
+        var bizLbl = document.getElementById("barBizLbl");
         if (cHead) cHead.textContent = dict.comp_title;
         if (cSub) cSub.textContent = dict.comp_sub;
         if (aHead) aHead.textContent = dict.audit_title;
         if (aSub) aSub.textContent = dict.audit_sub;
-
-        if (document.getElementById("barLbl1")) document.getElementById("barLbl1").textContent = dict.bar1;
-        if (document.getElementById("barLbl2")) document.getElementById("barLbl2").textContent = dict.bar2;
-        if (document.getElementById("barLbl3")) document.getElementById("barLbl3").textContent = dict.bar3;
-        if (document.getElementById("barLbl4")) document.getElementById("barLbl4").textContent = dict.bar4;
-        if (document.getElementById("barLbl5")) document.getElementById("barLbl5").textContent = dict.bar5;
+        if (bizLbl) bizLbl.textContent = dict.biz_lbl;
 
         var optChocco = document.getElementById("optChocco");
         var optPearlBlue = document.getElementById("optPearlBlue");
@@ -1724,12 +1903,14 @@
           btn.classList.toggle("active", btn.getAttribute("data-look-choice") === look);
         });
 
+        renderDetailInspector(selectedInfoKey);
         translatePageContent(lang);
       }
 
       function toggleSound() {
         var next = isSoundOn() ? "off" : "on";
         try { localStorage.setItem("aurelia_sound", next); } catch (e) {}
+        boostPearlsMotion(4, -4, 0.5);
         renderAll();
         if (next === "on") playPleasantSound(740);
       }
@@ -1738,6 +1919,7 @@
         var next = getTheme() === "light" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", next);
         try { localStorage.setItem("aurelia_theme", next); } catch (e) {}
+        boostPearlsMotion(-6, -5, 0.65);
         playPleasantSound(640);
         renderAll();
       }
@@ -1746,6 +1928,7 @@
         if (LOOK_ORDER.indexOf(nextLook) === -1) nextLook = "chocco";
         document.documentElement.setAttribute("data-look", nextLook);
         try { localStorage.setItem("aurelia_look", nextLook); } catch (e) {}
+        boostPearlsMotion(8, -6, 0.85);
         playPleasantSound(780);
         renderAll();
       }
@@ -1758,6 +1941,7 @@
       function setLanguage(nextLang) {
         if (nextLang !== "uz" && nextLang !== "ru" && nextLang !== "en") nextLang = "uz";
         try { localStorage.setItem("aurelia_lang", nextLang); } catch (e) {}
+        boostPearlsMotion(5, -3, 0.5);
         renderAll();
         playPleasantSound(710);
       }
@@ -1778,6 +1962,7 @@
 
       function activateAnalyticsView() {
         document.body.setAttribute("data-view-mode", "analytics");
+        renderDetailInspector("aurelia");
         document.querySelectorAll(".rail-nav .rail-link").forEach(function (a) {
           a.classList.toggle("active", a.getAttribute("data-section-key") === "analytics");
         });
@@ -1785,6 +1970,7 @@
 
       function triggerPetalTransition(href, sectionKey, fallbackTitle) {
         if (isNavigating || !isSafeUrl(href)) return;
+        boostPearlsMotion(7, -10, 0.9);
         playPleasantSound(650);
 
         var lang = getLang();
@@ -1831,6 +2017,7 @@
         menuBtn.addEventListener("click", function () {
           rail.classList.toggle("is-open-mobile");
           backdrop.classList.toggle("is-open");
+          boostPearlsMotion(6, -3, 0.6);
           playPleasantSound(620);
         });
         backdrop.addEventListener("click", closeMobileRail);
@@ -1846,6 +2033,7 @@
         langToggleBtn.addEventListener("click", function () {
           langBox.classList.toggle("is-open");
           if (lookBox) lookBox.classList.remove("is-open");
+          boostPearlsMotion(4, -2, 0.4);
           playPleasantSound(670);
         });
       }
@@ -1854,6 +2042,7 @@
         lookToggleBtn.addEventListener("click", function () {
           lookBox.classList.toggle("is-open");
           if (langBox) langBox.classList.remove("is-open");
+          boostPearlsMotion(4, -2, 0.4);
           playPleasantSound(690);
         });
       }
@@ -1925,6 +2114,7 @@
       document.addEventListener("pointerdown", function (ev) {
         var target = ev.target.closest("button, a.btn, .rail-btn, .m-icon-btn, .mobile-menu-fab, .drawer-opt");
         if (target && !target.closest(".side-rail a[href]")) {
+          boostPearlsMotion(3, -3, 0.35);
           playPleasantSound(690);
         }
       });
@@ -1932,6 +2122,7 @@
       if (mobileExitBtn) {
         mobileExitBtn.addEventListener("click", function () {
           try { sessionStorage.removeItem("aurelia_last_burst_role"); } catch (e) {}
+          boostPearlsMotion(-5, 4, 0.45);
           playPleasantSound(520);
         });
       }
