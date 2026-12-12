@@ -42,100 +42,101 @@
   </script>
   <style>
     :root {
-      --bg: #160d09;
-      --surface: rgba(36, 22, 16, 0.9);
-      --surface-2: rgba(52, 33, 25, 0.86);
-      --text: #fcf2e9;
-      --muted: #d6b8a4;
+      --bg: #120a07;
+      --surface: rgba(34, 20, 14, 0.88);
+      --surface-2: rgba(50, 30, 21, 0.84);
+      --text: #fdf4eb;
+      --muted: #d8b79f;
       --accent: #d97736;
-      --accent-2: #f7be83;
+      --accent-2: #f8c68d;
+      --gold: #f5c469;
       --btn-text: #ffffff;
-      --ok: #38c17d;
-      --warn: #ebb03e;
-      --danger: #e11d48;
-      --violet: #9b72cf;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f43f5e;
+      --violet: #a78bfa;
       --cyan: #38bdf8;
-      --border: rgba(247, 190, 131, 0.24);
-      --panel-bg: rgba(29, 18, 13, 0.97);
-      --glow: rgba(217, 119, 54, 0.28);
-      --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(252, 242, 233, 0.09);
-      --radius: 15px;
-      --rail-w: 234px;
+      --border: rgba(248, 198, 141, 0.24);
+      --panel-bg: rgba(24, 14, 10, 0.96);
+      --glow: rgba(217, 119, 54, 0.34);
+      --shadow-soft: 0 14px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+      --rail-w: 242px;
     }
 
     html[data-look="pearl_blue"] {
-      --bg: #0b1b29;
-      --surface: rgba(19, 41, 61, 0.9);
-      --surface-2: rgba(28, 58, 84, 0.86);
-      --text: #eff8ff;
-      --muted: #b5d6ee;
-      --accent: #36aee3;
-      --accent-2: #a5e3ff;
-      --btn-text: #ffffff;
-      --border: rgba(165, 227, 255, 0.25);
-      --panel-bg: rgba(13, 29, 44, 0.97);
-      --glow: rgba(54, 174, 227, 0.32);
-      --shadow-soft: 0 10px 24px rgba(3, 12, 21, 0.36), inset 0 1px 0 rgba(239, 248, 255, 0.13);
+      --bg: #081521;
+      --surface: rgba(16, 36, 54, 0.88);
+      --surface-2: rgba(24, 52, 77, 0.84);
+      --text: #f0f9ff;
+      --muted: #b4d8f2;
+      --accent: #2ea8df;
+      --accent-2: #9ee0ff;
+      --gold: #7dd3fc;
+      --border: rgba(158, 224, 255, 0.25);
+      --panel-bg: rgba(11, 25, 39, 0.96);
+      --glow: rgba(46, 168, 223, 0.36);
+      --shadow-soft: 0 14px 32px rgba(2, 10, 18, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     html[data-look="rose_bloom"] {
-      --bg: #200e17;
-      --surface: rgba(49, 23, 36, 0.9);
-      --surface-2: rgba(67, 31, 49, 0.86);
-      --text: #fff2f8;
-      --muted: #e4bad0;
-      --accent: #e06397;
-      --accent-2: #f9bdd6;
-      --btn-text: #ffffff;
-      --border: rgba(249, 189, 214, 0.25);
-      --panel-bg: rgba(36, 16, 26, 0.97);
-      --glow: rgba(224, 99, 151, 0.32);
-      --shadow-soft: 0 10px 24px rgba(15, 5, 10, 0.36), inset 0 1px 0 rgba(255, 242, 248, 0.12);
+      --bg: #1a0a12;
+      --surface: rgba(44, 20, 32, 0.88);
+      --surface-2: rgba(62, 28, 45, 0.84);
+      --text: #fff4f9;
+      --muted: #e6bdd2;
+      --accent: #dc5a90;
+      --accent-2: #fbbad5;
+      --gold: #fda4af;
+      --border: rgba(251, 186, 213, 0.25);
+      --panel-bg: rgba(31, 13, 22, 0.96);
+      --glow: rgba(220, 90, 144, 0.36);
+      --shadow-soft: 0 14px 32px rgba(12, 4, 8, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.13);
     }
 
     html[data-theme="light"][data-look="chocco"] {
-      --bg: #f6f3f1;
-      --surface: rgba(255, 255, 255, 0.94);
-      --surface-2: rgba(247, 241, 236, 0.92);
-      --text: #24150e;
-      --muted: #6b5245;
-      --accent: #9f2d46;
-      --accent-2: #c94a64;
-      --btn-text: #ffffff;
-      --border: rgba(36, 21, 14, 0.12);
-      --panel-bg: rgba(255, 255, 255, 0.98);
-      --glow: rgba(159, 45, 70, 0.14);
-      --shadow-soft: 0 6px 18px rgba(24, 16, 12, 0.06);
+      --bg: #f5ede4;
+      --surface: rgba(255, 252, 248, 0.92);
+      --surface-2: rgba(243, 231, 219, 0.9);
+      --text: #24130b;
+      --muted: #6b4c3b;
+      --accent: #9c3b12;
+      --accent-2: #c95a26;
+      --gold: #b45309;
+      --border: rgba(156, 59, 18, 0.18);
+      --panel-bg: rgba(255, 251, 246, 0.98);
+      --glow: rgba(156, 59, 18, 0.16);
+      --shadow-soft: 0 10px 24px rgba(36, 19, 11, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     html[data-theme="light"][data-look="pearl_blue"] {
-      --bg: #f1f5f9;
-      --surface: rgba(255, 255, 255, 0.94);
-      --surface-2: rgba(241, 247, 252, 0.92);
-      --text: #0f2336;
-      --muted: #4b657d;
-      --accent: #0284c7;
-      --accent-2: #38bdf8;
-      --btn-text: #ffffff;
-      --border: rgba(15, 35, 54, 0.12);
-      --panel-bg: rgba(255, 255, 255, 0.98);
-      --glow: rgba(2, 132, 199, 0.14);
-      --shadow-soft: 0 6px 18px rgba(15, 35, 54, 0.06);
+      --bg: #eaf2f8;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-2: rgba(224, 238, 248, 0.9);
+      --text: #0e2233;
+      --muted: #45627a;
+      --accent: #0f6796;
+      --accent-2: #248bc2;
+      --gold: #0284c7;
+      --border: rgba(15, 103, 150, 0.18);
+      --panel-bg: rgba(250, 253, 255, 0.98);
+      --glow: rgba(15, 103, 150, 0.16);
+      --shadow-soft: 0 10px 24px rgba(14, 34, 51, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     html[data-theme="light"][data-look="rose_bloom"] {
-      --bg: #faf3f6;
-      --surface: rgba(255, 255, 255, 0.94);
-      --surface-2: rgba(252, 241, 246, 0.92);
-      --text: #2b121f;
-      --muted: #73495e;
-      --accent: #be185d;
-      --accent-2: #ec4899;
-      --btn-text: #ffffff;
-      --border: rgba(43, 18, 31, 0.12);
-      --panel-bg: rgba(255, 255, 255, 0.98);
-      --glow: rgba(190, 24, 93, 0.14);
-      --shadow-soft: 0 6px 18px rgba(43, 18, 31, 0.06);
+      --bg: #f8ecf2;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-2: rgba(246, 224, 236, 0.9);
+      --text: #2b111e;
+      --muted: #70465c;
+      --accent: #a6265a;
+      --accent-2: #cf467d;
+      --gold: #be185d;
+      --border: rgba(166, 38, 90, 0.18);
+      --panel-bg: rgba(255, 250, 253, 0.98);
+      --glow: rgba(166, 38, 90, 0.16);
+      --shadow-soft: 0 10px 24px rgba(43, 17, 30, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -145,8 +146,8 @@
       padding: 0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 86% 12%, rgba(56, 189, 248, 0.1), transparent 40%),
-        radial-gradient(circle at 12% 88%, var(--glow), transparent 44%),
+        radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.11), transparent 42%),
+        radial-gradient(circle at 15% 88%, var(--glow), transparent 46%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -157,6 +158,14 @@
 
     a { color: inherit; text-decoration: none; }
 
+    .ico-svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
     #pearlMotionCanvas {
       position: fixed;
       inset: 0;
@@ -164,7 +173,7 @@
       height: 100%;
       z-index: 1;
       pointer-events: none;
-      opacity: 0.65;
+      opacity: 0.72;
     }
 
     .firework-welcome-burst {
@@ -190,19 +199,21 @@
     .firework-greeting-badge {
       position: relative;
       z-index: 2;
-      padding: 15px 28px;
+      padding: 15px 30px;
       border-radius: 999px;
       background: var(--panel-bg);
-      border: 1.5px solid var(--accent-2);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 28px var(--glow);
       text-align: center;
       animation: welcomeFireworkPop 2s ease forwards;
     }
 
     .firework-greeting-text {
       margin: 0;
-      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
-      font-weight: 800;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(1.6rem, 3.8vw, 2.3rem);
+      font-weight: 700;
       color: var(--text);
     }
 
@@ -210,9 +221,9 @@
       margin-top: 3px;
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--accent-2);
+      color: var(--gold);
     }
 
     body[data-role-key=""] .side-rail,
@@ -234,6 +245,7 @@
     body[data-role-key=""] .page-content-slot > form,
     body[data-role-key=""] .page-content-slot > div { width: 100%; max-width: 520px; margin: 0 auto; }
 
+    /* Antiqa yon panel */
     .side-rail {
       position: fixed;
       top: 12px;
@@ -241,10 +253,12 @@
       bottom: 12px;
       width: var(--rail-w);
       z-index: 40;
-      background: var(--panel-bg);
+      background:
+        linear-gradient(180deg, rgba(245, 196, 105, 0.06), transparent 28%),
+        var(--panel-bg);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 10px;
+      border-radius: 22px 12px 22px 12px;
+      padding: 13px 11px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -259,15 +273,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 6px 8px;
+      padding: 4px 6px 9px;
       border-bottom: 1px solid var(--border);
     }
 
-    .rail-title { font-weight: 800; font-size: 1.08rem; letter-spacing: 0.02em; color: var(--text); }
+    .rail-title-wrap { display: flex; align-items: center; gap: 8px; }
+
+    .rail-crest {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px 3px 8px 3px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--glow);
+    }
+
+    .rail-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
 
     .role-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       padding: 5px 9px;
-      border-radius: 9px;
+      border-radius: 10px 4px 10px 4px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--accent-2);
@@ -280,55 +317,72 @@
 
     .rail-nav { display: flex; flex-direction: column; gap: 4px; }
 
+    /* Xarizmatik qirrali menyu tugmalari */
     .rail-link {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 0.8rem;
+      border-radius: 12px 4px 12px 4px;
+      font-size: 0.79rem;
       font-weight: 600;
       color: var(--muted);
-      background: transparent;
-      border: 1px solid transparent;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), var(--surface-2));
+      border: 1px solid var(--border);
       cursor: pointer;
       width: 100%;
       text-align: left;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
+
+    .rail-link-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .rail-link-left svg { color: var(--gold); transition: transform 0.16s ease; }
 
     .rail-link:hover {
       color: var(--text);
-      background: var(--surface-2);
-      border-color: var(--border);
+      border-color: var(--accent-2);
+      transform: translateX(3px);
     }
+
+    .rail-link:hover .rail-link-left svg { transform: scale(1.1); color: var(--accent-2); }
 
     .rail-link.active {
       color: #ffffff;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(135deg, var(--accent), #b44b1e);
+      border-color: var(--gold);
       font-weight: 700;
-      box-shadow: 0 5px 14px var(--glow);
+      box-shadow: 0 6px 18px var(--glow);
     }
 
+    .rail-link.active .rail-link-left svg { color: #ffffff; }
+
     .lang-current-tag {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.22);
-      color: var(--accent-2);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--gold);
+      border: 1px solid rgba(245, 196, 105, 0.3);
     }
 
     .drawer-panel {
       display: none;
       gap: 4px;
       padding: 5px;
-      border-radius: 11px;
+      border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
     }
-
     .drawer-panel.lang-grid { grid-template-columns: repeat(3, 1fr); }
     .drawer-panel.look-grid { grid-template-columns: 1fr; }
     .drawer-panel.is-open { display: grid; }
@@ -339,13 +393,12 @@
       border: 0;
       background: transparent;
       color: var(--muted);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .drawer-opt:hover { color: var(--text); background: rgba(128, 128, 128, 0.1); }
-    .drawer-opt.active { background: var(--accent); color: #ffffff; }
+    .drawer-opt:hover { color: var(--text); background: rgba(245, 196, 105, 0.1); }
+    .drawer-opt.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #ffffff; }
 
     .rail-bottom {
       display: flex;
@@ -361,33 +414,40 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 5px;
       padding: 6px 8px;
-      border-radius: 9px;
+      border-radius: 10px 3px 10px 3px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
+    .rail-btn:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+    .rail-btn svg { color: var(--gold); }
 
     .rail-logout {
       grid-column: span 2;
-      background: linear-gradient(135deg, var(--danger), var(--accent));
+      background: linear-gradient(135deg, var(--danger), #be123c);
       color: #ffffff;
-      border: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .rail-author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       padding: 6px 9px;
-      border-radius: 9px;
+      border-radius: 10px 4px 10px 4px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--muted);
     }
-    .rail-author strong { color: var(--accent-2); }
+    .rail-author strong { color: var(--gold); }
 
     .workspace-shell {
       position: relative;
@@ -398,7 +458,7 @@
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -411,26 +471,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
     }
 
-    .page-breadcrumb {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
+    .page-breadcrumb { font-size: 0.73rem; color: var(--muted); margin-bottom: 2px; }
     .page-main-title {
       margin: 0;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
     .sub-tabs-row {
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       padding: 4px;
       border-radius: 12px;
       background: var(--surface);
@@ -438,15 +494,17 @@
     }
 
     .sub-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 6px 11px;
-      border-radius: 9px;
+      border-radius: 9px 3px 9px 3px;
       border: 0;
       background: transparent;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .sub-tab-btn.is-active {
@@ -455,10 +513,13 @@
     }
 
     .card {
-      background: var(--surface);
+      position: relative;
+      background:
+        linear-gradient(160deg, rgba(245, 196, 105, 0.05), transparent 36%),
+        var(--surface);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 18px 6px 18px 6px;
       padding: 13px 15px;
       box-shadow: var(--shadow-soft);
     }
@@ -466,41 +527,59 @@
     .badge {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 700;
       background: var(--surface-2);
       color: var(--accent-2);
       border: 1px solid var(--border);
     }
 
-    .badge.ok { background: rgba(56, 193, 125, 0.16); color: var(--ok); border-color: rgba(56, 193, 125, 0.32); }
-    .badge.warn { background: rgba(235, 176, 62, 0.16); color: var(--warn); border-color: rgba(235, 176, 62, 0.32); }
-    .badge.info { background: rgba(56, 189, 248, 0.16); color: var(--cyan); border-color: rgba(56, 189, 248, 0.32); }
-    .badge.violet { background: rgba(155, 114, 207, 0.16); color: #c084fc; border-color: rgba(155, 114, 207, 0.32); }
+    .badge.ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); border-color: rgba(52, 211, 153, 0.34); }
+    .badge.warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); border-color: rgba(251, 191, 36, 0.34); }
+    .badge.info { background: rgba(56, 189, 248, 0.16); color: var(--cyan); border-color: rgba(56, 189, 248, 0.34); }
+    .badge.violet { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.34); }
 
+    /* Xarizmatik asosiy tugmalar */
     .btn,
     button[type="submit"].btn,
     .workspace-shell .btn,
     .workspace-shell button[type="submit"] {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: 12px 4px 12px 4px;
+      border: 1px solid rgba(245, 196, 105, 0.42);
       font-weight: 700;
       font-size: 0.8rem;
       cursor: pointer;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(135deg, var(--accent), #c05621 58%, var(--gold));
       color: var(--btn-text) !important;
-      box-shadow: 0 5px 14px var(--glow);
-      transition: transform 0.14s ease;
+      box-shadow: 0 6px 18px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .btn:hover { transform: translateY(-1px); }
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.45s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px) scale(1.01); box-shadow: 0 9px 22px var(--glow); }
+    .btn:hover::after { left: 140%; }
+    .btn:active { transform: translateY(0) scale(0.99); }
 
     .btn.secondary,
     .workspace-shell .btn.secondary {
@@ -509,9 +588,10 @@
       border: 1px solid var(--border);
       box-shadow: none;
     }
+    .btn.secondary::after { display: none; }
 
-    .btn.ok-btn { background: linear-gradient(135deg, #15803d, var(--ok)); }
-    .btn.cyan-btn { background: linear-gradient(135deg, #0369a1, var(--cyan)); }
+    .btn.ok-btn { background: linear-gradient(135deg, #059669, var(--ok)); border-color: rgba(52, 211, 153, 0.5); }
+    .btn.cyan-btn { background: linear-gradient(135deg, #0284c7, var(--cyan)); border-color: rgba(56, 189, 248, 0.5); }
 
     /* Ofitsiant tezkor chek paneli */
     .waiter-receipt-bar {
@@ -521,8 +601,10 @@
       justify-content: space-between;
       gap: 8px;
       padding: 9px 13px;
-      border-radius: 13px;
-      background: var(--surface);
+      border-radius: 15px 5px 15px 5px;
+      background:
+        linear-gradient(90deg, rgba(56, 189, 248, 0.08), rgba(245, 196, 105, 0.08), transparent),
+        var(--surface);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-soft);
     }
@@ -531,7 +613,7 @@
 
     .compact-select, .compact-input {
       padding: 6px 10px;
-      border-radius: 9px;
+      border-radius: 10px 4px 10px 4px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -545,7 +627,7 @@
       position: fixed;
       inset: 0;
       z-index: 110;
-      background: rgba(0, 0, 0, 0.62);
+      background: rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(4px);
       align-items: center;
       justify-content: center;
@@ -598,8 +680,8 @@
     .donut-stage { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 
     .donut-ring {
-      width: 144px;
-      height: 144px;
+      width: 146px;
+      height: 146px;
       border-radius: 999px;
       background: conic-gradient(
         var(--ok) 0% 38%,
@@ -609,7 +691,7 @@
       );
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28), 0 0 22px var(--glow);
     }
 
     .donut-hole {
@@ -617,7 +699,7 @@
       height: 98px;
       border-radius: 999px;
       background: var(--panel-bg);
-      border: 1px solid var(--border);
+      border: 1px solid var(--gold);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -625,7 +707,7 @@
       text-align: center;
     }
 
-    .donut-val { font-size: 1.18rem; font-weight: 800; color: var(--accent-2); line-height: 1.1; }
+    .donut-val { font-size: 1.2rem; font-weight: 800; color: var(--gold); line-height: 1.1; }
     .donut-sub { font-size: 0.68rem; color: var(--muted); font-weight: 700; }
 
     .metric-chips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -633,7 +715,7 @@
     .metric-tile-btn {
       text-align: left;
       padding: 9px 11px;
-      border-radius: 12px;
+      border-radius: 13px 4px 13px 4px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
@@ -641,8 +723,8 @@
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .metric-tile-btn:hover { transform: translateY(-1px); border-color: var(--accent-2); }
-    .metric-tile-btn.is-selected { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2); }
+    .metric-tile-btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+    .metric-tile-btn.is-selected { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 
     .tile-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 700; }
     .dot-indicator { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
@@ -661,7 +743,7 @@
 
     .pay-opt-btn {
       padding: 7px 6px;
-      border-radius: 9px;
+      border-radius: 10px 3px 10px 3px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -671,9 +753,9 @@
     }
 
     .pay-opt-btn.is-chosen {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(135deg, var(--accent), var(--gold));
       color: #ffffff;
-      border-color: transparent;
+      border-color: var(--gold);
     }
 
     /* Video qo'llanma va Tariflar */
@@ -688,11 +770,12 @@
     .video-stage-box {
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 12px;
+      border-radius: 14px 4px 14px 4px;
       overflow: hidden;
       background: #0d0907;
-      border: 1px solid var(--accent-2);
+      border: 1px solid var(--gold);
       margin-bottom: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
     .video-stage-box video { width: 100%; height: 100%; display: block; object-fit: contain; }
@@ -703,7 +786,7 @@
       width: 100%;
       text-align: left;
       padding: 8px 10px;
-      border-radius: 10px;
+      border-radius: 11px 3px 11px 3px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
@@ -714,15 +797,17 @@
       gap: 8px;
       font-size: 0.78rem;
       font-weight: 600;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .video-step-btn.is-active-step { border-color: var(--accent-2); background: rgba(128, 128, 128, 0.12); }
+    .video-step-btn:hover { transform: translateX(2px); border-color: var(--accent-2); }
+    .video-step-btn.is-active-step { border-color: var(--gold); background: rgba(245, 196, 105, 0.12); }
 
     .pricing-cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
     .plan-card {
-      padding: 10px 11px;
-      border-radius: 12px;
+      padding: 11px;
+      border-radius: 14px 4px 14px 4px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       display: flex;
@@ -731,8 +816,8 @@
       gap: 6px;
     }
 
-    .plan-card.is-popular { border-color: var(--accent-2); }
-    .plan-price { font-size: 0.96rem; font-weight: 800; color: var(--accent-2); margin: 3px 0; }
+    .plan-card.is-popular { border-color: var(--gold); box-shadow: 0 8px 20px var(--glow); }
+    .plan-price { font-size: 0.98rem; font-weight: 800; color: var(--gold); margin: 4px 0; }
     .plan-features { margin: 0; padding-left: 14px; font-size: 0.73rem; line-height: 1.38; color: var(--muted); }
 
     .mobile-top-bar, .mobile-menu-fab, .mobile-backdrop { display: none; }
@@ -754,17 +839,27 @@
         align-items: center;
         justify-content: space-between;
         padding: 6px 10px;
-        border-radius: 13px;
+        border-radius: 14px 4px 14px 4px;
         background: var(--panel-bg);
-        border: 1px solid var(--accent-2);
+        border: 1px solid var(--gold);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
       }
-      .mobile-top-brand { font-weight: 800; font-size: 0.92rem; color: var(--accent-2); }
+      .mobile-top-brand {
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 0.98rem;
+        color: var(--gold);
+      }
       .mobile-top-actions { display: flex; gap: 4px; }
       .m-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         min-width: 30px;
         height: 30px;
         padding: 0 6px;
-        border-radius: 8px;
+        border-radius: 9px 3px 9px 3px;
         border: 1px solid var(--border);
         background: var(--surface-2);
         color: var(--text);
@@ -772,6 +867,7 @@
         font-weight: 800;
         cursor: pointer;
       }
+      .m-icon-btn svg { color: var(--gold); }
       .mobile-menu-fab {
         position: fixed;
         right: 14px;
@@ -782,10 +878,11 @@
         justify-content: center;
         width: 48px;
         height: 48px;
-        border-radius: 999px;
-        border: 1.5px solid var(--accent-2);
-        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-radius: 16px 5px 16px 5px;
+        border: 1.5px solid var(--gold);
+        background: linear-gradient(135deg, var(--accent), var(--gold));
         color: #ffffff;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
         cursor: pointer;
       }
       .mobile-backdrop { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.35); }
@@ -794,7 +891,7 @@
         top: 10px;
         left: 8px;
         bottom: 10px;
-        width: 234px;
+        width: 238px;
         z-index: 60;
         transform: translateX(-114%);
         transition: transform 0.24s ease;
@@ -827,28 +924,44 @@
   <header class="mobile-top-bar" aria-label="Aurelia">
     <span class="mobile-top-brand">Aurelia</span>
     <div class="mobile-top-actions">
-      <button type="button" class="m-icon-btn" id="mobileSoundBtn" title="Ovoz">♪</button>
-      <button type="button" class="m-icon-btn" id="mobileThemeBtn" title="Rejim">◐</button>
-      <button type="button" class="m-icon-btn" id="mobileLookBtn" title="Ko'rinish">✦</button>
+      <button type="button" class="m-icon-btn" id="mobileSoundBtn" title="Ovoz">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+      </button>
+      <button type="button" class="m-icon-btn" id="mobileThemeBtn" title="Rejim">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+      </button>
+      <button type="button" class="m-icon-btn" id="mobileLookBtn" title="Ko'rinish">
+        <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.8L22 11l-6.4 4.4L17.6 22 12 17.8 6.4 22l2-6.6L2 11l7.4-2.2L12 2z"/></svg>
+      </button>
       <button type="button" class="m-icon-btn" id="mobileLangBtn" title="Til">UZ</button>
       {% if current_role_key %}
-        <a href="/role-logout/" class="m-icon-btn" id="mobileExitBtn" title="Chiqish">⏻</a>
+        <a href="/role-logout/" class="m-icon-btn" id="mobileExitBtn" title="Chiqish">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </a>
       {% endif %}
     </div>
   </header>
 
-  <button type="button" class="mobile-menu-fab" id="mobileMenuBtn" aria-label="Menyu">☰</button>
+  <button type="button" class="mobile-menu-fab" id="mobileMenuBtn" aria-label="Menyu">
+    <svg class="ico-svg" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
   <div class="mobile-backdrop" id="mobileBackdrop"></div>
 
   <aside class="side-rail" id="sideRail" aria-label="Aurelia">
     <div class="rail-top">
       <a class="rail-brand" href="/" data-section-key="dashboard">
-        <span class="rail-title">Aurelia</span>
-        <span class="badge ok">CRM</span>
+        <span class="rail-title-wrap">
+          <span class="rail-crest">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2z"/></svg>
+          </span>
+          <span class="rail-title">Aurelia</span>
+        </span>
+        <span class="badge ok">PRO</span>
       </a>
 
       {% if current_role_label %}
         <div class="role-badge">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span>{{ current_role_label }}</span>
           {% if current_staff_name and current_staff_name != current_role_label %}
             <span>· {{ current_staff_name }}</span>
@@ -858,25 +971,63 @@
 
       <nav class="rail-nav">
         {% if not allowed_nav or "dashboard" in allowed_nav %}
-          <a href="/" class="rail-link {% if active_nav == 'dashboard' %}active{% endif %}" data-section-key="dashboard">Asosiy</a>
+          <a href="/" class="rail-link {% if active_nav == 'dashboard' %}active{% endif %}" data-section-key="dashboard">
+            <span class="rail-link-left">
+              <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Asosiy</span>
+            </span>
+          </a>
         {% endif %}
         {% if not allowed_nav or "waiter" in allowed_nav %}
-          <a href="/orders/waiter/" class="rail-link {% if active_nav == 'waiter' %}active{% endif %}" data-section-key="waiter">Ofitsiant</a>
+          <a href="/orders/waiter/" class="rail-link {% if active_nav == 'waiter' %}active{% endif %}" data-section-key="waiter">
+            <span class="rail-link-left">
+              <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+              <span>Ofitsiant</span>
+            </span>
+          </a>
         {% endif %}
         {% if not allowed_nav or "billing" in allowed_nav %}
-          <a href="#billing_view" class="rail-link {% if active_nav == 'billing' %}active{% endif %}" data-section-key="billing_view">Kassa</a>
+          <a href="#billing_view" class="rail-link {% if active_nav == 'billing' %}active{% endif %}" data-section-key="billing_view">
+            <span class="rail-link-left">
+              <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span>Kassa</span>
+            </span>
+          </a>
         {% endif %}
         {% if not allowed_nav or "kitchen" in allowed_nav %}
-          <a href="/orders/kitchen/" class="rail-link {% if active_nav == 'kitchen' %}active{% endif %}" data-section-key="kitchen">Oshxona</a>
+          <a href="/orders/kitchen/" class="rail-link {% if active_nav == 'kitchen' %}active{% endif %}" data-section-key="kitchen">
+            <span class="rail-link-left">
+              <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+              <span>Oshxona</span>
+            </span>
+          </a>
         {% endif %}
         {% if not allowed_nav or "hall" in allowed_nav %}
-          <a href="/hall/" class="rail-link {% if active_nav == 'hall' %}active{% endif %}" data-section-key="hall">Zal</a>
+          <a href="/hall/" class="rail-link {% if active_nav == 'hall' %}active{% endif %}" data-section-key="hall">
+            <span class="rail-link-left">
+              <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/></svg>
+              <span>Zal</span>
+            </span>
+          </a>
         {% endif %}
-        <a href="#analytics" class="rail-link" data-section-key="analytics">Diagramma &amp; Ulush</a>
-        <a href="#guide" class="rail-link" data-section-key="guide">Qo‘llanma &amp; Tariflar</a>
+        <a href="#analytics" class="rail-link" data-section-key="analytics">
+          <span class="rail-link-left">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+            <span>Diagramma &amp; Ulush</span>
+          </span>
+        </a>
+        <a href="#guide" class="rail-link" data-section-key="guide">
+          <span class="rail-link-left">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Qo‘llanma &amp; Tariflar</span>
+          </span>
+        </a>
 
         <button type="button" class="rail-link" id="langToggleBtn">
-          <span>Til</span>
+          <span class="rail-link-left">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Til</span>
+          </span>
           <span class="lang-current-tag" id="railLangTag">UZ</span>
         </button>
 
@@ -887,7 +1038,10 @@
         </div>
 
         <button type="button" class="rail-link" id="lookToggleBtn">
-          <span>Ko'rinish</span>
+          <span class="rail-link-left">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.8L22 11l-6.4 4.4L17.6 22 12 17.8 6.4 22l2-6.6L2 11l7.4-2.2L12 2z"/></svg>
+            <span>Ko'rinish</span>
+          </span>
           <span class="lang-current-tag" id="railLookTag">Shokolad</span>
         </button>
 
@@ -901,14 +1055,24 @@
 
     <div class="rail-bottom">
       <div class="rail-controls">
-        <button type="button" class="rail-btn" id="railSoundBtn">Ovoz: Yon</button>
-        <button type="button" class="rail-btn" id="railThemeBtn">Kunduzgi</button>
+        <button type="button" class="rail-btn" id="railSoundBtn">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/></svg>
+          <span>Ovoz: Yon</span>
+        </button>
+        <button type="button" class="rail-btn" id="railThemeBtn">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2"/></svg>
+          <span>Kunduzgi</span>
+        </button>
         {% if current_role_key %}
-          <a href="/role-logout/" class="rail-logout" id="railLogoutBtn">Chiqish</a>
+          <a href="/role-logout/" class="rail-logout" id="railLogoutBtn">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Chiqish</span>
+          </a>
         {% endif %}
       </div>
       <div class="rail-author" id="authorNote">
-        <strong>Aurelia:</strong> Muallif tomonidan yaratilgan.
+        <svg class="ico-svg" style="color:var(--gold);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.6 6.8L22 11l-6.4 4.4L17.6 22 12 17.8 6.4 22l2-6.6L2 11l7.4-2.2L12 2z"/></svg>
+        <span><strong>Aurelia:</strong> Muallif tomonidan yaratilgan.</span>
       </div>
     </div>
   </aside>
@@ -918,7 +1082,10 @@
       <!-- Ofitsiant tezkor chek paneli -->
       <div class="waiter-receipt-bar" id="waiterReceiptBar">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span class="badge info">Ofitsiant cheki</span>
+          <span class="badge info">
+            <svg class="ico-svg" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 2 2 3-2 3 2 2-2 3 2V8z"/></svg>
+            <span>Ofitsiant cheki</span>
+          </span>
           <span style="font-size:0.78rem; color:var(--muted);">Buyurtma bo‘yicha tez chek chiqarish</span>
         </div>
         <div class="waiter-receipt-controls">
@@ -928,7 +1095,10 @@
             <option value="Stol #4|230 000 so‘m|Oilaviy buyurtma (4 kishi)">Stol #4 · 230 000 so‘m</option>
             <option value="Stol #7|64 000 so‘m|Kofe va desert">Stol #7 · 64 000 so‘m</option>
           </select>
-          <button type="button" class="btn cyan-btn" id="openWaiterReceiptBtn">Chek chiqarish</button>
+          <button type="button" class="btn cyan-btn" id="openWaiterReceiptBtn">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Chek chiqarish</span>
+          </button>
         </div>
       </div>
 
@@ -1037,9 +1207,12 @@
             <div>
               <span class="badge ok">3-qadam · Yakun</span>
               <div style="margin-top:8px; font-size:0.76rem; color:var(--muted);">To‘lanadigan summa:</div>
-              <div style="font-size:1.06rem; font-weight:800; color:var(--accent-2);" id="billingFinalAmount">145 000 so‘m</div>
+              <div style="font-size:1.06rem; font-weight:800; color:var(--gold);" id="billingFinalAmount">145 000 so‘m</div>
             </div>
-            <button type="button" class="btn ok-btn" id="confirmBillingPayBtn" style="width:100%; margin-top:8px;">To‘lovni yopish</button>
+            <button type="button" class="btn ok-btn" id="confirmBillingPayBtn" style="width:100%; margin-top:8px;">
+              <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>To‘lovni yopish</span>
+            </button>
           </div>
         </div>
 
@@ -1303,8 +1476,8 @@
 
       // Fon zarralari
       var pearls = [];
-      for (var i = 0; i < 16; i++) {
-        pearls.push({ ax: 0.1 + ((i * 37) % 82) / 100, ay: 0.1 + ((i * 53) % 82) / 100, r: 2.4 + (i % 3) * 1.1, sp: 0.5 + (i % 5) * 0.12, ph: i * 0.8 });
+      for (var i = 0; i < 18; i++) {
+        pearls.push({ ax: 0.1 + ((i * 37) % 82) / 100, ay: 0.1 + ((i * 53) % 82) / 100, r: 2.5 + (i % 3) * 1.1, sp: 0.5 + (i % 5) * 0.12, ph: i * 0.8 });
       }
 
       function renderPearls(t) {
@@ -1318,14 +1491,14 @@
         var ctx = pearlCanvas.getContext("2d");
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, vw, vh);
-        var accent2 = getComputedStyle(document.documentElement).getPropertyValue("--accent-2").trim() || "#f7be83";
+        var gold = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#f5c469";
         for (var j = 0; j < pearls.length; j++) {
           var p = pearls[j];
-          var x = vw * p.ax + Math.cos(t * p.sp + p.ph) * 9;
-          var y = vh * p.ay + Math.sin(t * p.sp + p.ph) * 9;
+          var x = vw * p.ax + Math.cos(t * p.sp + p.ph) * 10;
+          var y = vh * p.ay + Math.sin(t * p.sp + p.ph) * 10;
           ctx.save();
-          ctx.globalAlpha = 0.4;
-          ctx.fillStyle = accent2;
+          ctx.globalAlpha = 0.42;
+          ctx.fillStyle = gold;
           ctx.beginPath();
           ctx.arc(x, y, p.r, 0, Math.PI * 2);
           ctx.fill();
@@ -1350,8 +1523,14 @@
         if (railLangTag) railLangTag.textContent = lang.toUpperCase();
         if (mobileLangBtn) mobileLangBtn.textContent = lang.toUpperCase();
         if (railLookTag) railLookTag.textContent = look === "pearl_blue" ? "Moviy" : (look === "rose_bloom" ? "Pushti" : "Shokolad");
-        if (railThemeBtn) railThemeBtn.textContent = theme === "light" ? "Tungi" : "Kunduzgi";
-        if (railSoundBtn) railSoundBtn.textContent = snd ? "Ovoz: Yon" : "Ovoz: O‘ch";
+        if (railThemeBtn) {
+          var sp = railThemeBtn.querySelector("span");
+          if (sp) sp.textContent = theme === "light" ? "Tungi" : "Kunduzgi";
+        }
+        if (railSoundBtn) {
+          var sps = railSoundBtn.querySelector("span");
+          if (sps) sps.textContent = snd ? "Ovoz: Yon" : "Ovoz: O‘ch";
+        }
         document.querySelectorAll("[data-lang-choice]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-lang-choice") === lang); });
         document.querySelectorAll("[data-look-choice]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-look-choice") === look); });
       }
