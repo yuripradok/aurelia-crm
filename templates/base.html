@@ -154,7 +154,6 @@
       text-decoration: none;
     }
 
-    /* Reklama uslubida yuqoridan pastga tushish animatsiyasi */
     @keyframes adDropFromTop {
       0% {
         opacity: 0;
@@ -424,7 +423,7 @@
       color: var(--accent-2);
     }
 
-    /* Noutbuk asosiy ish maydoni — ijodiy va jonli */
+    /* Asosiy ish maydoni */
     .workspace-shell {
       position: relative;
       z-index: 2;
@@ -500,7 +499,7 @@
       box-shadow: 0 20px 38px rgba(0, 0, 0, 0.32), 0 0 20px var(--glow);
     }
 
-    /* Raqobatchilar va Ichki nazorat reyting + diagramma moduli */
+    /* Raqobatchilar va Ichki nazorat reyting + diagramma bo'limi */
     .intel-showcase-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -719,7 +718,7 @@
       }
     }
 
-    /* TELEFON KO'RINISHI — to'yingan, tiniq va jonli */
+    /* TELEFON KO'RINISHI */
     @media (max-width: 820px) {
       html, body {
         background:
@@ -852,26 +851,19 @@
         color: #ffffff;
       }
 
-      body.is-role-home-mobile .container > *:not(.mobile-center-flower) {
-        display: none !important;
-      }
-
-      body.is-role-home-mobile .mobile-center-flower {
+      /* Telefonda asosiy sahifada jonli gul doimo ko'rinadi */
+      .mobile-center-flower {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        min-height: calc(100vh - 102px);
-      }
-
-      .mobile-center-flower {
-        display: none;
+        padding: 12px 0 18px;
       }
 
       .living-flower-stage {
         position: relative;
-        width: 296px;
-        height: 296px;
+        width: 276px;
+        height: 276px;
         display: grid;
         place-items: center;
         animation: livingFlowerBreath 5s ease-in-out infinite;
@@ -897,7 +889,7 @@
         font-family: Georgia, "Times New Roman", serif;
         font-style: italic;
         font-weight: 700;
-        font-size: 2.25rem;
+        font-size: 2.1rem;
         letter-spacing: 0.04em;
         color: #ffffff;
         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65), 0 0 18px var(--glow);
@@ -912,7 +904,7 @@
         align-items: center;
         justify-content: center;
         padding: 16px;
-        background: rgba(0, 0, 0, 0.36);
+        background: rgba(0, 0, 0, 0.38);
       }
 
       .mobile-petal-drop-overlay.is-active {
@@ -997,7 +989,6 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body class="{% if active_nav == 'dashboard' and current_role_key %}is-role-home-mobile{% endif %}">
-  <!-- Dur marvaridlar yalt-yalt etib turuvchi fon -->
   <div class="pearl-sparkles-layer" aria-hidden="true">
     <span class="pearl-gem" style="width:11px;height:11px;top:12%;left:18%;--twinkle-dur:3.2s;--twinkle-delay:0.2s;"></span>
     <span class="pearl-gem" style="width:8px;height:8px;top:22%;left:76%;--twinkle-dur:4.1s;--twinkle-delay:1.1s;"></span>
@@ -1089,21 +1080,22 @@
       {% endif %}
 
       <nav class="rail-nav">
-        {% if "dashboard" in allowed_nav %}
+        {% if not allowed_nav or "dashboard" in allowed_nav %}
           <a href="/" class="rail-link {% if active_nav == 'dashboard' %}active{% endif %}" data-section-key="dashboard" data-i18n="nav_dashboard">Asosiy</a>
         {% endif %}
-        {% if "waiter" in allowed_nav %}
+        {% if not allowed_nav or "waiter" in allowed_nav %}
           <a href="/orders/waiter/" class="rail-link {% if active_nav == 'waiter' %}active{% endif %}" data-section-key="waiter" data-i18n="nav_waiter">Ofitsiant</a>
         {% endif %}
-        {% if "billing" in allowed_nav %}
+        {% if not allowed_nav or "billing" in allowed_nav %}
           <a href="/billing/" class="rail-link {% if active_nav == 'billing' %}active{% endif %}" data-section-key="billing" data-i18n="nav_billing">Kassa</a>
         {% endif %}
-        {% if "kitchen" in allowed_nav %}
+        {% if not allowed_nav or "kitchen" in allowed_nav %}
           <a href="/orders/kitchen/" class="rail-link {% if active_nav == 'kitchen' %}active{% endif %}" data-section-key="kitchen" data-i18n="nav_kitchen">Oshxona</a>
         {% endif %}
-        {% if "hall" in allowed_nav %}
+        {% if not allowed_nav or "hall" in allowed_nav %}
           <a href="/hall/" class="rail-link {% if active_nav == 'hall' %}active{% endif %}" data-section-key="hall" data-i18n="nav_hall">Zal</a>
         {% endif %}
+        <a href="#aureliaIntelBlock" class="rail-link" data-section-key="analytics" data-i18n="nav_analytics">Diagramma &amp; Reyting</a>
 
         <button type="button" class="rail-link" id="langToggleBtn">
           <span data-i18n="lang_label">Til</span>
@@ -1146,7 +1138,7 @@
 
   <div class="workspace-shell">
     <main class="container ad-drop-enter" id="appContainer">
-      <!-- Telefonda markazda turuvchi tabiiy, jonli organik gul -->
+      <!-- Telefonda markazda turuvchi jonli organik gul -->
       <div class="mobile-center-flower" aria-hidden="true">
         <div class="living-flower-stage">
           <svg class="living-flower-svg" viewBox="0 0 300 300">
@@ -1169,7 +1161,6 @@
             </defs>
 
             <g transform="translate(150,150)">
-              <!-- Tashqi 6 ta organik tomirchali gulbarg -->
               <g>
                 <path d="M0,-12 C28,-54 44,-96 0,-122 C-44,-96 -28,-54 0,-12 Z" fill="url(#botanicalPetalGrad)" />
                 <path d="M0,-18 C0,-58 0,-94 0,-114" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" fill="none" />
@@ -1196,7 +1187,6 @@
                 <path d="M0,-18 C0,-58 0,-94 0,-114" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" fill="none" />
               </g>
 
-              <!-- Ichki 6 ta mayin qatlam barg -->
               <path d="M0,-10 C22,-42 32,-72 0,-92 C-32,-72 -22,-42 0,-10 Z" transform="rotate(30)" fill="url(#botanicalInnerGrad)" opacity="0.92" />
               <path d="M0,-10 C22,-42 32,-72 0,-92 C-32,-72 -22,-42 0,-10 Z" transform="rotate(90)" fill="url(#botanicalInnerGrad)" opacity="0.92" />
               <path d="M0,-10 C22,-42 32,-72 0,-92 C-32,-72 -22,-42 0,-10 Z" transform="rotate(150)" fill="url(#botanicalInnerGrad)" opacity="0.92" />
@@ -1204,7 +1194,6 @@
               <path d="M0,-10 C22,-42 32,-72 0,-92 C-32,-72 -22,-42 0,-10 Z" transform="rotate(270)" fill="url(#botanicalInnerGrad)" opacity="0.92" />
               <path d="M0,-10 C22,-42 32,-72 0,-92 C-32,-72 -22,-42 0,-10 Z" transform="rotate(330)" fill="url(#botanicalInnerGrad)" opacity="0.92" />
 
-              <!-- Gul o'zagi va nozik changchilar -->
               <circle cx="0" cy="0" r="46" fill="url(#botanicalHeartGrad)" />
               <g class="living-stamens">
                 <line x1="0" y1="0" x2="0" y2="-36" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" stroke-linecap="round" />
@@ -1265,21 +1254,24 @@
           waiter: { title: "Ofitsiant", desc: "Stollar va mijoz buyurtmalarini tez va aniq boshqarish oynasi." },
           billing: { title: "Kassa", desc: "To‘lovlar, hisob-kitob va smena nazorati markazi." },
           kitchen: { title: "Oshxona", desc: "Tayyorlanayotgan taomlar va oshxona navbati." },
-          hall: { title: "Zal", desc: "Stollar holati, o‘rinlar va zal joylashuvi." }
+          hall: { title: "Zal", desc: "Stollar holati, o‘rinlar va zal joylashuvi." },
+          analytics: { title: "Diagramma & Reyting", desc: "Raqobatchilar reytingi va ichki nazorat diagrammasi." }
         },
         ru: {
           dashboard: { title: "Главная", desc: "Ключевые показатели, внутренний контроль и рейтинг конкурентов." },
           waiter: { title: "Официант", desc: "Быстрое управление столами и заказами гостей." },
           billing: { title: "Касса", desc: "Оплаты, расчёты и контроль смены." },
           kitchen: { title: "Кухня", desc: "Очередь блюд и статус приготовления." },
-          hall: { title: "Зал", desc: "Состояние столов, посадочных мест и зала." }
+          hall: { title: "Зал", desc: "Состояние столов, посадочных мест и зала." },
+          analytics: { title: "Диаграмма и Рейтинг", desc: "Рейтинг конкурентов и диаграмма внутреннего контроля." }
         },
         en: {
           dashboard: { title: "Home", desc: "Daily metrics, internal audit, and competitor rankings." },
           waiter: { title: "Waiter", desc: "Table service and guest order management." },
           billing: { title: "Billing", desc: "Payments, settlement, and shift supervision." },
           kitchen: { title: "Kitchen", desc: "Dish queue and active preparation flow." },
-          hall: { title: "Hall", desc: "Table status, seat availability, and floor view." }
+          hall: { title: "Hall", desc: "Table status, seat availability, and floor view." },
+          analytics: { title: "Chart & Ranking", desc: "Competitor ranking and internal control chart." }
         }
       };
 
@@ -1290,6 +1282,7 @@
           nav_billing: "Kassa",
           nav_kitchen: "Oshxona",
           nav_hall: "Zal",
+          nav_analytics: "Diagramma & Reyting",
           lang_label: "Til",
           look_label: "Ko'rinish",
           sound_on: "Ovoz: Yon",
@@ -1312,6 +1305,7 @@
           nav_billing: "Касса",
           nav_kitchen: "Кухня",
           nav_hall: "Зал",
+          nav_analytics: "Диаграмма и Рейтинг",
           lang_label: "Язык",
           look_label: "Стиль",
           sound_on: "Звук: Вкл",
@@ -1334,6 +1328,7 @@
           nav_billing: "Billing",
           nav_kitchen: "Kitchen",
           nav_hall: "Hall",
+          nav_analytics: "Chart & Ranking",
           lang_label: "Language",
           look_label: "Appearance",
           sound_on: "Sound: On",
@@ -1716,16 +1711,16 @@
 
       function triggerAdDropAndNavigate(href, sectionKey, fallbackTitle) {
         if (isNavigating || !isSafeUrl(href)) return;
-        isNavigating = true;
         playPleasantSound(650);
 
+        var lang = getLang();
+        var secMap = (SECTION_INFO[lang] || SECTION_INFO.uz);
+        var info = secMap[sectionKey] || {
+          title: fallbackTitle || "Aurelia",
+          desc: "Aurelia bo‘limi ochilmoqda..."
+        };
+
         if (window.innerWidth <= 820 && petalDropOverlay) {
-          var lang = getLang();
-          var secMap = (SECTION_INFO[lang] || SECTION_INFO.uz);
-          var info = secMap[sectionKey] || {
-            title: fallbackTitle || "Aurelia",
-            desc: "Aurelia bo‘limi ochilmoqda..."
-          };
           if (giantPetalTitle) giantPetalTitle.textContent = info.title;
           if (giantPetalDesc) giantPetalDesc.textContent = info.desc;
 
@@ -1734,12 +1729,34 @@
           void petalDropOverlay.offsetWidth;
           petalDropOverlay.classList.add("is-active");
 
+          if (href.indexOf("#") === 0) {
+            setTimeout(function () {
+              petalDropOverlay.classList.remove("is-active");
+              var targetEl = document.querySelector(href);
+              if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 620);
+            return;
+          }
+
+          isNavigating = true;
           setTimeout(function () {
             window.location.href = href;
           }, 560);
           return;
         }
 
+        if (href.indexOf("#") === 0) {
+          var anchorEl = document.querySelector(href);
+          if (anchorEl) {
+            anchorEl.classList.remove("ad-drop-enter");
+            void anchorEl.offsetWidth;
+            anchorEl.classList.add("ad-drop-enter");
+            anchorEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          return;
+        }
+
+        isNavigating = true;
         if (appContainer) {
           appContainer.classList.remove("ad-drop-enter");
           void appContainer.offsetWidth;
@@ -1806,8 +1823,7 @@
       document.querySelectorAll(".side-rail a[href]").forEach(function (link) {
         link.addEventListener("click", function (ev) {
           var href = link.getAttribute("href");
-          if (!href || href.startsWith("#")) return;
-          if (!isSafeUrl(href)) {
+          if (!href || !isSafeUrl(href)) {
             ev.preventDefault();
             return;
           }
@@ -1818,7 +1834,6 @@
         });
       });
 
-      /* Formani ikki marta bosishdan va xavfli kiritmalardan himoya */
       document.addEventListener("submit", function (ev) {
         var now = Date.now();
         if (now - lastFormSubmitAt < 650) {
